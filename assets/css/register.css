@@ -1,20 +1,33 @@
+/* ---------- RESET Y BASE ---------- */
 * {
-    box-sizing: border-box; /* Evita que padding y border aumenten el tamaño total */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    font-family: Verdana, sans-serif;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     background-color: #f4f4f4;
     color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
+/* ---------- HEADER ---------- */
 .header {
     height: 90px;
     display: flex;
     align-items: center;
-    padding: 0 50px;
+    padding: 0 20px;
     background-color: white;
+    flex-shrink: 0;
+}
+
+@media (min-width: 600px) {
+    .header {
+        padding: 0 50px;
+    }
 }
 
 .logo {
@@ -24,36 +37,50 @@ body {
     text-decoration: none;
 }
 
+/* ---------- PÁGINA PRINCIPAL ---------- */
 .register-page {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(to bottom, #13b89f 40%, #f4f4f4 40%);
     min-height: calc(100vh - 90px);
 }
 
 .register-background {
-    min-height: 340px;
-    background-color: #13b89f;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.register-card { 
-    width: 430px;
-    height: 500px;
-    padding: 45px 40px;
+/* ---------- TARJETA BLANCA (SIN ALTURA FIJA) ---------- */
+.register-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 25px 25px;
     background-color: white;
     border-radius: 18px;
     box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
-
-    transform: translateY(140px); /* Para que se desplace de la franja verde o turquesa y sobresalga*/
 }
- 
+
 .register-card h1 {
-    margin-top: 20px;
-    margin-bottom: 50px;
-    font-size: 38px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    font-size: 32px;
     font-weight: normal;
+    text-align: center;
 }
 
+@media (min-width: 500px) {
+    .register-card h1 {
+        font-size: 38px;
+    }
+}
+
+/* ---------- FORMULARIO ---------- */
 .register-form {
     display: flex;
     flex-direction: column;
@@ -65,6 +92,7 @@ body {
     flex-direction: column;
 }
 
+/* Ocultar etiquetas (accesibilidad) */
 .form-group label {
     position: absolute;
     width: 1px;
@@ -72,17 +100,25 @@ body {
     padding: 0;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0,0,0,0);
+    clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
 }
 
 .form-group input {
     width: 100%;
-    padding: 11px 15px;
+    padding: 12px 15px;
     border: 1px solid #999;
     border-radius: 20px;
     font-size: 14px;
+    background-color: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #13b89f;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(19, 184, 159, 0.2);
 }
 
 .register-button {
@@ -93,14 +129,159 @@ body {
     background-color: #424b4d;
     color: white;
     font-size: 15px;
+    font-weight: 500;
     cursor: pointer;
+    margin-top: 5px;
+    transition: background 0.3s;
 }
 
+.register-button:hover {
+    background-color: #2d3436;
+}
+
+/* ---------- ENLACE "¿Ya tienes cuenta?" (dentro de la tarjeta) ---------- */
 .login-link {
-    margin-top: 160px;
     text-align: center;
+    margin-top: 25px;
+    font-size: 0.95rem;
+    color: #4a5a62;
+    width: 100%;
+    max-width: 440px;
 }
 
 .login-link a {
-    color: #222;
+    color: #13b89f;
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.login-link a:hover {
+    border-bottom-color: #13b89f;
+}
+
+/* ---------- FOOTER (con logos) ---------- */
+.footer {
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background-color: white;
+    border-top: 1px solid #e9edf2;
+    gap: 1rem;
+}
+
+.footer-left p {
+    font-size: 0.9rem;
+    color: #6b7a84;
+    margin: 0;
+}
+
+.footer-right {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+}
+
+.footer-right a {
+    display: inline-block;
+    line-height: 0;
+}
+
+.footer-right img {
+    height: 2.8rem;
+    width: auto;
+    max-width: 130px;
+    display: block;
+    border-radius: 6px;
+    transition: opacity 0.2s;
+}
+
+.footer-right img:hover {
+    opacity: 0.8;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 640px) {
+    .header {
+        padding: 0 15px;
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .register-page {
+        padding: 15px;
+        min-height: calc(100vh - 70px);
+    }
+
+    .register-card {
+        padding: 20px 15px;
+        border-radius: 16px;
+    }
+
+    .register-card h1 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+
+    .form-group input {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+    }
+
+    .register-button {
+        padding: 11px;
+        font-size: 1rem;
+    }
+
+    .login-link {
+        margin-top: 20px;
+        font-size: 0.9rem;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.2rem 1rem;
+    }
+
+    .footer-right {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .footer-right img {
+        height: 2.2rem;
+        max-width: 100px;
+    }
+}
+
+@media (max-width: 380px) {
+    .register-card h1 {
+        font-size: 1.5rem;
+    }
+
+    .register-card {
+        padding: 15px 10px;
+    }
+
+    .form-group input {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+
+    .register-button {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+
+    .login-link {
+        font-size: 0.85rem;
+    }
 }
