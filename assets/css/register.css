@@ -1,9 +1,11 @@
 /* ---------- RESET Y BASE ---------- */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 
 body {
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -14,7 +16,10 @@ body {
     flex-direction: column;
 }
 
+
+
 /* ---------- HEADER ---------- */
+
 .header {
     height: 90px;
     display: flex;
@@ -24,30 +29,49 @@ body {
     flex-shrink: 0;
 }
 
+
 @media (min-width: 600px) {
     .header {
         padding: 0 50px;
     }
 }
 
+
+/* LOGO */
+
 .logo {
     font-size: 28px;
-    font-weight: bold;
     color: #13b89f;
     text-decoration: none;
 }
 
+
+/* "Mi" en negrita */
+
+.logo-mi {
+    font-weight: bold;
+}
+
+/* "Ecommerce" normal */
+
+.logo-ecommerce {
+    font-weight: normal;
+}
+
+
+
 /* ---------- PÁGINA PRINCIPAL ---------- */
+
 .register-page {
-    flex: 1 0 auto;
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 20px;
     background: linear-gradient(to bottom, #13b89f 40%, #f4f4f4 40%);
-    min-height: calc(100vh - 90px);
 }
+
 
 .register-background {
     width: 100%;
@@ -56,7 +80,9 @@ body {
     align-items: center;
 }
 
-/* ---------- TARJETA BLANCA (SIN ALTURA FIJA) ---------- */
+
+/* ---------- TARJETA BLANCA ---------- */
+
 .register-card {
     width: 100%;
     max-width: 440px;
@@ -66,6 +92,7 @@ body {
     box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
 }
 
+
 .register-card h1 {
     margin-top: 5px;
     margin-bottom: 30px;
@@ -74,13 +101,18 @@ body {
     text-align: center;
 }
 
+
 @media (min-width: 500px) {
+
     .register-card h1 {
-        font-size: 38px;
+      font-size: 38px;
     }
+
 }
 
+
 /* ---------- FORMULARIO ---------- */
+
 .register-form {
     display: flex;
     flex-direction: column;
@@ -92,7 +124,10 @@ body {
     flex-direction: column;
 }
 
-/* Ocultar etiquetas (accesibilidad) */
+
+/* Ocultar etiquetas visualmente
+   pero mantenerlas para accesibilidad */
+
 .form-group label {
     position: absolute;
     width: 1px;
@@ -105,6 +140,9 @@ body {
     border: 0;
 }
 
+
+/* INPUTS */
+
 .form-group input {
     width: 100%;
     padding: 12px 15px;
@@ -112,14 +150,21 @@ body {
     border-radius: 20px;
     font-size: 14px;
     background-color: white;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
 }
+
 
 .form-group input:focus {
     border-color: #13b89f;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(19, 184, 159, 0.2);
+    box-shadow:
+        0 0 0 3px rgba(19, 184, 159, 0.2);
 }
+
+
+/* ---------- BOTÓN ---------- */
 
 .register-button {
     width: 100%;
@@ -135,11 +180,14 @@ body {
     transition: background 0.3s;
 }
 
+
 .register-button:hover {
     background-color: #2d3436;
 }
 
-/* ---------- ENLACE "¿Ya tienes cuenta?" (dentro de la tarjeta) ---------- */
+
+/* ---------- ENLACE LOGIN ---------- */
+
 .login-link {
     text-align: center;
     margin-top: 25px;
@@ -149,63 +197,135 @@ body {
     max-width: 440px;
 }
 
+
 .login-link a {
     color: #13b89f;
     text-decoration: none;
     font-weight: 500;
-    border-bottom: 1.5px solid transparent;
-    transition: border-color 0.2s;
+    border-bottom:
+        1.5px solid transparent;
+    transition:
+        border-color 0.2s;
 }
+
 
 .login-link a:hover {
     border-bottom-color: #13b89f;
 }
 
-/* ---------- FOOTER (con logos) ---------- */
+
+/* ==================================================
+   FOOTER
+   ================================================== */
+
 .footer {
     flex-shrink: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    padding: 1.5rem 2rem;
+
+    padding: 1.3rem 4rem;
     background-color: white;
+
     border-top: 1px solid #e9edf2;
     gap: 1rem;
 }
 
-.footer-left p {
-    font-size: 0.9rem;
-    color: #6b7a84;
-    margin: 0;
-}
 
-.footer-right {
+/* ---------- REDES SOCIALES ---------- */
+
+.footer-socials {
     display: flex;
-    gap: 1.2rem;
     align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
 }
 
-.footer-right a {
+
+.footer-socials a {
     display: inline-block;
     line-height: 0;
 }
 
-.footer-right img {
-    height: 2.8rem;
+
+.footer-socials img {
+    height: 1.8rem;
     width: auto;
-    max-width: 130px;
+    max-width: 32px;
     display: block;
-    border-radius: 6px;
-    transition: opacity 0.2s;
+    transition:
+        opacity 0.2s;
 }
 
-.footer-right img:hover {
+
+.footer-socials img:hover {
     opacity: 0.8;
 }
 
-/* ---------- RESPONSIVE ---------- */
+
+/* ---------- TEXTO CENTRAL ---------- */
+
+.footer-center {
+    text-align: center;
+}
+
+.footer-center p {
+    font-size: 1rem;
+    color: #6b7a84;
+    margin: 0;
+    white-space: nowrap;
+}
+
+
+/* ---------- APP STORE / GOOGLE PLAY ---------- */
+
+.footer-stores {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.8rem;
+}
+
+
+/* Cada tienda */
+
+.store-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #9a9a9a;
+    text-decoration: none;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    transition:
+        opacity 0.2s;
+}
+
+
+.store-link:hover {
+    opacity: 0.8;
+}
+
+
+/* Íconos de las tiendas */
+
+.store-link img {
+    height: 1.8rem;
+    width: auto;
+    max-width: 50px;
+    display: block;
+    border-radius: 0;
+}
+
+
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+
 @media (max-width: 640px) {
+
+    /* HEADER */
+
     .header {
         padding: 0 15px;
         height: 70px;
@@ -215,10 +335,15 @@ body {
         font-size: 1.5rem;
     }
 
+
+    /* PÁGINA */
+
     .register-page {
         padding: 15px;
-        min-height: calc(100vh - 70px);
     }
+
+
+    /* TARJETA */
 
     .register-card {
         padding: 20px 15px;
@@ -229,6 +354,9 @@ body {
         font-size: 1.8rem;
         margin-bottom: 20px;
     }
+
+
+    /* FORMULARIO */
 
     .form-group input {
         padding: 10px 12px;
@@ -245,24 +373,53 @@ body {
         font-size: 0.9rem;
     }
 
+
+    /* FOOTER */
+
     .footer {
+        display: flex;
         flex-direction: column;
         text-align: center;
         padding: 1.2rem 1rem;
+        gap: 1.2rem;
     }
 
-    .footer-right {
+    .footer-socials {
         flex-wrap: wrap;
         justify-content: center;
     }
 
-    .footer-right img {
-        height: 2.2rem;
-        max-width: 100px;
+    .footer-socials img {
+        height: 1.5rem;
+
+        max-width: 30px;
     }
+
+    .footer-center p {
+        font-size: 0.9rem;
+        white-space: normal;
+    }
+
+    .footer-stores {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .store-link {
+        font-size: 0.8rem;
+    }
+
+    .store-link img {
+        height: 1rem;
+        max-width: 18px;
+    }
+
 }
 
+/* ---------- PANTALLAS MUY PEQUEÑAS ---------- */
+
 @media (max-width: 380px) {
+
     .register-card h1 {
         font-size: 1.5rem;
     }
@@ -284,4 +441,9 @@ body {
     .login-link {
         font-size: 0.85rem;
     }
+
+    .footer-stores {
+        gap: 1rem;
+    }
+
 }
