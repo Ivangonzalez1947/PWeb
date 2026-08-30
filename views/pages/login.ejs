@@ -1,10 +1,214 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/login.css">
   <title>Login</title>
 </head>
+
 <body>
-  <h1>Inicio de Sesión</h1>
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <a href="/" class="logo">
+      <span class="logo-mi">Mi</span><span class="logo-ecommerce">Ecommerce</span>
+    </a>
+
+  </header>
+
+
+  <!-- PÁGINA PRINCIPAL -->
+  <main class="login-page">
+
+    <div class="login-background">
+
+      <div class="login-card">
+
+        <h1>¡Hola!</h1>
+
+        <form class="login-form">
+
+          <!-- USUARIO -->
+          <div class="form-group">
+
+            <label for="user">
+              Tu nombre de usuario
+            </label>
+
+            <input
+              type="user"
+              id="user"
+              name="user"
+              placeholder="Tu nombre de usuario"
+              required
+            >
+
+          </div>
+
+
+          <!-- CONTRASEÑA -->
+          <div class="form-group">
+
+            <label for="password">
+              Tu contraseña
+            </label>
+
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Tu contraseña"
+              required
+            >
+
+          </div>
+
+          <!-- BOTÓN -->
+          <a href="/" class="login-button">
+            Iniciar Sesión
+          </a>
+
+        </form>
+
+      </div>
+
+    </div>
+
+      <!-- ENLACE REGISTRARSE -->
+      <p class="register-link">
+
+        ¿No tienes cuenta?
+
+        <a href="/register">
+          Registrate
+        </a>
+
+      </p>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <!-- REDES SOCIALES -->
+    <div class="footer-socials">
+
+      <a
+        href="https://www.x.com"
+        aria-label="X"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="/logos/x.png"
+          alt="Logo X"
+        >
+      </a>
+
+
+      <a
+        href="https://www.facebook.com"
+        aria-label="Facebook"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="/logos/facebook.png"
+          alt="Logo Facebook"
+        >
+      </a>
+
+
+      <a
+        href="https://www.instagram.com"
+        aria-label="Instagram"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="/logos/instagram.png"
+          alt="Logo Instagram"
+        >
+      </a>
+
+
+      <a
+        href="https://www.youtube.com"
+        aria-label="Youtube"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="/logos/youtube.png"
+          alt="Logo Youtube"
+        >
+      </a>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+    <div class="footer-center">
+
+      <p>
+        © MiEcommerce. Todos los derechos reservados.
+      </p>
+
+    </div>
+
+
+    <!-- TIENDAS -->
+    <div class="footer-stores">
+
+      <!-- APP STORE -->
+      <a
+        href="https://www.apple.com/la/app-store/"
+        class="store-link"
+        aria-label="App Store"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+
+        <img
+          src="/logos/appstore.png"
+          alt=""
+        >
+
+        <span>
+          App Store
+        </span>
+
+      </a>
+
+
+      <!-- GOOGLE PLAY -->
+      <a
+        href="https://play.google.com/store"
+        class="store-link"
+        aria-label="Google Play"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+
+        <img
+          src="/logos/googleplay.png"
+          alt=""
+        >
+
+        <span>
+          Google Play
+        </span>
+
+      </a>
+
+    </div>
+
+  </footer>
+
 </body>
+
 </html>
