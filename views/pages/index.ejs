@@ -1,10 +1,309 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
-<head>
-        <meta charset="UTF-8">
-        <title>Mi Ecommerce </title>
-</head>
-<body>
-    <h1>Inicio de mi Ecommerce!</h1>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/index.css" />
+    <title>MiEcommerce</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="header">
+        <a href="/" class="logo">
+          <span class="logo-mi">Mi</span><span class="logo-ecommerce">Ecommerce</span>
+        </a>
+
+        <div class="search-wrap">
+          <span class="search-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="5.5"></circle>
+              <path d="M16 16L21 21"></path>
+            </svg>
+          </span>
+          <input type="text" placeholder="Buscar productos" aria-label="Buscar productos" />
+          <button class="search-button" aria-label="Buscar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 7l5 5-5 5"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <button class="header-icon" aria-label="Carrito">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="18" r="1.5"></circle>
+              <circle cx="17" cy="18" r="1.5"></circle>
+              <path d="M4 5h2l2.3 9.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 7H7"></path>
+            </svg>
+          </button>
+          <button class="header-icon" aria-label="Usuario">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.2"></circle>
+              <path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <nav class="category-bar" aria-label="Categorías">
+        <button class="category-item active">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v10H4zM7 8V6h10v2"></path></svg>
+          <span>Electrónica</span>
+        </button>
+        <button class="category-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10v12H7zM9 8V5h6v3"></path></svg>
+          <span>Alimentos</span>
+        </button>
+        <button class="category-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h10v9H7zm2-5h6v5H9z"></path></svg>
+          <span>Bebidas</span>
+        </button>
+        <button class="category-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17V7h10v10M9 7V5h6v2"></path></svg>
+          <span>Indumentaria</span>
+        </button>
+        <button class="category-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10v9H7zm2 0V5h6v3"></path></svg>
+          <span>Juegos</span>
+        </button>
+        <button class="category-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16h12l-1.5-7.5h-9zM9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+          <span>Automotor</span>
+        </button>
+        <button class="category-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M7 18V9h10v9M9 9V6h6v3"></path></svg>
+          <span>Hogar</span>
+        </button>
+        <button class="category-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg>
+          <span>Otros</span>
+        </button>
+      </nav>
+
+      <main class="main-content">
+        <section class="promo-row" aria-label="Promociones">
+          <article class="promo-card promo-card--featured">
+            <img src="/img/publicidad.png" alt="Promoción" />
+            <div class="promo-copy">
+              <span class="promo-badge">50% OFF</span>
+              <h3>En combo plus</h3>
+              <small>Canjeando 50.000 puntos</small>
+            </div>
+          </article>
+
+          <article class="promo-card promo-card--soft promo-card--pink">
+            <div class="promo-art promo-art--mask"></div>
+            <div class="promo-copy">
+              <span class="promo-badge">50% OFF</span>
+              <h3>En combo plus</h3>
+              <small>Canjeando 50.000 puntos</small>
+            </div>
+          </article>
+
+          <article class="promo-card promo-card--soft promo-card--beige">
+            <div class="promo-art promo-art--faces"></div>
+            <div class="promo-copy">
+              <span class="promo-badge">50% OFF</span>
+              <h3>En combo plus</h3>
+              <small>Canjeando 50.000 puntos</small>
+            </div>
+          </article>
+
+          <article class="promo-card promo-card--soft promo-card--cream">
+            <div class="promo-art promo-art--portrait"></div>
+            <div class="promo-copy">
+              <span class="promo-badge">50% OFF</span>
+              <h3>En combo plus</h3>
+              <small>Canjeando 50.000 puntos</small>
+            </div>
+          </article>
+        </section>
+
+        <section class="interest-section">
+          <h2>Te puede interesar</h2>
+          <div class="product-grid">
+            <article class="product-card">
+              <div class="product-image whisky-image">
+                <img src="/img/whisky.png" alt="Whisky Jack Daniel's Honey" />
+              </div>
+              <div class="product-info">
+                <span>Whisky Jack</span>
+                <span>Daniel's Honey</span>
+                <strong>750ml</strong>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-image placeholder-image">
+                <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
+              </div>
+              <div class="product-info">
+                <span>Nombre del</span>
+                <span>producto 0</span>
+                <strong>XX.XXX</strong>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-image placeholder-image">
+                <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
+              </div>
+              <div class="product-info">
+                <span>Nombre del</span>
+                <span>producto 0</span>
+                <strong>XX.XXX</strong>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-image placeholder-image">
+                <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
+              </div>
+              <div class="product-info">
+                <span>Nombre del</span>
+                <span>producto 0</span>
+                <strong>XX.XXX</strong>
+              </div>
+            </article>
+
+            <article class="product-card desktop-only">
+              <div class="product-image placeholder-image">
+                <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
+              </div>
+              <div class="product-info">
+                <span>Nombre del</span>
+                <span>producto 0</span>
+                <strong>XX.XXX</strong>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <section class="best-sellers">
+        <h2>Los más pedidos</h2>
+        <div class="product-grid larger-grid">
+          <article class="product-card">
+            <div class="product-image whisky-image">
+              <img src="/img/whisky.png" alt="Whisky" />
+            </div>
+            <div class="product-info">
+              <span>Coco Lela</span>
+              <span>220ml. Pack</span>
+              <strong>Original x6</strong>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image placeholder-image">
+              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
+            </div>
+            <div class="product-info">
+              <span>Nombre del</span>
+              <span>producto 0</span>
+              <strong>XX.XXX</strong>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image placeholder-image">
+              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
+            </div>
+            <div class="product-info">
+              <span>Nombre del</span>
+              <span>producto 0</span>
+              <strong>XX.XXX</strong>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image placeholder-image">
+              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
+            </div>
+            <div class="product-info">
+              <span>Nombre del</span>
+              <span>producto 0</span>
+              <strong>XX.XXX</strong>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image placeholder-image">
+              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
+            </div>
+            <div class="product-info">
+              <span>Nombre del</span>
+              <span>producto 0</span>
+              <strong>XX.XXX</strong>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image placeholder-image">
+              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
+            </div>
+            <div class="product-info">
+              <span>Nombre del</span>
+              <span>producto 0</span>
+              <strong>XX.XXX</strong>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image placeholder-image">
+              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
+            </div>
+            <div class="product-info">
+              <span>Nombre del</span>
+              <span>producto 0</span>
+              <strong>XX.XXX</strong>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image placeholder-image">
+              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
+            </div>
+            <div class="product-info">
+              <span>Nombre del</span>
+              <span>producto 0</span>
+              <strong>XX.XXX</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-socials">
+          <a href="https://www.x.com" aria-label="X" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/x.png" alt="Logo X" />
+          </a>
+          <a href="https://www.facebook.com" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/facebook.png" alt="Logo Facebook" />
+          </a>
+          <a href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/instagram.png" alt="Logo Instagram" />
+          </a>
+          <a href="https://www.youtube.com" aria-label="Youtube" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/youtube.png" alt="Logo Youtube" />
+          </a>
+        </div>
+
+        <div class="footer-center">
+          <p>© MiEcommerce. Todos los derechos reservados.</p>
+        </div>
+
+        <div class="footer-stores">
+          <a href="https://www.apple.com/la/app-store/" class="store-link" aria-label="App Store" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/appstore.png" alt="App Store" />
+            <span>App Store</span>
+          </a>
+          <a href="https://play.google.com/store" class="store-link" aria-label="Google Play" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/googleplay.png" alt="Google Play" />
+            <span>Google Play</span>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </body>
 </html>
