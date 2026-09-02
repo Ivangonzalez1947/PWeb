@@ -1,10 +1,217 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <title>Carrito</title>
-</head>
-<body>
-  <h1>Carrito de Compras</h1>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/cart.css" />
+    <title>MiEcommerce | Carrito</title>
+  </head>
+  <body>
+    <header class="header">
+      <a href="/" class="logo" aria-label="Inicio">
+        <span class="logo-mi">Mi</span><span class="logo-ecommerce">Ecommerce</span>
+      </a>
+
+      <div class="search-wrap" aria-label="Buscar productos">
+        <input type="text" placeholder="Buscar productos..." aria-label="Buscar productos" />
+        <button class="search-button" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="5.5"></circle>
+            <path d="M16 16L21 21"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <a href="/cart" class="header-icon cart-link" aria-label="Carrito" title="Ver carrito">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9" cy="18" r="1.5"></circle>
+            <circle cx="17" cy="18" r="1.5"></circle>
+            <path d="M4 5h2l2.3 9.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 7H7"></path>
+          </svg>
+          <% if (cartCount > 0) { %>
+            <span class="cart-badge"><%= cartCount %></span>
+          <% } %>
+        </a>
+
+        <% if (currentUser) { %>
+          <a href="/account" class="user-bubble" aria-label="Mi cuenta">
+            <span class="user-avatar"><%= currentUser.avatar %></span>
+            <span class="user-name"><%= currentUser.name %></span>
+          </a>
+        <% } else { %>
+          <a href="/login" class="header-icon" aria-label="Usuario" title="Iniciar sesión">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.2"></circle>
+              <path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"></path>
+            </svg>
+          </a>
+        <% } %>
+      </div>
+    </header>
+
+    <main class="cart-shell">
+      <div class="topbar">
+        <a href="/" class="back-link">← Volver al listado</a>
+        <h1 class="page-title">Tu carrito</h1>
+      </div>
+
+      <div class="cart-layout">
+        <section class="panel items-panel" aria-label="Lista de productos del carrito">
+          <% if (!cartItems || cartItems.length === 0) { %>
+            <div class="empty-state">
+              <h2>Tu carrito está vacío</h2>
+              <p>Agregá productos desde la home para empezar tu compra.</p>
+            </div>
+          <% } else { %>
+            <% cartItems.forEach((item) => { %>
+              <article class="cart-item">
+                <div class="item-thumb">
+                  <img src="<%= item.image %>" alt="<%= item.name %>" />
+                </div>
+                <div class="item-details">
+                  <span class="item-name"><%= item.name %></span>
+                  <div class="item-meta"><%= item.subtitle %></div>
+                </div>
+
+                <div class="item-controls" aria-label="Cantidad del producto">
+                  <form method="POST" action="/cart/update" class="qty-form">
+                    <input type="hidden" name="productId" value="<%= item.id %>" />
+                    <button class="qty-button" type="submit" name="action" value="decrease" aria-label="Restar uno">−</button>
+                  </form>
+                  <span class="qty-value"><%= item.quantity %></span>
+                  <form method="POST" action="/cart/update" class="qty-form">
+                    <input type="hidden" name="productId" value="<%= item.id %>" />
+                    <button class="qty-button" type="submit" name="action" value="increase" aria-label="Sumar uno">+</button>
+                  </form>
+                </div>
+
+                <div class="item-price"><%= formatPrice(item.subtotal) %></div>
+              </article>
+            <% }) %>
+          <% } %>
+        </section>
+
+        <aside class="panel summary-panel">
+          <h2>Resumen</h2>
+
+          <form id="coupon-form" class="coupon-form" novalidate>
+            <div class="coupon-row">
+              <input id="coupon-input" type="text" placeholder="Código de descuento" aria-label="Código de descuento" />
+              <button class="coupon-btn" type="submit">Aplicar</button>
+            </div>
+            <span id="coupon-message" class="coupon-message" role="alert" aria-live="polite" hidden>Ese descuento no existe.</span>
+          </form>
+
+          <div class="totals">
+            <div class="total-line">
+              <span>Subtotal</span>
+              <strong><%= formatPrice(subtotal || 0) %></strong>
+            </div>
+            <div class="total-line">
+              <span>Descuento</span>
+              <strong>-0</strong>
+            </div>
+            <div class="total-line total-line--grand">
+              <span>Total</span>
+              <strong><%= formatPrice(total || 0) %></strong>
+            </div>
+          </div>
+
+          <div class="actions">
+            <form method="POST" action="/checkout">
+              <button type="submit" class="btn btn--primary" <%= (!cartItems || cartItems.length === 0) ? 'disabled' : '' %>>Ir a Pagar</button>
+            </form>
+            <a href="/" class="btn btn--secondary">Volver al listado</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script>
+      const couponForm = document.getElementById('coupon-form');
+      const couponInput = document.getElementById('coupon-input');
+      const couponMessage = document.getElementById('coupon-message');
+
+      if (couponForm && couponInput && couponMessage) {
+        let hideTimer = null;
+
+        function showCouponError() {
+          couponMessage.hidden = false;
+          couponMessage.classList.add('is-visible');
+          couponMessage.textContent = 'Ese descuento no existe.';
+
+          if (hideTimer) {
+            clearTimeout(hideTimer);
+          }
+
+          hideTimer = setTimeout(() => {
+            couponMessage.classList.remove('is-visible');
+            setTimeout(() => {
+              couponMessage.hidden = true;
+            }, 220);
+          }, 2200);
+        }
+
+        couponForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const value = couponInput.value.trim();
+
+          if (!value) {
+            couponMessage.classList.remove('is-visible');
+            couponMessage.hidden = true;
+            return;
+          }
+
+          const hasLettersOrNumbers = /[A-Za-z0-9]/.test(value);
+          if (hasLettersOrNumbers) {
+            showCouponError();
+            return;
+          }
+
+          couponMessage.classList.remove('is-visible');
+          couponMessage.hidden = true;
+        });
+
+        couponInput.addEventListener('input', () => {
+          if (!couponInput.value.trim()) {
+            couponMessage.classList.remove('is-visible');
+            couponMessage.hidden = true;
+          }
+        });
+      }
+    </script>
+
+    <footer class="footer">
+        <div class="footer-socials">
+          <a href="https://www.x.com" aria-label="X" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/x.png" alt="Logo X" />
+          </a>
+          <a href="https://www.facebook.com" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/facebook.png" alt="Logo Facebook" />
+          </a>
+          <a href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/instagram.png" alt="Logo Instagram" />
+          </a>
+          <a href="https://www.youtube.com" aria-label="Youtube" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/youtube.png" alt="Logo Youtube" />
+          </a>
+        </div>
+
+        <div class="footer-center">
+          <p>© MiEcommerce. Todos los derechos reservados.</p>
+        </div>
+
+        <div class="footer-stores">
+          <a href="https://www.apple.com/la/app-store/" class="store-link" aria-label="App Store" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/appstore.png" alt="App Store" />
+            <span>App Store</span>
+          </a>
+          <a href="https://play.google.com/store" class="store-link" aria-label="Google Play" target="_blank" rel="noopener noreferrer">
+            <img src="/logos/googleplay.png" alt="Google Play" />
+            <span>Google Play</span>
+          </a>
+        </div>
+      </footer>
+  </body>
 </html>

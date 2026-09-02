@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/account.css" />
+    <title>MiEcommerce | Mi cuenta</title>
+  </head>
+  <body>
+    <header class="header">
+      <a href="/" class="logo" aria-label="Inicio">
+        <span class="logo-mi">Mi</span><span class="logo-ecommerce">Ecommerce</span>
+      </a>
+    </header>
+
+    <main class="account-shell">
+      <section class="account-card">
+        <div class="profile-header">
+          <div class="profile-avatar"><%= user.avatar %></div>
+          <div>
+            <p class="eyebrow">Perfil</p>
+            <h1><%= user.name %></h1>
+          </div>
+        </div>
+
+        <div class="profile-info">
+          <div class="info-row">
+            <span>Nombre</span>
+            <strong><%= user.name %></strong>
+          </div>
+          <div class="info-row">
+            <span>Correo</span>
+            <strong><%= user.email %></strong>
+          </div>
+          <div class="info-row">
+            <span>Contraseña</span>
+            <strong><%= maskedPassword %></strong>
+          </div>
+        </div>
+
+        <div class="account-actions">
+          <form method="POST" action="/logout">
+            <button type="submit" class="btn btn--primary">Salir</button>
+          </form>
+          <a href="/login" class="btn btn--secondary">Cambiar cuenta</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-socials">
+        <a href="https://www.x.com" aria-label="X" target="_blank" rel="noopener noreferrer">
+          <img src="/logos/x.png" alt="Logo X" />
+        </a>
+        <a href="https://www.facebook.com" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+          <img src="/logos/facebook.png" alt="Logo Facebook" />
+        </a>
+        <a href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+          <img src="/logos/instagram.png" alt="Logo Instagram" />
+        </a>
+        <a href="https://www.youtube.com" aria-label="Youtube" target="_blank" rel="noopener noreferrer">
+          <img src="/logos/youtube.png" alt="Logo Youtube" />
+        </a>
+      </div>
+
+      <div class="footer-center">
+        <p>© MiEcommerce. Todos los derechos reservados.</p>
+      </div>
+
+      <div class="footer-stores">
+        <a href="https://www.apple.com/la/app-store/" class="store-link" aria-label="App Store" target="_blank" rel="noopener noreferrer">
+          <img src="/logos/appstore.png" alt="App Store" />
+          <span>App Store</span>
+        </a>
+        <a href="https://play.google.com/store" class="store-link" aria-label="Google Play" target="_blank" rel="noopener noreferrer">
+          <img src="/logos/googleplay.png" alt="Google Play" />
+          <span>Google Play</span>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
