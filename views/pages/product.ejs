@@ -1,10 +1,512 @@
 <!DOCTYPE html>
+
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>Producto</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Whiskey Jack Daniels Honey 750ml - MiEcommerce</title>
+
+    <link rel="stylesheet" href="/css/index.css">
+
+    <link rel="stylesheet" href="/css/product.css">
+
 </head>
+
 <body>
-    <h1>Página del Producto</h1>
+
+
+
+    <div class="page-shell">
+
+
+
+        <!-- HEADER SUPERIOR -->
+
+        <header class="main-header">
+
+            <div class="header-container">
+
+                <a href="/" class="brand-logo">
+
+                    <span class="logo-box">Mi</span>
+
+                    <span class="logo-text">Ecommerce</span>
+
+                </a>
+
+
+
+                <div class="search-bar">
+
+                    <input type="text" placeholder="Buscar productos">
+
+                    <button type="submit" class="btn-search" aria-label="Buscar">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="header-actions">
+
+                    <button class="icon-btn" aria-label="Carrito">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                            <path d="M6 6h15l-1.5 9h-12zM6 6L4 3H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+                            <circle cx="9" cy="19" r="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+
+                            <circle cx="18" cy="19" r="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+
+                        </svg>
+
+                    </button>
+
+                    <button class="icon-btn" aria-label="Cuenta">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+                            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <main class="main-content">
+
+            <!-- Breadcrumb Navigation -->
+
+            <nav class="breadcrumb-nav">
+
+                <a href="/">&larr; Volver al listado</a>
+
+                <span class="separator">&gt;</span>
+
+                <span class="category-name">Alimentos</span>
+
+            </nav>
+
+
+
+            <!-- Bloque Principal de Producto con Galería Interactiva -->
+
+            <section class="product-main-card">
+
+                <div class="product-gallery">
+
+                    <div class="thumbnails">
+
+                        <img src="/img/whisky.png" alt="Miniatura 1" class="thumbnail active" onclick="changeImage(this)">
+
+                        <img src="/img/JackDaniels2.png" alt="Miniatura 2" class="thumbnail" onclick="changeImage(this)">
+
+                        <img src="/img/JackDaniels3.png" alt="Miniatura 3" class="thumbnail" onclick="changeImage(this)">
+
+                    </div>
+
+                    <div class="main-image">
+
+                        <img id="mainProductImg" src="/img/whisky.png" alt="Whiskey Jack Daniels Honey 750ml">
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="product-info-panel">
+
+                    <h1 class="product-title">Whiskey Jack Daniels<br>Honey 750ml</h1>
+
+                   
+
+                    <div class="product-price-row">
+
+                        <span class="price-number">19.900</span>
+
+                        <span class="price-unit">PUNTOS</span>
+
+                    </div>
+
+
+
+                    <button class="btn-add-cart">Agregar al Carrito</button>
+
+
+
+                    <div class="product-description">
+
+                        <p>Un verdaderamente fabuloso licor de whisky Jack Daniels. Está hecho con una mezcla de ricas especias y suave, miel tersa y el resultado es delicioso sobre hielo o café.</p>
+
+                        <p>Aroma de caramelo y roble carbonizado, un poco de flor de naranja, miel de manuka y vainilla.</p>
+
+                        <p>Boca: grueso y cremoso, con notas de vainilla, roble tostado, miel de nuevo, un poco de albaricoque también.</p>
+
+                        <p>Acabado: De buena longitud - redondeado y rico.</p>
+
+                        <p class="disclaimer">No incluye vasos, la foto es sólo ilustrativa</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Sección "También te puede interesar" -->
+
+            <section class="interest-section">
+
+                <h2>También te puede interesar</h2>
+
+                <div class="product-grid-4">
+
+                   
+
+                    <article class="product-card card-item">
+
+                        <div class="product-image">
+
+                            <img src="/img/cocacola.png" alt="Coca Cola">
+
+                        </div>
+
+                        <div class="card-content">
+
+                            <div class="card-info">
+
+                                <strong>Coca Cola Lata 220mL Pack Original x8</strong>
+
+                            </div>
+
+                            <div class="card-price-box">
+
+                                <span class="card-price">760</span>
+
+                                <span class="card-unit">PUNTOS</span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- Tarjetas Placeholder limpia sin imagen rota -->
+
+                    <article class="product-card card-item">
+
+                        <div class="product-image placeholder-box">
+
+                            <svg viewBox="0 0 24 24" class="placeholder-icon">
+
+                                <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+
+                                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+
+                                <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" fill="none"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="card-content">
+
+                            <div class="card-info">
+
+                                <strong>NOMBRE DEL PRODUCTO O SERVICIO</strong>
+
+                            </div>
+
+                            <div class="card-price-box">
+
+                                <span class="card-price">XX.XXX</span>
+
+                                <span class="card-unit">PUNTOS</span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <article class="product-card card-item">
+
+                        <div class="product-image placeholder-box">
+
+                            <svg viewBox="0 0 24 24" class="placeholder-icon">
+
+                                <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+
+                                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+
+                                <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" fill="none"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="card-content">
+
+                            <div class="card-info">
+
+                                <strong>NOMBRE DEL PRODUCTO O SERVICIO</strong>
+
+                            </div>
+
+                            <div class="card-price-box">
+
+                                <span class="card-price">XX.XXX</span>
+
+                                <span class="card-unit">PUNTOS</span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <article class="product-card card-item">
+
+                        <div class="product-image placeholder-box">
+
+                            <svg viewBox="0 0 24 24" class="placeholder-icon">
+
+                                <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+
+                                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+
+                                <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" fill="none"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="card-content">
+
+                            <div class="card-info">
+
+                                <strong>NOMBRE DEL PRODUCTO O SERVICIO</strong>
+
+                            </div>
+
+                            <div class="card-price-box">
+
+                                <span class="card-price">XX.XXX</span>
+
+                                <span class="card-unit">PUNTOS</span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Barra de Categorías inferior -->
+
+            <nav class="category-bar" aria-label="Categorías">
+
+                <button class="category-item active">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+
+                    <span>Electrónica</span>
+
+                </button>
+
+                <button class="category-item">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12v12H6z" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+
+                    <span>Alimentos</span>
+
+                </button>
+
+                <button class="category-item">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h8v12H8z" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+
+                    <span>Bebidas</span>
+
+                </button>
+
+                <button class="category-item">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18V8h12v10" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+
+                    <span>Indumentaria</span>
+
+                </button>
+
+                <button class="category-item">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12v10H6z" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+
+                    <span>Juegos</span>
+
+                </button>
+
+                <button class="category-item">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15h14M7 15V9h10v6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+
+                    <span>Automotor</span>
+
+                </button>
+
+                <button class="category-item">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18V9h12v9" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+
+                    <span>Hogar</span>
+
+                </button>
+
+                <button class="category-item">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+
+                    <span>Otros</span>
+
+                </button>
+
+            </nav>
+
+
+
+        </main>
+
+
+
+        <!-- FOOTER -->
+
+        <footer class="main-footer">
+
+            <div class="footer-container">
+
+                <div class="footer-socials">
+
+                    <a href="#" aria-label="X">
+
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+
+                        <svg viewBox="0 0 24 24"><path d="M20 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h8.61v-6.97h-2.35v-2.72h2.35V11.3c0-2.33 1.42-3.6 3.5-3.6.99 0 2.03.18 2.03.18v2.24h-1.15c-1.15 0-1.51.72-1.51 1.45v1.75h2.53l-.4 2.72h-2.13V21H20a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z"/></svg>
+
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+
+                        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+
+                    </a>
+
+                </div>
+
+
+
+                <div class="footer-copyright">
+
+                    <p>&copy; MiEcommerce. Todos los derechos reservados.</p>
+
+                </div>
+
+
+
+                <div class="footer-apps">
+
+                    <a href="#" class="app-link">
+
+                        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.09c.68-.82 1.14-1.97.01-3.09-1.01.04-2.26.68-2.97 1.5-.62.72-1.16 1.88-1.01 3.01 1.13.09 2.3-.59 2.97-1.42z"/></svg>
+
+                        <span>App Store</span>
+
+                    </a>
+
+                    <a href="#" class="app-link">
+
+                        <svg viewBox="0 0 24 24"><path d="M3 20.5v-17c0-.55.33-1.03.84-1.24L14.7 12 3.84 21.74c-.51-.21-.84-.69-.84-1.24zm12.82-7.38L6.44 2.8 17.6 9.24l-1.78 3.88zm0 1.76l1.78 3.88L6.44 21.2l9.38-6.32zm2.93-1.43l3.22 1.84c.54.31.54 1.19 0 1.5l-3.22 1.84-2.11-2.59 2.11-2.59z"/></svg>
+
+                        <span>Google Play</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+
+
+    </div>
+
+
+
+    <!-- para cambiar la imagen principal al hacer clic en las miniaturas -->
+
+    <script>
+
+        function changeImage(selectedThumbnail) {
+
+            document.getElementById('mainProductImg').src = selectedThumbnail.src;
+
+            const thumbnails = document.querySelectorAll('.thumbnail');
+
+            thumbnails.forEach(thumb => thumb.classList.remove('active'));
+
+            selectedThumbnail.classList.add('active');
+
+        }
+
+    </script>
+
 </body>
+
 </html>
+
