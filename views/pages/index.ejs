@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -13,40 +13,43 @@
           <span class="logo-mi">Mi</span><span class="logo-ecommerce">Ecommerce</span>
         </a>
 
-        <div class="search-wrap">
+        <form action="/" method="GET" class="search-wrap" role="search">
           <span class="search-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="5.5"></circle>
               <path d="M16 16L21 21"></path>
             </svg>
           </span>
-          <input type="text" placeholder="Buscar productos" aria-label="Buscar productos" />
-          <button class="search-button" aria-label="Buscar">
+          <input
+            type="text"
+            name="search"
+            value="<%= searchTerm || '' %>"
+            placeholder="Buscar productos"
+            aria-label="Buscar productos"
+          />
+          <button class="search-button" type="submit" aria-label="Buscar">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M10 7l5 5-5 5"></path>
             </svg>
           </button>
-        </div>
+        </form>
 
         <div class="header-actions">
-          <button class="header-icon" aria-label="Carrito">
+          <a href="/cart" class="header-icon cart-link" aria-label="Carrito" title="Ver carrito">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="9" cy="18" r="1.5"></circle>
               <circle cx="17" cy="18" r="1.5"></circle>
               <path d="M4 5h2l2.3 9.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 7H7"></path>
             </svg>
-          </button>
+            <% if (cartCount > 0) { %>
+              <span class="cart-badge"><%= cartCount %></span>
+            <% } %>
+          </a>
 
-          <% if (currentUser && currentUser.name) { %>
-            <a href="/logout" class="header-user" aria-label="Usuario" title="Cerrar sesión">
-              <% if (currentUser.avatar) { %>
-                <img class="header-user__avatar header-user__avatar--image" src="<%= currentUser.avatar %>" alt="<%= currentUser.name %>" />
-              <% } else { %>
-                <span class="header-user__avatar">
-                  <%= currentUser.name.split(' ').slice(0, 2).map(part => part[0]).join('').toUpperCase() %>
-                </span>
-              <% } %>
-              <span class="header-user__name"><%= currentUser.name %></span>
+          <% if (currentUser) { %>
+            <a href="/account" class="user-bubble" aria-label="Mi cuenta">
+              <span class="user-avatar"><%= currentUser.avatar %></span>
+              <span class="user-name"><%= currentUser.name %></span>
             </a>
           <% } else { %>
             <a href="/login" class="header-icon" aria-label="Usuario" title="Iniciar sesión">
@@ -138,192 +141,32 @@
 
         <section class="interest-section">
           <h2>Te puede interesar</h2>
-          <div class="product-grid">
-            <article class="product-card">
-              <div class="product-image whisky-image">
-                <img src="/img/whisky.png" alt="Whisky Jack Daniel's Honey" />
-              </div>
-              <div class="product-info">
-                <span>Whisky Jack</span>
-                <span>Daniel's Honey</span>
-                <strong>750ml</strong>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <div class="product-image placeholder-image">
-                <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
-              </div>
-              <div class="product-info">
-                <span>Nombre del</span>
-                <span>producto 0</span>
-                <strong>XX.XXX</strong>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <div class="product-image placeholder-image">
-                <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
-              </div>
-              <div class="product-info">
-                <span>Nombre del</span>
-                <span>producto 0</span>
-                <strong>XX.XXX</strong>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <div class="product-image placeholder-image">
-                <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
-              </div>
-              <div class="product-info">
-                <span>Nombre del</span>
-                <span>producto 0</span>
-                <strong>XX.XXX</strong>
-              </div>
-            </article>
-
-            <article class="product-card desktop-only">
-              <div class="product-image placeholder-image">
-                <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
-              </div>
-              <div class="product-info">
-                <span>Nombre del</span>
-                <span>producto 0</span>
-                <strong>XX.XXX</strong>
-              </div>
-            </article>
-          </div>
+          <% if (products.length === 0) { %>
+            <div class="no-results">
+              <p>No encontramos productos para “<%= searchTerm %>”.</p>
+            </div>
+          <% } else { %>
+            <div class="product-grid">
+              <% products.forEach((product) => { %>
+                <article class="product-card">
+                  <div class="product-image">
+                    <img src="<%= product.image %>" alt="<%= product.name %>" />
+                  </div>
+                  <div class="product-info">
+                    <span><%= product.name %></span>
+                    <strong><%= product.subtitle %></strong>
+                    <small><%= formatPrice(product.price) %> pts</small>
+                  </div>
+                  <form action="/cart/add" method="POST" class="product-form">
+                    <input type="hidden" name="productId" value="<%= product.id %>" />
+                    <button type="submit" class="product-add-btn">Agregar</button>
+                  </form>
+                </article>
+              <% }) %>
+            </div>
+          <% } %>
         </section>
       </main>
-
-      <section class="best-sellers">
-        <h2>Los más pedidos</h2>
-        <div class="product-grid larger-grid">
-          <article class="product-card">
-            <div class="product-image whisky-image">
-              <img src="/img/whisky.png" alt="Whisky" />
-            </div>
-            <div class="product-info">
-              <span>Coco Lela</span>
-              <span>220ml. Pack</span>
-              <strong>Original x6</strong>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-image placeholder-image">
-              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
-            </div>
-            <div class="product-info">
-              <span>Nombre del</span>
-              <span>producto 0</span>
-              <strong>XX.XXX</strong>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-image placeholder-image">
-              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
-            </div>
-            <div class="product-info">
-              <span>Nombre del</span>
-              <span>producto 0</span>
-              <strong>XX.XXX</strong>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-image placeholder-image">
-              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
-            </div>
-            <div class="product-info">
-              <span>Nombre del</span>
-              <span>producto 0</span>
-              <strong>XX.XXX</strong>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-image placeholder-image">
-              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
-            </div>
-            <div class="product-info">
-              <span>Nombre del</span>
-              <span>producto 0</span>
-              <strong>XX.XXX</strong>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-image placeholder-image">
-              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
-            </div>
-            <div class="product-info">
-              <span>Nombre del</span>
-              <span>producto 0</span>
-              <strong>XX.XXX</strong>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-image placeholder-image">
-              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
-            </div>
-            <div class="product-info">
-              <span>Nombre del</span>
-              <span>producto 0</span>
-              <strong>XX.XXX</strong>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-image placeholder-image">
-              <img src="/img/Sin%20foto.png" alt="Producto sin foto" />
-            </div>
-            <div class="product-info">
-              <span>Nombre del</span>
-              <span>producto 0</span>
-              <strong>XX.XXX</strong>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <nav class="category-bar" aria-label="Categorías">
-        <button class="category-item active">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v10H4zM7 8V6h10v2"></path></svg>
-          <span>Electrónica</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10v12H7zM9 8V5h6v3"></path></svg>
-          <span>Alimentos</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h10v9H7zm2-5h6v5H9z"></path></svg>
-          <span>Bebidas</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17V7h10v10M9 7V5h6v2"></path></svg>
-          <span>Indumentaria</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10v9H7zm2 0V5h6v3"></path></svg>
-          <span>Juegos</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16h12l-1.5-7.5h-9zM9 8V6a3 3 0 0 1 6 0v2"></path></svg>
-          <span>Automotor</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M7 18V9h10v9M9 9V6h6v3"></path></svg>
-          <span>Hogar</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg>
-          <span>Otros</span>
-        </button>
-      </nav>
 
       <footer class="footer">
         <div class="footer-socials">

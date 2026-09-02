@@ -597,3 +597,90 @@ svg {
     white-space: normal;
   }
 }
+
+.cart-link {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  background: #ff5d5d;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.user-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 6px;
+  border: 1px solid #dfe3e6;
+  background: #fff;
+  border-radius: 999px;
+  color: #1f2427;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #13b89f, #0d9d88);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.user-name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.product-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-emoji {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.product-info small {
+  display: block;
+  margin-top: 3px;
+  color: #13b89f;
+  font-weight: 700;
+}
+
+.product-form {
+  margin-top: 10px;
+}
+
+.product-add-btn {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #13b89f, #0d9d88);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.65rem 0.7rem;
+  cursor: pointer;
+}

@@ -1,91 +1,263 @@
-// Importo express para poder utilizarlo.
 const express = require("express");
+const path = require("path");
 
-// Ejecuto la función express() y la guardo en app.
 const app = express();
 
-const getCurrentUser = (req) => {
-  const cookieHeader = req.headers.cookie || "";
-  const match = cookieHeader.match(/(?:^|;\s*)sessionUser=([^;]+)/);
+const products = [
+  { id: "jack-daniels", name: "Jack Daniel's Honey", subtitle: "750ml · Premium", price: 19900, image: "/img/whisky.png", keywords: ["whisky", "jack", "daniels", "honey", "bebida", "alcohol"] },
+  { id: "combo-hamburguesa", name: "Combo Hamburguesa", subtitle: "Incluye gaseosa + papas", price: 5000, image: "/img/Sin%20foto.png", keywords: ["hamburguesa", "combo", "comida", "papas", "gaseosa", "fast food"] },
+  { id: "coca-cola", name: "Coca Cola", subtitle: "2 unidades · 600ml", price: 760, image: "/img/Sin%20foto.png", keywords: ["coca", "cola", "gaseosa", "bebida", "refresco"] },
+  { id: "alitas-bbq", name: "Alitas BBQ", subtitle: "1kg · Picante", price: 4200, image: "/img/Sin%20foto.png", keywords: ["alitas", "bbq", "pollo", "picante", "comida"] },
+  { id: "helado-vainilla", name: "Helado Vainilla", subtitle: "500ml · Premium", price: 2900, image: "/img/Sin%20foto.png", keywords: ["helado", "vainilla", "postre", "dulce", "frio"] },
+  { id: "cafe-especial", name: "Café de Especialidad", subtitle: "250gr · Intenso", price: 3400, image: "/img/Sin%20foto.png", keywords: ["cafe", "café", "especial", "bebida", "cafeina", "espresso"] }
+];
 
-  if (!match) return null;
+const defaultUser = {
+  name: "Ana Gómez",
+  email: "ana@mi.ecommerce.com",
+  password: "123456",
+  avatar: "AG"
+};
 
+function parseCookies(req) {
+  const raw = req.headers.cookie || "";
+  return raw.split(";").reduce((acc, item) => {
+    const trimmed = item.trim();
+    if (!trimmed) return acc;
+    const [key, ...rest] = trimmed.split("=");
+    if (!key) return acc;
+    acc[key] = decodeURIComponent(rest.join("="));
+    return acc;
+  }, {});
+}
+
+function getCookieValue(req, key) {
+  const cookies = parseCookies(req);
+  return cookies[key] || null;
+}
+
+function readCart(req) {
   try {
-    return JSON.parse(decodeURIComponent(match[1]));
+    const raw = getCookieValue(req, "cart");
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function writeCart(res, cart) {
+  res.append("Set-Cookie", `cart=${encodeURIComponent(JSON.stringify(cart))}; Path=/; HttpOnly`);
+}
+
+function readUser(req) {
+  try {
+    const raw = getCookieValue(req, "sessionUser");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && parsed.name ? parsed : null;
   } catch (error) {
     return null;
   }
-};
+}
 
+function writeUser(res, user) {
+  res.append("Set-Cookie", `sessionUser=${encodeURIComponent(JSON.stringify(user))}; Path=/; HttpOnly`);
+}
+
+function clearCookie(res, key) {
+  res.append("Set-Cookie", `${key}=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly`);
+}
+
+function getCartItems(req) {
+  const cart = readCart(req);
+  return cart.map((item) => {
+    const product = products.find((p) => p.id === item.id);
+    if (!product) return null;
+    return {
+      ...product,
+      quantity: item.quantity || 0,
+      subtotal: (product.price || 0) * (item.quantity || 0)
+    };
+  }).filter(Boolean);
+}
+
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+
+app.use(express.static(path.join(__dirname, "assets")));
 app.use(express.urlencoded({ extended: true }));
 
-// Permite que el navegador acceda directamente a los archivos que están dentro de assets.
-app.use(express.static("assets"));
-
 app.use((req, res, next) => {
-  res.locals.currentUser = getCurrentUser(req);
+  const user = readUser(req);
+  const cart = readCart(req);
+  const cartCount = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+
+  res.locals.currentUser = user;
+  res.locals.cartCount = cartCount;
+  res.locals.products = products;
+  res.locals.formatPrice = (value) => Number(value || 0).toLocaleString("es-AR");
   next();
 });
 
-// Para renderizar una vista, usamos EJS como motor.
-app.set("view engine", "ejs");
-
-// Para que las peticiones HTTP de tipo GET a la ruta / ejecuten la función.
 app.get("/", (req, res) => {
-    res.render("pages/index", { currentUser: getCurrentUser(req) }); // Renderiza el archivo index dentro de pages.
-})
+  const searchTerm = (req.query.search || "").trim().toLowerCase();
+  const visibleProducts = !searchTerm
+    ? products
+    : products.filter((product) => {
+        const haystack = [
+          product.name,
+          product.subtitle,
+          product.id,
+          ...(product.keywords || [])
+        ].join(" ").toLowerCase();
+        return haystack.includes(searchTerm);
+      });
 
-app.get("/products", (req, res) => {
-    res.render("pages/product", { currentUser: getCurrentUser(req) });
-})
-
-app.get("/cart", (req, res) => {
-    res.render("pages/cart", { currentUser: getCurrentUser(req) });
-})
-
-app.get("/checkout", (req, res) => {
-    res.render("pages/checkout", { currentUser: getCurrentUser(req) });
-})
+  res.render("pages/index", { products: visibleProducts, searchTerm });
+});
 
 app.get("/register", (req, res) => {
-    res.render("pages/register", { currentUser: getCurrentUser(req) });
-})
+  res.render("pages/register", { error: null });
+});
+
+app.post("/register", (req, res) => {
+  const email = (req.body.email || "").trim();
+  const password = (req.body.password || "").trim();
+
+  if (!email || !password) {
+    return res.render("pages/register", { error: "Completá email y contraseña." });
+  }
+
+  const username = email.split("@")[0].replace(/[._-]+/g, " ").trim() || "Usuario";
+  const user = {
+    name: username,
+    email,
+    password,
+    avatar: username
+      .split(" ")
+      .map((part) => part[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "U"
+  };
+
+  writeUser(res, user);
+  return res.redirect("/");
+});
 
 app.get("/login", (req, res) => {
-    res.render("pages/login", { currentUser: getCurrentUser(req) });
-})
+  res.render("pages/login", { error: null });
+});
 
 app.post("/login", (req, res) => {
-  const name = String(req.body.name || "").trim();
-  const password = String(req.body.password || "").trim();
+  const username = (req.body.username || req.body.user || "").trim();
+  const password = (req.body.password || "").trim();
 
-  if (!name || !password) {
-    return res.status(400).render("pages/login", {
-      currentUser: null,
-      error: "Ingresá tu nombre de usuario y tu contraseña."
-    });
+  if (!username || !password) {
+    return res.render("pages/login", { error: "Completá tu usuario y contraseña." });
   }
 
   const user = {
-    name: name.replace(/\s+/g, " "),
-    avatar: ""
+    ...defaultUser,
+    name: username || defaultUser.name,
+    avatar: (username || defaultUser.name)
+      .split(" ")
+      .map((part) => part[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "AG",
+    password: password || defaultUser.password,
+    email: `${(username || "ana").toLowerCase().replace(/\s+/g, ".")}@mi.ecommerce.com`
   };
 
-  res.setHeader(
-    "Set-Cookie",
-    `sessionUser=${encodeURIComponent(JSON.stringify(user))}; Path=/; Max-Age=86400; SameSite=Lax`
-  );
+  writeUser(res, user);
+  return res.redirect("/");
+});
 
+app.post("/logout", (req, res) => {
+  clearCookie(res, "sessionUser");
   res.redirect("/");
 });
 
-app.get("/logout", (req, res) => {
-  res.setHeader(
-    "Set-Cookie",
-    "sessionUser=; Path=/; Max-Age=0; SameSite=Lax"
-  );
-  res.redirect("/");
+app.get("/account", (req, res) => {
+  if (!res.locals.currentUser) {
+    return res.redirect("/login");
+  }
+
+  const maskedPassword = (res.locals.currentUser.password || defaultUser.password)
+    .split("")
+    .map(() => "•")
+    .join("");
+
+  res.render("pages/account", { user: res.locals.currentUser, maskedPassword });
 });
 
-// Iniciamos el servidor que va a escuchar peticiones en el puerto 3000.
-app.listen(3000, () => { console.log("✅ ⚙️  El servidor está listo  ⚙️  ✅")})
+app.get("/cart", (req, res) => {
+  const cartItems = getCartItems(req);
+  const subtotal = cartItems.reduce((sum, item) => sum + item.subtotal, 0);
+  res.render("pages/cart", { cartItems, subtotal, total: subtotal });
+});
+
+app.post("/cart/add", (req, res) => {
+  const productId = req.body.productId;
+  const product = products.find((item) => item.id === productId);
+
+  if (!product) {
+    return res.redirect(req.get("Referrer") || "/");
+  }
+
+  const cart = readCart(req);
+  const existing = cart.find((item) => item.id === productId);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({ id: productId, quantity: 1 });
+  }
+
+  writeCart(res, cart);
+  res.redirect(req.get("Referrer") || "/");
+});
+
+app.post("/cart/update", (req, res) => {
+  const productId = req.body.productId;
+  const action = req.body.action;
+  const cart = readCart(req);
+  const index = cart.findIndex((item) => item.id === productId);
+
+  if (index >= 0) {
+    if (action === "increase") {
+      cart[index].quantity += 1;
+    }
+
+    if (action === "decrease") {
+      cart[index].quantity -= 1;
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+    }
+  }
+
+  writeCart(res, cart);
+  res.redirect("/cart");
+});
+
+app.post("/checkout", (req, res) => {
+  const cart = readCart(req);
+  if (!cart.length) {
+    return res.redirect("/cart");
+  }
+
+  clearCookie(res, "cart");
+  res.redirect("/order-success");
+});
+
+app.get("/order-success", (req, res) => {
+  res.render("pages/order-success");
+});
+
+app.listen(3000, () => {
+  console.log("✅ ⚙️  El servidor está listo  ⚙️  ✅");
+});
