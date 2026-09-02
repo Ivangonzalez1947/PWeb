@@ -36,12 +36,26 @@
               <path d="M4 5h2l2.3 9.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 7H7"></path>
             </svg>
           </button>
-          <button class="header-icon" aria-label="Usuario">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="8" r="3.2"></circle>
-              <path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"></path>
-            </svg>
-          </button>
+
+          <% if (currentUser && currentUser.name) { %>
+            <a href="/logout" class="header-user" aria-label="Usuario" title="Cerrar sesión">
+              <% if (currentUser.avatar) { %>
+                <img class="header-user__avatar header-user__avatar--image" src="<%= currentUser.avatar %>" alt="<%= currentUser.name %>" />
+              <% } else { %>
+                <span class="header-user__avatar">
+                  <%= currentUser.name.split(' ').slice(0, 2).map(part => part[0]).join('').toUpperCase() %>
+                </span>
+              <% } %>
+              <span class="header-user__name"><%= currentUser.name %></span>
+            </a>
+          <% } else { %>
+            <a href="/login" class="header-icon" aria-label="Usuario" title="Iniciar sesión">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.2"></circle>
+                <path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"></path>
+              </svg>
+            </a>
+          <% } %>
         </div>
       </header>
 

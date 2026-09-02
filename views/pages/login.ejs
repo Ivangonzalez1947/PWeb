@@ -29,19 +29,19 @@
 
         <h1>¡Hola!</h1>
 
-        <form class="login-form">
+        <form class="login-form" action="/login" method="POST">
 
           <!-- USUARIO -->
           <div class="form-group">
 
-            <label for="user">
+            <label for="name">
               Tu nombre de usuario
             </label>
 
             <input
-              type="user"
-              id="user"
-              name="user"
+              type="text"
+              id="name"
+              name="name"
               placeholder="Tu nombre de usuario"
               required
             >
@@ -66,10 +66,14 @@
 
           </div>
 
+          <% if (typeof error !== 'undefined' && error) { %>
+            <p class="form-error"><%= error %></p>
+          <% } %>
+
           <!-- BOTÓN -->
-          <a href="/" class="login-button">
+          <button type="submit" class="login-button">
             Iniciar Sesión
-          </a>
+          </button>
 
         </form>
 
