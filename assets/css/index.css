@@ -444,6 +444,11 @@ svg {
   line-height: 1.25;
 }
 
+.product-info a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .product-info strong {
   color: var(--text);
   font-size: 0.64rem;

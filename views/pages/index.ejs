@@ -149,11 +149,11 @@
             <div class="product-grid">
               <% products.forEach((product) => { %>
                 <article class="product-card">
-                  <div class="product-image">
+                  <a href="/product?id=<%= encodeURIComponent(product.id) %>" class="product-image">
                     <img src="<%= product.image %>" alt="<%= product.name %>" />
-                  </div>
+                  </a>
                   <div class="product-info">
-                    <span><%= product.name %></span>
+                    <a href="/product?id=<%= encodeURIComponent(product.id) %>"><span><%= product.name %></span></a>
                     <strong><%= product.subtitle %></strong>
                     <small><%= formatPrice(product.price) %> pts</small>
                   </div>

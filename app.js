@@ -119,7 +119,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/product", (req, res) => {
-  const product = products.find((item) => item.id === "jack-daniels") || products[0];
+  const product = products.find((item) => item.id === req.query.id) || products[0];
   res.render("pages/product", { product });
 });
 

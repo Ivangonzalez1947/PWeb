@@ -198,6 +198,7 @@ svg {
   place-items: center;
   overflow: hidden;
   font-size: 2.5rem;
+  text-decoration: none;
 }
 
 .item-thumb img {
@@ -217,6 +218,7 @@ svg {
   font-size: 1.1rem;
   font-weight: 700;
   color: #1f2427;
+  text-decoration: none;
 }
 
 .item-meta {
