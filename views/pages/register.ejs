@@ -10,226 +10,78 @@
 
 <body>
 
-  <!-- HEADER -->
   <header class="header">
-
     <a href="/" class="logo">
       <span class="logo-mi">Mi</span><span class="logo-ecommerce">Ecommerce</span>
     </a>
-
   </header>
 
-
-  <!-- PÁGINA PRINCIPAL -->
   <main class="register-page">
-
     <div class="register-background">
-
       <div class="register-card">
-
         <h1>¡Regístrate!</h1>
 
-        <form class="register-form">
+        <% if (error) { %>
+          <p class="error-message"><%= error %></p>
+        <% } %>
 
-          <!-- EMAIL -->
+        <form class="register-form" method="POST" action="/register">
           <div class="form-group">
-
-            <label for="email">
-              Tu email
-            </label>
-
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Tu email"
-              required
-            >
-
+            <label for="email">Tu email</label>
+            <input type="email" id="email" name="email" placeholder="Tu email" required>
           </div>
 
-
-          <!-- CONTRASEÑA -->
           <div class="form-group">
-
-            <label for="password">
-              Tu nueva contraseña
-            </label>
-
-            <input
-              type="password"
-              id="password"
-              name="password"
-              placeholder="Tu nueva contraseña"
-              required
-            >
-
+            <label for="password">Tu nueva contraseña</label>
+            <input type="password" id="password" name="password" placeholder="Tu nueva contraseña" required>
           </div>
 
-
-          <!-- REPETIR CONTRASEÑA -->
           <div class="form-group">
-
-            <label for="repeat-password">
-              Repite tu contraseña
-            </label>
-
-            <input
-              type="password"
-              id="repeat-password"
-              name="repeat-password"
-              placeholder="Repite tu contraseña"
-              required
-            >
-
+            <label for="repeat-password">Repite tu contraseña</label>
+            <input type="password" id="repeat-password" name="repeat-password" placeholder="Repite tu contraseña" required>
           </div>
 
-
-          <!-- BOTÓN -->
-          <button
-            type="submit"
-            class="register-button"
-          >
-            Crear Cuenta
-          </button>
-
+          <button type="submit" class="register-button">Crear Cuenta</button>
         </form>
 
-
-        <!-- ENLACE LOGIN -->
         <p class="login-link">
-
           ¿Ya tienes cuenta?
-
-          <a href="/login">
-            Inicia Sesión
-          </a>
-
+          <a href="/login">Inicia Sesión</a>
         </p>
-
       </div>
-
     </div>
-
   </main>
 
-
-  <!-- FOOTER -->
   <footer class="footer">
-
-    <!-- REDES SOCIALES -->
     <div class="footer-socials">
-
-      <a
-        href="https://www.x.com"
-        aria-label="X"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src="/logos/x.png"
-          alt="Logo X"
-        >
+      <a href="https://www.x.com" aria-label="X" target="_blank" rel="noopener noreferrer">
+        <img src="/logos/x.png" alt="Logo X">
       </a>
-
-
-      <a
-        href="https://www.facebook.com"
-        aria-label="Facebook"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src="/logos/facebook.png"
-          alt="Logo Facebook"
-        >
+      <a href="https://www.facebook.com" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+        <img src="/logos/facebook.png" alt="Logo Facebook">
       </a>
-
-
-      <a
-        href="https://www.instagram.com"
-        aria-label="Instagram"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src="/logos/instagram.png"
-          alt="Logo Instagram"
-        >
+      <a href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+        <img src="/logos/instagram.png" alt="Logo Instagram">
       </a>
-
-
-      <a
-        href="https://www.youtube.com"
-        aria-label="Youtube"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src="/logos/youtube.png"
-          alt="Logo Youtube"
-        >
+      <a href="https://www.youtube.com" aria-label="Youtube" target="_blank" rel="noopener noreferrer">
+        <img src="/logos/youtube.png" alt="Logo Youtube">
       </a>
-
     </div>
 
-
-    <!-- COPYRIGHT -->
     <div class="footer-center">
-
-      <p>
-        © MiEcommerce. Todos los derechos reservados.
-      </p>
-
+      <p>© MiEcommerce. Todos los derechos reservados.</p>
     </div>
 
-
-    <!-- TIENDAS -->
     <div class="footer-stores">
-
-      <!-- APP STORE -->
-      <a
-        href="https://www.apple.com/la/app-store/"
-        class="store-link"
-        aria-label="App Store"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-
-        <img
-          src="/logos/appstore.png"
-          alt=""
-        >
-
-        <span>
-          App Store
-        </span>
-
+      <a href="https://www.apple.com/la/app-store/" class="store-link" aria-label="App Store" target="_blank" rel="noopener noreferrer">
+        <img src="/logos/appstore.png" alt="">
+        <span>App Store</span>
       </a>
-
-
-      <!-- GOOGLE PLAY -->
-      <a
-        href="https://play.google.com/store"
-        class="store-link"
-        aria-label="Google Play"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-
-        <img
-          src="/logos/googleplay.png"
-          alt=""
-        >
-
-        <span>
-          Google Play
-        </span>
-
+      <a href="https://play.google.com/store" class="store-link" aria-label="Google Play" target="_blank" rel="noopener noreferrer">
+        <img src="/logos/googleplay.png" alt="">
+        <span>Google Play</span>
       </a>
-
     </div>
-
   </footer>
 
 </body>
