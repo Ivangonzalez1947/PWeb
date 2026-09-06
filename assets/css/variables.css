@@ -1,0 +1,35 @@
+/* ==================================================
+   VARIABLES GLOBALES
+   Valores reutilizados en todo el proyecto.
+   Modificar aquí permite mantener una identidad visual consistente.
+   ================================================== */
+
+:root {
+  /* Colores de marca */
+  --color-primary: #13b89f;
+  --color-primary-dark: #0d9d88;
+
+  /* Fondos y superficies */
+  --color-background: #f4f4f4;
+  --color-background-soft: #f3f7f6;
+  --color-surface: #ffffff;
+
+  /* Texto */
+  --color-text: #202426;
+  --color-text-dark: #222222;
+  --color-muted: #747d82;
+
+  /* Bordes */
+  --color-border: #dfe3e6;
+  --color-border-soft: #e9edf2;
+
+  /* Colores neutros de controles */
+  --color-dark: #424b4d;
+  --color-dark-hover: #2d3436;
+
+  /* Forma */
+  --radius-pill: 999px;
+
+  /* Tipografía */
+  --font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}

@@ -1,0 +1,41 @@
+<%
+  const cardVariant = variant === "related" ? "related" : "home";
+  const cardUrl = cardVariant === "related"
+    ? `/product/${encodeURIComponent(product.id)}`
+    : `/product?id=${encodeURIComponent(product.id)}`;
+%>
+
+<article class="product-card product-card--<%= cardVariant %>">
+  <a
+    href="<%= cardUrl %>"
+    class="product-card__image"
+    <% if (cardVariant === "related") { %>aria-label="Ver <%= product.name %>"<% } %>
+  >
+    <img src="<%= product.image %>" alt="<%= product.name %>" />
+  </a>
+
+  <div class="product-card__content">
+    <div class="product-card__details">
+      <a href="<%= cardUrl %>" class="product-card__name">
+        <% if (cardVariant === "related") { %>
+          <h3><%= product.name %></h3>
+        <% } else { %>
+          <%= product.name %>
+        <% } %>
+      </a>
+      <span class="product-card__subtitle"><%= product.subtitle %></span>
+    </div>
+
+    <div class="product-card__price">
+      <strong><%= formatPrice(product.price) %></strong>
+      <small>PUNTOS</small>
+    </div>
+  </div>
+
+  <% if (cardVariant === "home") { %>
+    <form action="/cart/add" method="POST" class="product-card__form">
+      <input type="hidden" name="productId" value="<%= product.id %>" />
+      <button type="submit" class="product-card__add-button">Agregar</button>
+    </form>
+  <% } %>
+</article>

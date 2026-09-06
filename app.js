@@ -4,13 +4,121 @@ const path = require("path");
 const app = express();
 
 const products = [
-  { id: "jack-daniels", name: "Jack Daniel's Honey", subtitle: "750ml · Premium", price: 19900, image: "/img/whisky.png", keywords: ["whisky", "jack", "daniels", "honey", "bebida", "alcohol"] },
-  { id: "combo-hamburguesa", name: "Combo Hamburguesa", subtitle: "Incluye gaseosa + papas", price: 5000, image: "/img/Sin%20foto.png", keywords: ["hamburguesa", "combo", "comida", "papas", "gaseosa", "fast food"] },
-  { id: "coca-cola", name: "Coca Cola", subtitle: "2 unidades · 600ml", price: 760, image: "/img/Sin%20foto.png", keywords: ["coca", "cola", "gaseosa", "bebida", "refresco"] },
-  { id: "alitas-bbq", name: "Alitas BBQ", subtitle: "1kg · Picante", price: 4200, image: "/img/Sin%20foto.png", keywords: ["alitas", "bbq", "pollo", "picante", "comida"] },
-  { id: "helado-vainilla", name: "Helado Vainilla", subtitle: "500ml · Premium", price: 2900, image: "/img/Sin%20foto.png", keywords: ["helado", "vainilla", "postre", "dulce", "frio"] },
-  { id: "cafe-especial", name: "Café de Especialidad", subtitle: "250gr · Intenso", price: 3400, image: "/img/Sin%20foto.png", keywords: ["cafe", "café", "especial", "bebida", "cafeina", "espresso"] }
+  {
+    id: "jack-daniels",
+    name: "Whiskey Jack Daniel's Honey",
+    subtitle: "750ml · Premium",
+    category: "Bebidas",
+    price: 19900,
+    image: "/img/whisky.png",
+    images: ["/img/whisky.png", "/img/JackDaniels2.png", "/img/JackDaniels3.png"],
+    description: [
+      "Un licor de whiskey Jack Daniel's con una mezcla de especias suaves, miel y el sabor característico de Tennessee.",
+      "Presenta aromas de caramelo y roble, con notas de vainilla y un acabado redondeado.",
+      "No incluye vasos. Las fotografías son ilustrativas."
+    ],
+    keywords: ["whisky", "whiskey", "jack", "daniels", "honey", "bebida", "alcohol"]
+  },
+  {
+    id: "combo-hamburguesa",
+    name: "Combo Hamburguesa",
+    subtitle: "Incluye gaseosa + papas",
+    category: "Alimentos",
+    price: 5000,
+    image: "/img/Sin%20Foto.png",
+    images: ["/img/Sin%20Foto.png"],
+    description: [
+      "Combo de hamburguesa acompañado de papas y gaseosa.",
+      "La presentación puede variar según disponibilidad."
+    ],
+    keywords: ["hamburguesa", "combo", "comida", "alimentos", "papas", "gaseosa", "fast food"]
+  },
+  {
+    id: "coca-cola",
+    name: "Coca Cola",
+    subtitle: "2 unidades · 600ml",
+    category: "Bebidas",
+    price: 760,
+    image: "/img/cocacola.png",
+    images: ["/img/cocacola.png"],
+    description: [
+      "Pack de dos unidades de Coca Cola de 600ml.",
+      "Servir fría. La fotografía es ilustrativa."
+    ],
+    keywords: ["coca", "cola", "gaseosa", "bebida", "bebidas", "refresco"]
+  },
+  {
+    id: "alitas-bbq",
+    name: "Alitas BBQ",
+    subtitle: "1kg · Picante",
+    category: "Alimentos",
+    price: 4200,
+    image: "/img/Sin%20Foto.png",
+    images: ["/img/Sin%20Foto.png"],
+    description: [
+      "Porción de alitas de pollo con salsa barbacoa y un toque picante.",
+      "Producto preparado para compartir."
+    ],
+    keywords: ["alitas", "bbq", "pollo", "picante", "comida", "alimentos"]
+  },
+  {
+    id: "helado-vainilla",
+    name: "Helado Vainilla",
+    subtitle: "500ml · Premium",
+    category: "Alimentos",
+    price: 2900,
+    image: "/img/Sin%20Foto.png",
+    images: ["/img/Sin%20Foto.png"],
+    description: [
+      "Helado cremoso sabor vainilla en presentación de 500ml.",
+      "Conservar congelado hasta el momento de consumir."
+    ],
+    keywords: ["helado", "vainilla", "postre", "dulce", "frio", "alimentos"]
+  },
+  {
+    id: "cafe-especial",
+    name: "Café de Especialidad",
+    subtitle: "250gr · Intenso",
+    category: "Bebidas",
+    price: 3400,
+    image: "/img/Sin%20Foto.png",
+    images: ["/img/Sin%20Foto.png"],
+    description: [
+      "Café de especialidad de perfil intenso, presentado en un paquete de 250 gramos.",
+      "Ideal para espresso, filtro o cafetera italiana."
+    ],
+    keywords: ["cafe", "café", "especial", "bebida", "bebidas", "cafeina", "espresso"]
+  }
 ];
+
+// Ordena primero los productos de la misma categoría y luego los que
+// comparten palabras clave. De esta manera las sugerencias son relevantes.
+function getRelatedProducts(selectedProduct, limit = 4) {
+  return products
+    .filter((product) => product.id !== selectedProduct.id)
+    .map((product) => {
+      const sharedKeywords = product.keywords.filter((keyword) =>
+        selectedProduct.keywords.includes(keyword)
+      ).length;
+
+      const sameCategory = product.category === selectedProduct.category ? 10 : 0;
+
+      return {
+        product,
+        score: sameCategory + sharedKeywords
+      };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((item) => item.product);
+}
+
+// Se utiliza en la pantalla de error para ofrecer productos diferentes.
+function getRandomProducts(limit = 4) {
+  return [...products]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, limit);
+}
 
 const defaultUser = {
   name: "Ana Gómez",
@@ -70,6 +178,19 @@ function clearCookie(res, key) {
   res.append("Set-Cookie", `${key}=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly`);
 }
 
+const discountCodes = {
+  MI10: 10
+};
+
+function readDiscountCode(req) {
+  const code = (getCookieValue(req, "discountCode") || "").toUpperCase();
+  return discountCodes[code] ? code : "";
+}
+
+function writeDiscountCode(res, code) {
+  res.append("Set-Cookie", `discountCode=${encodeURIComponent(code)}; Path=/; HttpOnly`);
+}
+
 function getCartItems(req) {
   const cart = readCart(req);
   return cart.map((item) => {
@@ -81,6 +202,23 @@ function getCartItems(req) {
       subtotal: (product.price || 0) * (item.quantity || 0)
     };
   }).filter(Boolean);
+}
+
+function getCartSummary(req) {
+  const cartItems = getCartItems(req);
+  const subtotal = cartItems.reduce((sum, item) => sum + item.subtotal, 0);
+  const couponCode = readDiscountCode(req);
+  const discountPercent = couponCode ? discountCodes[couponCode] : 0;
+  const discount = Math.round(subtotal * discountPercent / 100);
+
+  return {
+    cartItems,
+    subtotal,
+    couponCode,
+    discountPercent,
+    discount,
+    total: Math.max(0, subtotal - discount)
+  };
 }
 
 app.set("view engine", "ejs");
@@ -118,10 +256,31 @@ app.get("/", (req, res) => {
   res.render("pages/index", { products: visibleProducts, searchTerm });
 });
 
-app.get("/product", (req, res) => {
-  const product = products.find((item) => item.id === req.query.id) || products[0];
-  res.render("pages/product", { product });
-});
+function showProductPage(req, res) {
+  const requestedId = (req.params.id || req.query.id || "").trim();
+
+  // Si se visita /product sin un ID, mostramos el producto principal.
+  const product = requestedId
+    ? products.find((item) => item.id === requestedId)
+    : products[0];
+
+  if (!product) {
+    return res.status(404).render("pages/product", {
+      product: null,
+      relatedProducts: getRandomProducts()
+    });
+  }
+
+  return res.render("pages/product", {
+    product,
+    relatedProducts: getRelatedProducts(product)
+  });
+}
+
+// Conservamos la ruta que ya utiliza el proyecto y agregamos la ruta con ID
+// solicitada como bonus en el User Story.
+app.get("/product", showProductPage);
+app.get("/product/:id", showProductPage);
 
 app.get("/register", (req, res) => {
   res.render("pages/register", { error: null });
@@ -200,9 +359,26 @@ app.get("/account", (req, res) => {
 });
 
 app.get("/cart", (req, res) => {
-  const cartItems = getCartItems(req);
-  const subtotal = cartItems.reduce((sum, item) => sum + item.subtotal, 0);
-  res.render("pages/cart", { cartItems, subtotal, total: subtotal });
+  const summary = getCartSummary(req);
+  const couponState = req.query.coupon;
+  let couponMessage = "";
+  let couponStatus = "";
+
+  if (couponState === "applied" && summary.couponCode) {
+    couponMessage = `Código ${summary.couponCode} aplicado: ${summary.discountPercent}% de descuento.`;
+    couponStatus = "success";
+  }
+
+  if (couponState === "invalid") {
+    couponMessage = "El código ingresado no es válido.";
+    couponStatus = "error";
+  }
+
+  res.render("pages/cart", {
+    ...summary,
+    couponMessage,
+    couponStatus
+  });
 });
 
 app.post("/cart/add", (req, res) => {
@@ -249,6 +425,37 @@ app.post("/cart/update", (req, res) => {
   res.redirect("/cart");
 });
 
+app.post("/cart/remove", (req, res) => {
+  const productId = req.body.productId;
+  const cart = readCart(req).filter((item) => item.id !== productId);
+
+  writeCart(res, cart);
+  res.redirect("/cart");
+});
+
+app.post("/cart/coupon", (req, res) => {
+  const discountCode = (req.body.discountCode || "").trim().toUpperCase();
+  const isAlphanumeric = /^[A-Z0-9]+$/.test(discountCode);
+
+  if (!isAlphanumeric || !discountCodes[discountCode]) {
+    clearCookie(res, "discountCode");
+    return res.redirect("/cart?coupon=invalid");
+  }
+
+  writeDiscountCode(res, discountCode);
+  return res.redirect("/cart?coupon=applied");
+});
+
+app.get("/checkout", (req, res) => {
+  const summary = getCartSummary(req);
+
+  if (!summary.cartItems.length) {
+    return res.redirect("/cart");
+  }
+
+  return res.render("pages/checkout", summary);
+});
+
 app.post("/checkout", (req, res) => {
   const cart = readCart(req);
   if (!cart.length) {
@@ -256,6 +463,7 @@ app.post("/checkout", (req, res) => {
   }
 
   clearCookie(res, "cart");
+  clearCookie(res, "discountCode");
   res.redirect("/order-success");
 });
 

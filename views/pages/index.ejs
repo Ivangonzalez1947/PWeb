@@ -3,141 +3,156 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/partials.css" />
     <link rel="stylesheet" href="/css/index.css" />
     <title>MiEcommerce</title>
   </head>
-  <body>
+  <body class="page-home">
     <div class="page-shell">
-      <header class="header">
-        <a href="/" class="logo">
-          <span class="logo-mi">Mi</span><span class="logo-ecommerce">Ecommerce</span>
-        </a>
+      <%- include("../partials/header") %>
 
-        <form action="/" method="GET" class="search-wrap" role="search">
-          <span class="search-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="5.5"></circle>
-              <path d="M16 16L21 21"></path>
-            </svg>
-          </span>
-          <input
-            type="text"
-            name="search"
-            value="<%= searchTerm || '' %>"
-            placeholder="Buscar productos"
-            aria-label="Buscar productos"
-          />
-          <button class="search-button" type="submit" aria-label="Buscar">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M10 7l5 5-5 5"></path>
-            </svg>
-          </button>
-        </form>
+<nav class="category-bar" aria-label="Categorías">
 
-        <div class="header-actions">
-          <a href="/cart" class="header-icon cart-link" aria-label="Carrito" title="Ver carrito">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="9" cy="18" r="1.5"></circle>
-              <circle cx="17" cy="18" r="1.5"></circle>
-              <path d="M4 5h2l2.3 9.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 7H7"></path>
-            </svg>
-            <% if (cartCount > 0) { %>
-              <span class="cart-badge"><%= cartCount %></span>
-            <% } %>
-          </a>
+  <button type="button" class="category-item active">
+    <img
+      src="/logos/CatElectronica.png"
+      class="category-icon"
+      alt=""
+      aria-hidden="true"
+    >
+    <span>Electrónica</span>
+  </button>
 
-          <% if (currentUser) { %>
-            <a href="/account" class="user-bubble" aria-label="Mi cuenta">
-              <span class="user-avatar"><%= currentUser.avatar %></span>
-              <span class="user-name"><%= currentUser.name %></span>
-            </a>
-          <% } else { %>
-            <a href="/login" class="header-icon" aria-label="Usuario" title="Iniciar sesión">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="8" r="3.2"></circle>
-                <path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"></path>
-              </svg>
-            </a>
-          <% } %>
-        </div>
-      </header>
+  <button type="button" class="category-item">
+    <img
+      src="/logos/CatAlimentos.png"
+      class="category-icon"
+      alt=""
+      aria-hidden="true"
+    >
+    <span>Alimentos</span>
+  </button>
 
-      <nav class="category-bar" aria-label="Categorías">
-        <button class="category-item active">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v10H4zM7 8V6h10v2"></path></svg>
-          <span>Electrónica</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10v12H7zM9 8V5h6v3"></path></svg>
-          <span>Alimentos</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h10v9H7zm2-5h6v5H9z"></path></svg>
-          <span>Bebidas</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17V7h10v10M9 7V5h6v2"></path></svg>
-          <span>Indumentaria</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10v9H7zm2 0V5h6v3"></path></svg>
-          <span>Juegos</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16h12l-1.5-7.5h-9zM9 8V6a3 3 0 0 1 6 0v2"></path></svg>
-          <span>Automotor</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M7 18V9h10v9M9 9V6h6v3"></path></svg>
-          <span>Hogar</span>
-        </button>
-        <button class="category-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg>
-          <span>Otros</span>
-        </button>
-      </nav>
+  <button type="button" class="category-item">
+    <img
+      src="/logos/CatBebidas.png"
+      class="category-icon"
+      alt=""
+      aria-hidden="true"
+    >
+    <span>Bebidas</span>
+  </button>
+
+  <button type="button" class="category-item">
+    <img
+      src="/logos/CatIndumentaria.png"
+      class="category-icon"
+      alt=""
+      aria-hidden="true"
+    >
+    <span>Indumentaria</span>
+  </button>
+
+  <button type="button" class="category-item">
+    <img
+      src="/logos/CatJuegos.png"
+      class="category-icon"
+      alt=""
+      aria-hidden="true"
+    >
+    <span>Juegos</span>
+  </button>
+
+  <button type="button" class="category-item">
+    <img
+      src="/logos/CatAutomotor.png"
+      class="category-icon"
+      alt=""
+      aria-hidden="true"
+    >
+    <span>Automotor</span>
+  </button>
+
+  <button type="button" class="category-item">
+    <img
+      src="/logos/CatHogar.png"
+      class="category-icon"
+      alt=""
+      aria-hidden="true"
+    >
+    <span>Hogar</span>
+  </button>
+
+  <!-- Todavía no hay una imagen para la categoría Otros -->
+  <button type="button" class="category-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 12h12M12 6v12"></path>
+    </svg>
+    <span>Otros</span>
+  </button>
+
+</nav>
 
       <main class="main-content">
-        <section class="promo-row" aria-label="Promociones">
-          <article class="promo-card promo-card--featured">
-            <img src="/img/publicidad.png" alt="Promoción" />
-            <div class="promo-copy">
-              <span class="promo-badge">50% OFF</span>
-              <h3>En combo plus</h3>
-              <small>Canjeando 50.000 puntos</small>
-            </div>
-          </article>
+        <div class="promo-strip">
 
-          <article class="promo-card promo-card--soft promo-card--pink">
-            <div class="promo-art promo-art--mask"></div>
-            <img src="/img/publicidad.png" alt="Promoción" />
-            <div class="promo-copy">
-              <span class="promo-badge">50% OFF</span>
-              <h3>En combo gold</h3>
-              <small>Canjeando 80.000 puntos</small>
-            </div>
-          </article>
+  <section class="promo-row" aria-label="Promociones">
 
-          <article class="promo-card promo-card--soft promo-card--beige">
-            <div class="promo-art promo-art--faces"></div>
-            <img src="/img/publicidad.png" alt="Promoción" />
-            <div class="promo-copy">
-              <span class="promo-badge">65% OFF</span>
-              <h3>En combo diamand</h3>
-              <small>Canjeando 150.000 puntos</small>
-            </div>
-          </article>
+    <article class="promo-card">
 
-          <article class="promo-card promo-card--soft promo-card--cream">
-            <div class="promo-art promo-art--portrait"></div>
-            <img src="/img/publicidad.png" alt="Promoción" />
-            <div class="promo-copy">
-              <span class="promo-badge">80% OFF</span>
-              <h3>En combo platinum</h3>
-              <small>Canjeando 200.000 puntos</small>
-            </div>
-          </article>
-        </section>
+      <img
+        src="/logos/portadaDisneyMain.png"
+        alt="Promoción Combo Disney"
+        class="promo-cover"
+      >
+
+      <div class="promo-content">
+
+        <img
+          src="/logos/portadaDisney.png"
+          alt="Disney Combo Star+"
+          class="promo-icon"
+        >
+
+        <div class="promo-copy">
+          <h3>50% OFF en Combo Plus</h3>
+          <p>Canjeando 50.000 puntos</p>
+          <p>MiEcommerce.</p>
+        </div>
+
+      </div>
+
+    </article>
+
+    <article class="promo-card">
+
+      <img
+        src="/logos/portadaHbomaxMain.png"
+        alt="Promoción HBO Max"
+        class="promo-cover"
+      >
+
+      <div class="promo-content">
+
+        <img
+          src="/logos/portadaHbomax.jpg"
+          alt="HBO Max"
+          class="promo-icon"
+        >
+        <div class="promo-copy">
+          <h3>50% OFF en HBO Max</h3>
+          <p>Canjeando 50.000 puntos</p>
+          <p>MiEcommerce.</p>
+        </div>
+
+      </div>
+
+    </article>
+
+  </section>
+
+</div>
 
         <section class="interest-section">
           <h2>Te puede interesar</h2>
@@ -148,57 +163,97 @@
           <% } else { %>
             <div class="product-grid">
               <% products.forEach((product) => { %>
-                <article class="product-card">
-                  <a href="/product?id=<%= encodeURIComponent(product.id) %>" class="product-image">
-                    <img src="<%= product.image %>" alt="<%= product.name %>" />
-                  </a>
-                  <div class="product-info">
-                    <a href="/product?id=<%= encodeURIComponent(product.id) %>"><span><%= product.name %></span></a>
-                    <strong><%= product.subtitle %></strong>
-                    <small><%= formatPrice(product.price) %> pts</small>
-                  </div>
-                  <form action="/cart/add" method="POST" class="product-form">
-                    <input type="hidden" name="productId" value="<%= product.id %>" />
-                    <button type="submit" class="product-add-btn">Agregar</button>
-                  </form>
-                </article>
+                <%- include("../partials/productCard", { product, variant: "home" }) %>
               <% }) %>
             </div>
           <% } %>
         </section>
+
+              <nav class="category-bar category-bar--bottom" aria-label="Categorías al final de la página">
+
+                <button type="button" class="category-item active">
+                  <img
+                    src="/logos/CatElectronica.png"
+                    class="category-icon"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                  <span>Electrónica</span>
+                </button>
+
+                <button type="button" class="category-item">
+                  <img
+                    src="/logos/CatAlimentos.png"
+                    class="category-icon"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                  <span>Alimentos</span>
+                </button>
+
+                <button type="button" class="category-item">
+                  <img
+                    src="/logos/CatBebidas.png"
+                    class="category-icon"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                  <span>Bebidas</span>
+                </button>
+
+                <button type="button" class="category-item">
+                  <img
+                    src="/logos/CatIndumentaria.png"
+                    class="category-icon"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                  <span>Indumentaria</span>
+                </button>
+
+                <button type="button" class="category-item">
+                  <img
+                    src="/logos/CatJuegos.png"
+                    class="category-icon"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                  <span>Juegos</span>
+                </button>
+
+                <button type="button" class="category-item">
+                  <img
+                    src="/logos/CatAutomotor.png"
+                    class="category-icon"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                  <span>Automotor</span>
+                </button>
+
+                <button type="button" class="category-item">
+                  <img
+                    src="/logos/CatHogar.png"
+                    class="category-icon"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                  <span>Hogar</span>
+                </button>
+
+                <!-- Todavía no hay una imagen para la categoría Otros -->
+                <button type="button" class="category-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 12h12M12 6v12"></path>
+                  </svg>
+                  <span>Otros</span>
+                </button>
+
+              </nav>
+
       </main>
 
-      <footer class="footer">
-        <div class="footer-socials">
-          <a href="https://www.x.com" aria-label="X" target="_blank" rel="noopener noreferrer">
-            <img src="/logos/x.png" alt="Logo X" />
-          </a>
-          <a href="https://www.facebook.com" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
-            <img src="/logos/facebook.png" alt="Logo Facebook" />
-          </a>
-          <a href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-            <img src="/logos/instagram.png" alt="Logo Instagram" />
-          </a>
-          <a href="https://www.youtube.com" aria-label="Youtube" target="_blank" rel="noopener noreferrer">
-            <img src="/logos/youtube.png" alt="Logo Youtube" />
-          </a>
-        </div>
-
-        <div class="footer-center">
-          <p>© MiEcommerce. Todos los derechos reservados.</p>
-        </div>
-
-        <div class="footer-stores">
-          <a href="https://www.apple.com/la/app-store/" class="store-link" aria-label="App Store" target="_blank" rel="noopener noreferrer">
-            <img src="/logos/appstore.png" alt="App Store" />
-            <span>App Store</span>
-          </a>
-          <a href="https://play.google.com/store" class="store-link" aria-label="Google Play" target="_blank" rel="noopener noreferrer">
-            <img src="/logos/googleplay.png" alt="Google Play" />
-            <span>Google Play</span>
-          </a>
-        </div>
-      </footer>
+      <%- include("../partials/footer") %>
     </div>
   </body>
 </html>

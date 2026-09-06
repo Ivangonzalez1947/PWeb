@@ -3,15 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/variables.css" />
     <link rel="stylesheet" href="/css/login.css" />
     <title>MiEcommerce | Login</title>
   </head>
-  <body>
-    <header class="header">
-      <a href="/" class="logo">
-        <span class="logo-mi">Mi</span><span class="logo-ecommerce">Ecommerce</span>
-      </a>
-    </header>
+  <body class="page-login">
+    <%- include("../partials/auth-header") %>
 
     <main class="login-page">
       <div class="login-background">
@@ -44,36 +41,6 @@
       </p>
     </main>
 
-    <footer class="footer">
-      <div class="footer-socials">
-        <a href="https://www.x.com" aria-label="X" target="_blank" rel="noopener noreferrer">
-          <img src="/logos/x.png" alt="Logo X" />
-        </a>
-        <a href="https://www.facebook.com" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
-          <img src="/logos/facebook.png" alt="Logo Facebook" />
-        </a>
-        <a href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-          <img src="/logos/instagram.png" alt="Logo Instagram" />
-        </a>
-        <a href="https://www.youtube.com" aria-label="Youtube" target="_blank" rel="noopener noreferrer">
-          <img src="/logos/youtube.png" alt="Logo Youtube" />
-        </a>
-      </div>
-
-      <div class="footer-center">
-        <p>© MiEcommerce. Todos los derechos reservados.</p>
-      </div>
-
-      <div class="footer-stores">
-        <a href="https://www.apple.com/la/app-store/" class="store-link" aria-label="App Store" target="_blank" rel="noopener noreferrer">
-          <img src="/logos/appstore.png" alt="App Store" />
-          <span>App Store</span>
-        </a>
-        <a href="https://play.google.com/store" class="store-link" aria-label="Google Play" target="_blank" rel="noopener noreferrer">
-          <img src="/logos/googleplay.png" alt="Google Play" />
-          <span>Google Play</span>
-        </a>
-      </div>
-    </footer>
+    <%- include("../partials/auth-footer") %>
   </body>
 </html>
