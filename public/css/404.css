@@ -1,0 +1,53 @@
+/* BASE */
+
+.page-not-found {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--color-background);
+    color: #1f2427
+}
+
+/* CONTENIDO */
+.not-found {
+    flex: 1; /* permite que el contenido principal ocupe el espacio disponible y empuje el footer para abajo.*/
+    width: 100%;
+    box-sizing: border-box;
+    padding: 64px 20px;
+    text-align: center;
+}
+
+.not-found__code {
+    margin: 0;
+    color: var(--color-primary);
+    font-size: clamp(5rem, 15vw, 9rem); /* clamp() adapta el tamaño de los textos entre un mínimo y un máximo. */
+    font-weight: 800;
+    line-height: 1;
+}
+
+.not-found h1 {
+    margin: 20px 0 16px;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+}
+
+.not-found__message {
+    max-width: 520px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+}
+
+.not-found__link {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #1f2427;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.not-found__link:hover {
+    text-decoration: underline;
+}

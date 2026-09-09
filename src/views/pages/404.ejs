@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale 1.0" />
+
+        <link rel="stylesheet" href="/css/variables.css" /> 
+        <link rel="stylesheet" href="/css/partials.css" />
+        <link rel="stylesheet" href="/css/404.css" />
+
+        <title>MiEcommerce | Página no encontrada</title>
+    </head>
+
+    <body class="page-not-found">
+        <%- include("../partials/header") %>
+        
+        <main class="not-found">
+          
+            <p class="not-found__code">404</p>
+
+            <h1>Página no encontrada</h1>
+
+            <p class="not-found__message">
+                La dirección que ingresaste no existe.
+                Podés volver al inicio y así seguis explorando nuestros productos!
+            </p>
+
+            <a href="/" class="not-found__link">Volver al inicio</a>
+        </main>
+
+        <%- include("../partials/footer") %>
+    </body>
+
+</html>

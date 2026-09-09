@@ -7,6 +7,7 @@ const accountRoutes = require("./src/routes/accountRoutes");
 const cartRoutes = require("./src/routes/cartRoutes");
 const checkoutRoutes = require("./src/routes/checkoutRoutes");
 const viewLocals = require("./src/middleware/viewLocals");
+const errorController = require("./src/controllers/errorController");
 
 const app = express();
 
@@ -25,6 +26,8 @@ app.use("/", authRoutes);
 app.use("/account", accountRoutes);
 app.use("/cart", cartRoutes);
 app.use("/", checkoutRoutes);
+
+app.use(errorController.notFound) // Si ninguna ruta respondió, muestro 404.
 
 app.listen(3000, () => {
   console.log("✅ ⚙️  El servidor está listo  ⚙️  ✅");
