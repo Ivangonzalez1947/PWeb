@@ -60,46 +60,40 @@
           <h2>Resumen del pedido</h2>
 
           <div class="order-items">
-            <div class="summary-item">
-              <div class="summary-thumb">🥃</div>
-              <div class="summary-meta">
-                <span class="summary-name">Jack Daniel's</span>
-                <span class="summary-qty">Cantidad: 1</span>
-              </div>
-              <div class="summary-price">19.900</div>
-            </div>
+            <% cartItems.forEach((item) => { %>
+              <div class="summary-item">
+                <div class="summary-thumb">
+                  <img src="<%= item.image %>" alt="<%= item.name %>" />
+                </div>
 
-            <div class="summary-item">
-              <div class="summary-thumb">🍔</div>
-              <div class="summary-meta">
-                <span class="summary-name">Combo Hamburguesa</span>
-                <span class="summary-qty">Cantidad: 1</span>
-              </div>
-              <div class="summary-price">5.000</div>
-            </div>
+                <div class="summary-meta">
+                  <span class="summary-name"><%= item.name %></span>
+                  <span class="summary-qty">
+                    Cantidad: <%= item.quantity %>
+                  </span>
+                </div>
 
-            <div class="summary-item">
-              <div class="summary-thumb">🥤</div>
-              <div class="summary-meta">
-                <span class="summary-name">Coca Cola</span>
-                <span class="summary-qty">Cantidad: 2</span>
+                <div class="summary-price">
+                  <%= formatPrice(item.subtotal) %>
+                </div>
               </div>
-              <div class="summary-price">1.520</div>
-            </div>
+            <% }); %>
           </div>
 
           <div class="totals">
             <div class="total-line">
               <span>Subtotal</span>
-              <span>26.420</span>
+              <span><%= formatPrice(subtotal) %></span>
             </div>
+
             <div class="total-line">
               <span>Descuento</span>
-              <span>-0</span>
+              <span>-<%= formatPrice(discount) %></span>
             </div>
+
             <div class="total-line total-line--grand">
               <span>Total</span>
-              <span>26.420</span>
+              <span><%= formatPrice(total) %></span>
             </div>
           </div>
         </aside>

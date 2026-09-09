@@ -152,6 +152,14 @@ svg {
   background: linear-gradient(135deg, #f4efe8, #dfe8ed);
 }
 
+/* Ajusta la imagen del producto al recuadro del resumen. */
+.summary-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 .summary-meta {
   flex: 1;
   min-width: 0;
@@ -225,10 +233,9 @@ svg {
   color: white;
 }
 
-.footer-socials,
-.footer-socials .social-icon,
-.footer-stores @media (max-width: 760px) {
-      .checkout-layout {
+/* Adaptaciones para pantallas de hasta 760px. */
+@media (max-width: 760px) {
+  .checkout-layout {
     grid-template-columns: 1fr;
   }
 
@@ -240,8 +247,7 @@ svg {
   .btn {
     width: 100%;
   }
-
-  }
+}
 
 @media (max-width: 520px) {
   .checkout-shell {
