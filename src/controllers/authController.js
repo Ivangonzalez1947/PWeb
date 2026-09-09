@@ -2,14 +2,14 @@ const { writeUser } = require("../utils/sessionUtils"); // Para poder guardar el
 const userModel = require("../models/userModel") // Consultar datos del usuario predeterminado.
 const { clearCookie } = require("../utils/cookiesUtils")
 
-// Muestra views/pages/register.ejs
+// Muestra src/views/pages/register.ejs
 function showRegister(req, res) {
     res.render("pages/register", {
         error: null // Significa que no hay mensaje de error para mostrar al abrir el formulario.
     });
 }
 
-// Muestra views/pages/login.ejs
+// Muestra src/views/pages/login.ejs
 function showLogin(req, res) {
     res.render("pages/login", {
         error: null
