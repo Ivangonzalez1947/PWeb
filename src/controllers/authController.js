@@ -19,27 +19,24 @@ function showLogin(req, res) {
 // Para poder procesar los datos enviados desde el formulario de registro.
 function register(req, res) {
     // Leo los campos del formulario y quito los espacios de los extremos.
+    const firstName = (req.body.firstname || "").trim();
+    const lastName = (req.body.lastname || "").trim();
     const email = (req.body.email || "").trim();
     const password = (req.body.password || "").trim();
 
     // Si falta algun dato, muestro error
-    if (!email || !password) {
-        return res.render("pages/register", {
-            error: "Completá email y contraseña!"
-        });
-    } 
+    if (!firstName || !lastName || !email || !password) {
+        return res.render("pages/register", { error: "Completá nombre, apellido, email y contraseña."});
+    }
 
-    // Genero un nombre a partir de la parte anterior al @.
-    // Reemplazo puntos y guiones por espacios.
-    const username = email.split("@")[0].replace(/[._-]+/g, "").trim() || "Usuario";
-
-    // Construyo el usuario de la sesión simulada.
+    // Construimos el usuario con los datos reales del formulario.
     const user = {
-        name: username,
+        name: `${firstName} ${lastName}`,
         email,
         password,
-        // Obtengo hasta dos iniciales para el avatar.
-        avatar: username.split(" ").map((part) => part[0]).slice(0, 2).join("").toUpperCase() || "U"
+
+        // Usamos la inicial del nombre y la del apellido.
+        avatar: `${firstName[0]}${lastName[0]}`.toUpperCase()
     };
 
     // Guardo el usuario en una cookie.
