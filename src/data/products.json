@@ -1,0 +1,115 @@
+[
+  {
+    "id": "jack-daniels",
+    "name": "Whiskey Jack Daniel's Honey",
+    "subtitle": "750ml · Premium",
+    "category": "Bebidas",
+    "price": 19900,
+    "image": "/img/whisky.png",
+    "images": ["/img/whisky.png", "/img/JackDaniels2.png", "/img/JackDaniels3.png"],
+    "description": [
+      "Un licor de whiskey Jack Daniel's con una mezcla de especias suaves, miel y el sabor característico de Tennessee.",
+      "Presenta aromas de caramelo y roble, con notas de vainilla y un acabado redondeado.",
+      "No incluye vasos. Las fotografías son ilustrativas."
+    ],
+    "keywords": ["whisky", "whiskey", "jack", "daniels", "honey", "bebida", "alcohol"]
+  },
+  {
+    "id": "combo-hamburguesa",
+    "name": "Combo Hamburguesa",
+    "subtitle": "Incluye gaseosa + papas",
+    "category": "Alimentos",
+    "price": 5000,
+    "image": "/img/comboburguer.jpg",
+    "images": ["/img/comboburguer.jpg"],
+    "description": [
+      "Combo de hamburguesa acompañado de papas y gaseosa.",
+      "La presentación puede variar según disponibilidad."
+    ],
+    "keywords": ["hamburguesa", "combo", "comida", "alimentos", "papas", "gaseosa", "fast food"]
+  },
+  {
+    "id": "coca-cola",
+    "name": "Coca Cola",
+    "subtitle": "2 unidades · 600ml",
+    "category": "Bebidas",
+    "price": 760,
+    "image": "/img/cocacola.png",
+    "images": ["/img/cocacola.png"],
+    "description": [
+      "Pack de dos unidades de Coca Cola de 600ml.",
+      "Servir fría. La fotografía es ilustrativa."
+    ],
+    "keywords": ["coca", "cola", "gaseosa", "bebida", "bebidas", "refresco"]
+  },
+  {
+    "id": "alitas-bbq",
+    "name": "Alitas BBQ",
+    "subtitle": "1kg · Picante",
+    "category": "Alimentos",
+    "price": 4200,
+    "image": "/img/alitasbbq.jpg",
+    "images": ["/img/alitasbbq.jpg"],
+    "description": [
+      "Porción de alitas de pollo con salsa barbacoa y un toque picante.",
+      "Producto preparado para compartir."
+    ],
+    "keywords": ["alitas", "bbq", "pollo", "picante", "comida", "alimentos"]
+  },
+  {
+    "id": "helado-vainilla",
+    "name": "Helado Vainilla",
+    "subtitle": "500ml · Premium",
+    "category": "Alimentos",
+    "price": 2900,
+    "image": "/img/heladovainilla.jpg",
+    "images": ["/img/heladovainilla.jpg"],
+    "description": [
+      "Helado cremoso sabor vainilla en presentación de 500ml.",
+      "Conservar congelado hasta el momento de consumir."
+    ],
+    "keywords": ["helado", "vainilla", "postre", "dulce", "frio", "alimentos"]
+  },
+  {
+    "id": "cafe-especial",
+    "name": "Café de Especialidad",
+    "subtitle": "250gr · Intenso",
+    "category": "Bebidas",
+    "price": 3400,
+    "image": "/img/cafe.jpg",
+    "images": ["/img/cafe.jpg"],
+    "description": [
+      "Café de especialidad de perfil intenso, presentado en un paquete de 250 gramos.",
+      "Ideal para espresso, filtro o cafetera italiana."
+    ],
+    "keywords": ["cafe", "café", "especial", "bebida", "bebidas", "cafeina", "espresso"]
+  },
+  {
+    "id": "pizza-peperoni",
+    "name": "Pizza de Peperoni",
+    "subtitle": "8 porciones",
+    "category": "Alimentos",
+    "price": 4700,
+    "image": "/img/pizzapeperoni.jpg",
+    "images": ["/img/pizzapeperoni.jpg"],
+    "description": [
+        "Pizza con salsa de tomate, abundante mozzarella y rodajas de pepperoni, horneada hasta lograr una masa dorada y crujiente.",
+        "Un clásico con un toque picante."
+    ],
+    "keywords": ["pizza", "peperoni", "comida", "alimentos", "alimento", "mozzarella", "crujiente"]
+  },
+  {
+    "id": "superpancho",
+    "name": "Superpancho",
+    "subtitle": "Incluye gaseosa",
+    "category": "Alimentos",
+    "price": 4100,
+    "image": "/img/superpancho.png",
+    "images": ["/img/superpancho.png"],
+    "description": [
+        "Superpancho con salchicha extralarga, pan suave y una combinación de ketchup, mostaza y mayonesa, coronado con crujientes papas pay.",
+        "Gaseosa a elección"
+    ],
+    "keywords": ["pancho", "salchicha", "papas", "pay", "aderezos", "gaseosa", "super"]
+  }
+]
