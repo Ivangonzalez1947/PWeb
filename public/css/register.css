@@ -178,6 +178,14 @@ body {
         0 0 0 3px rgba(19, 184, 159, 0.2);
 }
 
+/* Mensajes de validación del formulario */
+.register-errors {
+    margin: 0;
+    padding-left: 20px;
+    color: #b42318;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
 
 /* ---------- BOTÓN ---------- */
 

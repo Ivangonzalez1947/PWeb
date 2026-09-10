@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/css/variables.css" />
   <link rel="stylesheet" href="/css/register.css">
   <title>Registro</title>
+  <script src="/js/register.js" defer></script> <!-- defer hace que el archivo HTML se ejecute cuando ya fue procesado y sus elemetos están disponibles -->
 </head>
 
 <body class="page-register">
@@ -22,7 +23,18 @@
           <p class="error-message"><%= error %></p>
         <% } %>
 
-        <form class="register-form" method="POST" action="/register">
+        <form id="register-form" class="register-form" method="POST" action="/register" novalidate> <%# novalidate desactiva los mensajes automáticos de validación del navegador %>
+
+          <div class="form-group">
+            <label for="first-name">Tu nombre</label>
+            <input type="text" id="first-name" name="firstname" placeholder="Tu Nombre" autocomplete="given-name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="last-name">Tu apellido</label>
+            <input type="text" id="last-name" name="lastname" placeholder="Tu Apellido" autocomplete="family-name" required>
+          </div>
+
           <div class="form-group">
             <label for="email">Tu email</label>
             <input type="email" id="email" name="email" placeholder="Tu email" required>
@@ -38,6 +50,8 @@
             <input type="password" id="repeat-password" name="repeat-password" placeholder="Repite tu contraseña" required>
           </div>
 
+          <!-- Acá vamos a mostrar los errores que detectamos en el navegador -->
+          <ul id="register-errors" class="register-errors" aria-live="polite" hidden></ul>
           <button type="submit" class="register-button">Crear Cuenta</button>
         </form>
       </div>
