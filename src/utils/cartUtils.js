@@ -1,30 +1,28 @@
-const { getCookieValue } = require("./cookiesUtils"); // Importo la función que obtiene una cookie por su nombre.
-
-// Lee el carrito guardado en la cookie.
+/**
+ * Obtiene el carrito de la sesión.
+ * Si todavía no existe, lo inicializa como un arreglo vacío.
+ * @param {import("express").Request} req - Petición actual.
+ * @returns {Array<{productId: string, quantity: number}>} Carrito de la sesión.
+ */
 function readCart(req) {
-    try {
-        const raw = getCookieValue(req, "cart");
-
-        // Si no existe la cookie, devuelvo un carrito vacío.
-        if (!raw) return [];
-
-        // Convierto el texto JSON en un valor de JS.
-        const parsed = JSON.parse(raw);
-
-        // Compruebo que el valor sea un arreglo.
-        return Array.isArray(parsed) ? parsed : [];
-    } catch (error) {
-        // Si no puedo interpretar la cookie, uso un carrito vacío.
-        return [];
+    if (!Array.isArray(req.session.cart)) {
+        req.session.cart = [];
     }
+
+    return req.session.cart
 }
 
-// Guardo el carrito mediante la respuesta HTTP.
-function writeCart(res, cart) {
-    res.append("Set-Cookie", `cart=${encodeURIComponent(JSON.stringify(cart))}; Path=/; HttpOnly`);
+/**
+ * Guarda el arreglo del carrito en la sesión actual.
+ * @param {import("express").Request} req - Petición actual.
+ * @param {Array<{productId: string, quantity: number}>} cart - Carrito actualizado.
+ * @returns {void}
+ */
+function writeCart(req, cart) {
+    req.session.cart = cart;
 }
 
 module.exports = {
-    readCart,
+    readCart, 
     writeCart
 }

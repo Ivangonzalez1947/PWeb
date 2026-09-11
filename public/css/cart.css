@@ -428,6 +428,51 @@ body.page-cart {
   transform: translateY(-1px);
 }
 
+/* ---------- TÍTULO Y ACCIÓN DEL CARRITO ---------- */
+
+.cart-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cart-title-row h1 {
+  margin: 0;
+}
+
+.clear-cart-form {
+  margin: 0;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.clear-cart-button {
+  padding: 8px 8px 8px 12px;
+  border-width: 1px;                   /* Grosor. */
+  border-style: solid;                /* Tipo de línea. */
+  border-color: lightgray; /* Color. */
+  border-radius: 42px;                 /* Redondeado de las esquinas. */
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.5);
+  background: var(--color-surface);
+  color: var(--color-dark);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.clear-cart-button:hover {
+  text-decoration: none;
+  background: var(--color-dark);
+  color: var(--color-surface);
+}
+
+.clear-cart-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
 /* ---------- ESTADO VACÍO ---------- */
 
 .empty-cart {

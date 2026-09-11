@@ -4,7 +4,7 @@ const cartModel = require("../models/cartModel");
 const { clearCookie } = require("../utils/cookiesUtils");
 
 // Funciones que leen las cookies del carrito y del descuento.
-const { readCart } = require("../utils/cartUtils");
+const { readCart, writeCart } = require("../utils/cartUtils");
 const { readDiscountCode } = require("../utils/discountUtils");
 
 // Muestra la página para finalizar la compra.
@@ -35,8 +35,8 @@ function processCheckout(req, res) {
     return res.redirect("/cart");
   }
 
-  // Vaciamos el carrito y quitamos el descuento del navegador.
-  clearCookie(res, "cart");
+  // Vaciamos el carrito almacenado en la sesión y quitamos el descuento del navegador.
+  writeCart(req, []);
   clearCookie(res, "discountCode");
 
   // Redirigimos a la página de confirmación.

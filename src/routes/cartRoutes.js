@@ -14,5 +14,6 @@ router.post("/add", cartController.addToCart);
 router.post("/update", cartController.updateCart);
 router.post("/remove", cartController.removeFromCart);
 router.post("/coupon", cartController.applyCoupon);
+router.post("/clear", cartController.clearCart);
 
 module.exports = router;
