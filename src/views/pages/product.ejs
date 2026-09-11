@@ -84,20 +84,24 @@
           </section>
         <% } %>
 
-        <!-- Productos relacionados o sugeridos si el producto no existe. -->
-        <% if (relatedProducts && relatedProducts.length > 0) { %>
-          <section class="related-section" aria-labelledby="related-title">
-            <h2 id="related-title">
-              <%= product ? "También te puede interesar" : "Quizás te interesen estos productos" %>
-            </h2>
+        <!-- Productos relacionados o sugeridos (User Story #8). -->
+        <section class="related-section" aria-labelledby="related-title">
+          <h2 id="related-title">
+            <%= product ? "También te puede interesar" : "Quizás te interesen estos productos" %>
+          </h2>
 
+          <% if (relatedProducts && relatedProducts.length > 0) { %>
             <div class="related-grid">
               <% relatedProducts.forEach((relatedProduct) => { %>
                 <%- include("../partials/productCard", { product: relatedProduct, variant: "related" }) %>
               <% }) %>
             </div>
-          </section>
-        <% } %>
+          <% } else { %>
+            <div class="no-results" style="padding: 2rem 0; text-align: center; color: var(--text-secondary, #666);">
+              <p>No hay productos relacionados disponibles en este momento.</p>
+            </div>
+          <% } %>
+        </section>
 
         <!-- Misma barra de categorías utilizada en la página de inicio. -->
         <nav class="category-bar" aria-label="Categorías de productos">
