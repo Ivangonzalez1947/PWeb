@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/partials.css" />
+    <link rel="stylesheet" href="/css/product.css" />
+    <link rel="stylesheet" href="/css/category.css" />
+    <title>Categoría: <%= categoryName %> | MiEcommerce</title>
+  </head>
+  <body class="page-category">
+    <div class="page-shell">
+      <%- include("../partials/header") %>
+
+      <main class="main-content" style="max-width: 1200px; margin: 0 auto; padding: 2rem 1rem;">
+        <h1 class="category-title" style="margin-bottom: 1.5rem; text-transform: capitalize;">
+          Categoría: <%= categoryName %>
+        </h1>
+
+        <% if (products && products.length > 0) { %>
+          <div class="product-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem;">
+            <% products.forEach((product) => { %>
+              <%- include("../partials/productCard", { product, variant: "home" }) %>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="no-products-message" style="text-align: center; padding: 3rem 1rem;">
+            <h2>No encontramos productos para esta categoría</h2>
+            <p style="margin: 1rem 0;">Actualmente no hay artículos disponibles en "<%= categoryName %>".</p>
+            <a href="/" class="btn-back" style="display: inline-block; padding: 0.5rem 1rem; background-color: #008080; color: white; text-decoration: none; border-radius: 4px;">
+              Volver al inicio
+            </a>
+          </div>
+        <% } %>
+      </main>
+
+      <%- include("../partials/footer") %>
+    </div>
+  </body>
+</html>

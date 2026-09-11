@@ -26,7 +26,24 @@ function showProductPage(req, res) {
     });
 }
 
-// Exporto la función para conectarla a las rutas.
-module.exports = {
-    showProductPage
+// Atiendo la petición para filtrar productos por categoría.
+function getByCategory(req, res) {
+    const { categoryName } = req.params;
+    const allProducts = productModel.getAll();
+
+    // Filtramos comparando en minúsculas para evitar errores
+    const filteredProducts = allProducts.filter(
+        (product) => product.category && product.category.toLowerCase() === categoryName.toLowerCase()
+    );
+
+    return res.render("pages/categoryProducts", {
+        products: filteredProducts,
+        categoryName
+    });
 }
+
+// Exporto las funciones para conectarlas a las rutas.
+module.exports = {
+    showProductPage,
+    getByCategory
+};

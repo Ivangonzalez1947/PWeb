@@ -9,6 +9,9 @@ const productController = require("../controllers/productController.js");
 // Atiende /product y product?id=coca-cola
 router.get("/", productController.showProductPage);
 
+// Ruta para filtrar productos por categoría (debe ir ANTES de /:id)
+router.get("/categories/:categoryName", productController.getByCategory);
+
 // Atiende /product/jack-daniels, por ejemplo.
 router.get("/:id", productController.showProductPage); // id es un parámetro variable de la ruta
 
