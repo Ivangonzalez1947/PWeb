@@ -12,8 +12,11 @@ function index(req, res) {
     // Si no hay busqueda, el valor por defecto es una cadena vacía.
     const searchTerm = (req.query.search || "").trim().toLowerCase();
     
-    // ACA ESTA EL CAMBIO: Creamos una nueva lista con solo los primeros 5 productos.
+    // Creamos la lista con solo los primeros 5 productos para "Te puede interesar".
     const suggestedProducts = products.slice(0, 5);
+    
+    // NUEVO: Seleccionamos hasta 10 productos para "Los más pedidos" (User Story #7).
+    const topProducts = products.slice(0, 10);
     
     // Si no hay búsqueda, muestro todos los productos.
     // Si hay búsqueda, conservo los q coinciden.
@@ -24,8 +27,13 @@ function index(req, res) {
         return haystack.includes(searchTerm);
     });
 
-    // ACA ESTA EL SEGUNDO CAMBIO: Agregamos suggestedProducts para que la vista lo reconozca.
-    res.render("pages/index", { products: visibleProducts, searchTerm, suggestedProducts });
+    // Agregamos topProducts junto con lo demás para que la vista lo reconozca.
+    res.render("pages/index", { 
+        products: visibleProducts, 
+        searchTerm, 
+        suggestedProducts, 
+        topProducts 
+    });
 }
 
 // Exporto la función para poder conectarla con una ruta.

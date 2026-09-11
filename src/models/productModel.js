@@ -18,10 +18,10 @@ function readProducts() {
   const products = JSON.parse(content);
   // El catálogo tiene que ser un arreglo de productos.
   if (!Array.isArray(products)) {
-    throw new Error("El catálogo de productos debe ser un arreglo.")
+    throw new Error("El catálogo de productos debe ser un arreglo.");
   }
 
-  return products
+  return products;
 }
 
 /**
@@ -33,7 +33,7 @@ function getAll() {
 }
 
 /**
- * Busca un producto por su ID, si no encuentra devulve undefined.
+ * Busca un producto por su ID, si no encuentra devuelve undefined.
  * @param {*} id 
  * @returns product
  */
@@ -43,21 +43,20 @@ function getById(id) {
 }
 
 /**
- *  Ordena primero los productos de la misma categoría y luego los que
- *  comparten palabras clave. De esta manera las sugerencias son relevantes.
+ * Ordena primero los productos de la misma categoría y luego los que
+ * comparten palabras clave. De esta manera las sugerencias son relevantes.
  * @param {*} selectedProduct 
  * @param {*} limit 
  * @returns products
  */
 function getRelatedProducts(selectedProduct, limit = 4) {
-
   const products = readProducts();
 
   return products
     .filter((product) => product.id !== selectedProduct.id)
     .map((product) => {
-      const sharedKeywords = product.keywords.filter((keyword) =>
-        selectedProduct.keywords.includes(keyword)
+      const sharedKeywords = (product.keywords || []).filter((keyword) =>
+        (selectedProduct.keywords || []).includes(keyword)
       ).length;
 
       const sameCategory = product.category === selectedProduct.category ? 10 : 0;
@@ -78,6 +77,7 @@ function getRelatedProducts(selectedProduct, limit = 4) {
  * @returns products
  */
 function getRandomProducts(limit = 4) {
+  const products = readProducts();
   return [...products]
     .sort(() => Math.random() - 0.5)
     .slice(0, limit);
