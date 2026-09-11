@@ -154,6 +154,23 @@
 
 </div>
 
+        <!-- NUEVA SECCIÓN: Los más pedidos (User Story #7) -->
+        <section class="interest-section">
+          <h2>Los más pedidos</h2>
+          <% if (topProducts.length === 0) { %>
+            <div class="no-results">
+              <p>No hay productos destacados por el momento.</p>
+            </div>
+          <% } else { %>
+            <div class="product-grid">
+              <% topProducts.forEach((product) => { %>
+                <%- include("../partials/productCard", { product, variant: "home" }) %>
+              <% }) %>
+            </div>
+          <% } %>
+        </section>
+
+        <!-- SECCIÓN ANTERIOR: Te puede interesar -->
         <section class="interest-section">
           <h2>Te puede interesar</h2>
           <% if (suggestedProducts.length === 0) { %>
