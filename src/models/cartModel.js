@@ -5,7 +5,7 @@ const discountModel = require("./discountModel")
 function getItems(cart) {
     return cart.map((item) => {
         // Busco el producto correspondiente a este elemento del carrito
-        const product = productModel.getById(item.id);
+        const product = productModel.getById(item.productId);
 
         // Si el producto ya no existe, lo marco para descatarlo.
         if (!product) return null;
@@ -56,7 +56,7 @@ function addItem(cart, productId) {
   }
 
   // Buscamos si el producto ya está en el carrito.
-  const existing = cart.find((item) => item.id === productId);
+  const existing = cart.find((item) => item.productId === productId);
 
   if (existing) {
     // Si ya está, aumentamos su cantidad.
@@ -64,7 +64,7 @@ function addItem(cart, productId) {
   } else {
     // Si no está, lo incorporamos con una unidad.
     cart.push({
-      id: productId,
+      productId,
       quantity: 1
     });
   }
@@ -75,7 +75,7 @@ function addItem(cart, productId) {
 // Modifica la cantidad de un producto dentro del carrito.
 function updateQuantity(cart, productId, action) {
   // Buscamos la posición del producto en el arreglo.
-  const index = cart.findIndex((item) => item.id === productId);
+  const index = cart.findIndex((item) => item.productId === productId);
 
   // Si no está en el carrito, terminamos sin modificarlo.
   if (index === -1) {
@@ -98,7 +98,7 @@ function updateQuantity(cart, productId, action) {
 
 // Devuelve un nuevo arreglo sin el producto indicado.
 function removeItem(cart, productId) {
-  return cart.filter((item) => item.id !== productId);
+  return cart.filter((item) => item.productId !== productId);
 }
 
 module.exports = { 

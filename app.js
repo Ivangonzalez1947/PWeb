@@ -8,6 +8,7 @@ const cartRoutes = require("./src/routes/cartRoutes");
 const checkoutRoutes = require("./src/routes/checkoutRoutes");
 const viewLocals = require("./src/middleware/viewLocals");
 const errorController = require("./src/controllers/errorController");
+const createCartSession = require("./src/middleware/cartSession");
 
 const app = express();
 
@@ -16,6 +17,9 @@ app.set("views", path.join(__dirname, "src", "views"));
 
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
+
+// Habilitamos req.session antes de los manejadores que la van a usar.
+app.use(createCartSession()); // Devuelve el middleware y app.use lo incorpora al recorrido de las peticiones.
 
 // Preparo los datos compartidos antes de ejecutar las rutas.
 app.use(viewLocals);

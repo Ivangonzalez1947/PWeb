@@ -56,7 +56,7 @@ function addToCart(req, res) {
 
   // Guardamos el carrito únicamente si se agregó el producto.
   if (added) {
-    writeCart(res, cart);
+    writeCart(req, cart);
   }
 
   // Volvemos a la página desde la que se envió el formulario.
@@ -76,7 +76,7 @@ function updateCart(req, res) {
   cartModel.updateQuantity(cart, productId, action);
 
   // Guardamos el carrito y volvemos a mostrarlo.
-  writeCart(res, cart);
+  writeCart(req, cart);
   return res.redirect("/cart");
 }
 
@@ -92,7 +92,7 @@ function removeFromCart(req, res) {
   const updatedCart = cartModel.removeItem(cart, productId);
 
   // Guardamos el nuevo arreglo en la cookie.
-  writeCart(res, updatedCart);
+  writeCart(req, updatedCart);
 
   return res.redirect("/cart");
 }
@@ -119,10 +119,23 @@ function applyCoupon(req, res) {
   return res.redirect("/cart?coupon=applied");
 }
 
+
+function clearCart(req, res) {
+  // Reemplazo el carrito por un arreglo vacío.
+  writeCart(req, []);
+  
+  // Quito el cupón asociado al carrito anterior.
+  clearCookie(res, "discountCode");
+
+  // Volvemos al carrito para mostrar su estado vacío.
+  res.redirect("/cart")
+}
+
 module.exports = {
   showCart,
   addToCart,
   updateCart,
   removeFromCart,
-  applyCoupon
+  applyCoupon,
+  clearCart
 };
