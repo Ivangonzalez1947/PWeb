@@ -6,6 +6,8 @@ const { readCart, writeCart } = require("../utils/cartUtils");
 const { readDiscountCode, writeDiscountCode } = require("../utils/discountUtils");
 const discountModel = require("../models/discountModel"); // Consultamos los descuentos disponibles
 const { clearCookie } = require("../utils/cookiesUtils"); // Permite eliminar el descuento anterior si el código es inválido
+const checkoutDraftModel = require("../models/checkoutDraftModel");
+const { readDraftId, clearDraftId } = require("../utils/checkoutDraftUtils"); 
 
 // Muestra la página del carrito.
 function showCart(req, res) {
@@ -75,21 +77,36 @@ function updateCart(req, res) {
   // Delegamos la modificación al modelo.
   cartModel.updateQuantity(cart, productId, action);
 
+  // Si al disminuir la cantidad desapareció el último producto, entonces 
+  // descarto también el borrador y el descuento.
+  if (cart.length === 0) {
+    return clearCart(req, res);
+  }
+
   // Guardamos el carrito y volvemos a mostrarlo.
   writeCart(req, cart);
   return res.redirect("/cart");
 }
 
-// Procesa la petición para quitar un producto del carrito.
+/**
+ * Quita un producto y descarta el borrador si el carrito queda vacío.
+ * @param {import("express").Request} req - Petición recibida.
+ * @param {import("express").Response} res - Respuesta al navegador.
+ * @returns {void}
+ */
 function removeFromCart(req, res) {
   // Leemos el ID enviado por el formulario.
   const productId = req.body.productId;
-
   // Obtenemos el carrito actual.
   const cart = readCart(req);
 
   // El modelo devuelve un nuevo carrito sin ese producto.
   const updatedCart = cartModel.removeItem(cart, productId);
+
+  // Si quitamos el último producto, limpio toda la selección pendiente.
+  if (updatedCart.length === 0) {
+    return clearCart(req, res);
+  }
 
   // Guardamos el nuevo arreglo en la cookie.
   writeCart(req, updatedCart);
@@ -119,16 +136,30 @@ function applyCoupon(req, res) {
   return res.redirect("/cart?coupon=applied");
 }
 
-
+/**
+ * Vacía el carrito y elimina su borrador y descuento.
+ * @param {import("express").Request} req - Petición recibida.
+ * @param {import("express").Response} res - Respuesta al navegador.
+ * @returns {void}
+ */
 function clearCart(req, res) {
-  // Reemplazo el carrito por un arreglo vacío.
+
+  // Buscl el identificador del borrador de este navegador.
+  const draftId = readDraftId(req);
+
+  // Elimino la selección guardada en el arachivo.
+  if (draftId) {
+    checkoutDraftModel.remove(draftId);
+  }
+
+  // Elimino la cookie que identificaba ese borrador.
+  clearDraftId(res);
+
+  // Vacío el carrito de la sesión y quito el descuento.
   writeCart(req, []);
-  
-  // Quito el cupón asociado al carrito anterior.
   clearCookie(res, "discountCode");
 
-  // Volvemos al carrito para mostrar su estado vacío.
-  res.redirect("/cart")
+  return res.redirect("/cart")
 }
 
 module.exports = {

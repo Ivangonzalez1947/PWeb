@@ -111,5 +111,19 @@
         "Gaseosa a elección"
     ],
     "keywords": ["pancho", "salchicha", "papas", "pay", "aderezos", "gaseosa", "super"]
+  },
+  {
+    "id": "ryzen7-9800x3d",
+    "name": "Ryzen 7 9800X3D",
+    "subtitle": "8 núcleos y 16 hilos",
+    "category": "Electronica",
+    "price": 500000,
+    "image": "",
+    "images": [""],
+    "description": [
+        "Procesador AMD Ryzen 7 9800X3D con 8 núcleos y 16 hilos, ideal para gaming y tareas exigentes.",
+        "Cuenta con tecnología AMD 3D V-Cache y una frecuencia máxima de hasta 5.2 GHz."
+    ],
+    "keywords": ["amd", "ryzen", "9800x3d", "procesador", "cache", "cpu", "gaming", "computadora"]
   }
 ]

@@ -2,16 +2,54 @@
 const cartModel = require("../models/cartModel");
 // Permite eliminar las cookies del carrito y del descuento.
 const { clearCookie } = require("../utils/cookiesUtils");
+// Modelo que guarda y recupera los borradores del archivo JSON.
+const checkoutDraftModel = require("../models/checkoutDraftModel");
+// Funciones que identifican el borrador mediante una cookie.
+const { readDraftId, createDraftId, clearDraftId } = require("../utils/checkoutDraftUtils");
 
 // Funciones que leen las cookies del carrito y del descuento.
 const { readCart, writeCart } = require("../utils/cartUtils");
-const { readDiscountCode } = require("../utils/discountUtils");
+const { readDiscountCode, writeDiscountCode } = require("../utils/discountUtils");
 
-// Muestra la página para finalizar la compra.
+
+/**
+ * Guarda un borrador del carrito y muestra el checkout.
+ * Si no hay productos válidos, redirige al carrito.
+ * @param {import("express").Request} req - Petición recibida.
+ * @param {import("express").Response} res - Respuesta al navegador.
+ * @returns {void}
+ */
 function showCheckout(req, res) {
-  // Obtenemos los datos guardados en las cookies.
-  const cart = readCart(req);
-  const couponCode = readDiscountCode(req);
+  // Leo el estado actual del carrito y del descuento.
+  let cart = readCart(req);
+  let couponCode = readDiscountCode(req);
+
+  // Si el carrito está vacío, intento recuperar el borrador.
+  if (cart.length === 0) {
+    const savedDraftId = readDraftId(req);
+
+    const savedDraft = savedDraftId ? checkoutDraftModel.getById(savedDraftId) : undefined;
+
+    if (savedDraft) {
+      // Recupero los productos y el cupón de descuento del archivo.
+      cart = savedDraft.cart;
+
+      couponCode = savedDraft.couponCode || "";
+
+      // Restauro el carrito en la sesión actual.
+      writeCart(req, cart);
+
+      // Restauro también la cookie del descuento.
+      if (couponCode) {
+        writeDiscountCode(res, couponCode);
+      } else {
+        clearCookie(res, "discountCode");
+      }
+
+      // Actualizo el contador del header para esta respuesta.
+      res.locals.cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+    }
+  }
 
   // Calculamos el mismo resumen que utiliza la página del carrito.
   const summary = cartModel.getSummary(cart, couponCode);
@@ -21,11 +59,32 @@ function showCheckout(req, res) {
     return res.redirect("/cart");
   }
 
+  // Leo el ID que envío el navegador.
+  let draftId = readDraftId(req);
+
+  // Busco si corresponde a un borrador existente.
+  const existingDraft = draftId ? checkoutDraftModel.getById(draftId) : undefined;
+
+  // Si no existe un borrador, genero un ID nuevo.
+  if (!existingDraft) {
+    draftId = createDraftId(res);
+  }
+
+  // Guardo la selección actual y el código de descuento.
+  checkoutDraftModel.save(draftId, cart, couponCode);
+
   // Enviamos el resumen a la vista del checkout.
   return res.render("pages/checkout", summary);
 }
 
-// Procesa la finalización de la compra simulada.
+
+/**
+ * Finaliza la compra simulada y elimina su borrador.
+ * Vacía el carrito de la sesión y elimina el descuento.
+ * @param {import("express").Request} req - Petición recibida.
+ * @param {import("express").Response} res - Respuesta al navegador.
+ * @returns {void}
+ */
 function processCheckout(req, res) {
   // Leemos el carrito actual.
   const cart = readCart(req);
@@ -34,6 +93,17 @@ function processCheckout(req, res) {
   if (!cart.length) {
     return res.redirect("/cart");
   }
+
+  // Obtengo el identificador del borrador de este navegador.
+  const draftId = readDraftId(req);
+
+  // Elimino el borrador del archivo si tenemos un identificador.
+  if (draftId) {
+    checkoutDraftModel.remove(draftId);
+  }
+
+  // Quito del navegador el identificador del borrador tesrminado.
+  clearDraftId(res);
 
   // Vaciamos el carrito almacenado en la sesión y quitamos el descuento del navegador.
   writeCart(req, []);
