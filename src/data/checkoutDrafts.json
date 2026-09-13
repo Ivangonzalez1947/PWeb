@@ -1,0 +1,12 @@
+[
+  {
+    "id": "8e06d169-e848-4fe3-99dd-889cbfc0622a",
+    "cart": [
+      {
+        "productId": "coca-cola",
+        "quantity": 1
+      }
+    ],
+    "couponCode": ""
+  }
+]
