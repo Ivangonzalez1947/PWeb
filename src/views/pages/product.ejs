@@ -15,17 +15,18 @@
 
       <main class="product-page">
         <% if (product) { %>
-          <!-- Navegación para volver al listado y conocer la categoría actual. -->
+          <!-- Navegación secundaria con enlace a la categoría actual -->
           <nav class="breadcrumb" aria-label="Navegación secundaria">
             <a href="/" class="breadcrumb__back">← Volver al listado</a>
             <span aria-hidden="true">›</span>
-            <span><%= product.category %></span>
+            <a href="/categories/<%= encodeURIComponent(product.category) %>" class="breadcrumb__category">
+              <%= product.category %>
+            </a>
           </nav>
 
-          <!-- Información principal del producto. -->
+          <!-- Información principal del producto -->
           <section class="product-detail-card" aria-labelledby="product-title">
             <div class="product-gallery">
-              <!-- Cada miniatura funciona con teclado y permite cambiar la imagen principal. -->
               <div class="product-thumbnails" aria-label="Imágenes del producto">
                 <% product.images.forEach((image, index) => { %>
                   <button
@@ -44,8 +45,9 @@
               <div class="product-main-image">
                 <img
                   id="mainProductImage"
-                  src="<%= product.images[0] %>"
+                  src="<%= product.images[0] || '/img/sin foto.png' %>"
                   alt="<%= product.name %> - imagen principal"
+                  onerror="this.onerror=null; this.src='/img/sin foto.png';"
                 />
               </div>
             </div>
@@ -74,7 +76,7 @@
             </article>
           </section>
         <% } else { %>
-          <!-- Estado solicitado como bonus cuando el producto no existe. -->
+          <!-- Estado de error 404 cuando el producto no existe -->
           <section class="product-not-found" aria-labelledby="not-found-title">
             <span class="product-not-found__icon" aria-hidden="true">!</span>
             <p class="product-not-found__eyebrow">Error 404</p>
@@ -84,7 +86,7 @@
           </section>
         <% } %>
 
-        <!-- Productos relacionados o sugeridos (User Story #8). -->
+        <!-- Productos relacionados (misma categoría) -->
         <section class="related-section" aria-labelledby="related-title">
           <h2 id="related-title">
             <%= product ? "También te puede interesar" : "Quizás te interesen estos productos" %>
@@ -103,44 +105,44 @@
           <% } %>
         </section>
 
-        <!-- Misma barra de categorías utilizada en la página de inicio. -->
+        <!-- Barra de categorías conectada a /categories/:categoryName -->
         <nav class="category-bar" aria-label="Categorías de productos">
-          <a href="/?search=electrónica" class="category-item">
+          <a href="/categories/Electronica" class="category-item">
             <img src="/logos/CatElectronica.png" class="category-icon" alt="" aria-hidden="true" />
             <span>Electrónica</span>
           </a>
 
-          <a href="/?search=alimentos" class="category-item">
+          <a href="/categories/Alimentos" class="category-item">
             <img src="/logos/CatAlimentos.png" class="category-icon" alt="" aria-hidden="true" />
             <span>Alimentos</span>
           </a>
 
-          <a href="/?search=bebidas" class="category-item">
+          <a href="/categories/Bebidas" class="category-item">
             <img src="/logos/CatBebidas.png" class="category-icon" alt="" aria-hidden="true" />
             <span>Bebidas</span>
           </a>
 
-          <a href="/?search=indumentaria" class="category-item">
+          <a href="/categories/Indumentaria" class="category-item">
             <img src="/logos/CatIndumentaria.png" class="category-icon" alt="" aria-hidden="true" />
             <span>Indumentaria</span>
           </a>
 
-          <a href="/?search=juegos" class="category-item">
+          <a href="/categories/Juegos" class="category-item">
             <img src="/logos/CatJuegos.png" class="category-icon" alt="" aria-hidden="true" />
             <span>Juegos</span>
           </a>
 
-          <a href="/?search=automotor" class="category-item">
+          <a href="/categories/Automotor" class="category-item">
             <img src="/logos/CatAutomotor.png" class="category-icon" alt="" aria-hidden="true" />
             <span>Automotor</span>
           </a>
 
-          <a href="/?search=hogar" class="category-item">
+          <a href="/categories/Hogar" class="category-item">
             <img src="/logos/CatHogar.png" class="category-icon" alt="" aria-hidden="true" />
             <span>Hogar</span>
           </a>
 
-          <a href="/?search=otros" class="category-item">
+          <a href="/categories/Otros" class="category-item">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 12h12M12 6v12"></path>
             </svg>
@@ -154,7 +156,6 @@
 
     <% if (product) { %>
       <script>
-        // Cambia la imagen principal y mantiene visible cuál miniatura está seleccionada.
         const mainImage = document.getElementById("mainProductImage");
         const thumbnailButtons = document.querySelectorAll(".thumbnail-button");
 

@@ -1,8 +1,9 @@
 <%
   const cardVariant = variant === "related" ? "related" : "home";
-  const cardUrl = cardVariant === "related"
-    ? `/product/${encodeURIComponent(product.id)}`
-    : `/product?id=${encodeURIComponent(product.id)}`;
+  // Punto 5: La URL del detalle según la consigna debe ser /products/:id
+  const cardUrl = `/products/${encodeURIComponent(product.id)}`;
+  // Punto 4: Imagen por defecto si el producto no tiene foto
+  const productImage = product.image && product.image.trim() !== "" ? product.image : "/img/sin foto.png";
 %>
 
 <article class="product-card product-card--<%= cardVariant %>">
@@ -11,7 +12,11 @@
     class="product-card__image"
     <% if (cardVariant === "related") { %>aria-label="Ver <%= product.name %>"<% } %>
   >
-    <img src="<%= product.image %>" alt="<%= product.name %>" />
+    <img 
+      src="<%= productImage %>" 
+      alt="<%= product.name %>" 
+      onerror="this.onerror=null; this.src='/img/sin foto.png';"
+    />
   </a>
 
   <div class="product-card__content">
