@@ -6,16 +6,57 @@
     <link rel="stylesheet" href="/css/variables.css" />
     <link rel="stylesheet" href="/css/partials.css" />
     <link rel="stylesheet" href="/css/product.css" />
+    <link rel="stylesheet" href="/css/category.css" />
+
     <title>Categoría: <%= categoryName %> | MiEcommerce</title>
   </head>
   <body class="page-category">
     <div class="page-shell">
       <%- include("../partials/header") %>
 
-      <main class="main-content" style="max-width: 1200px; margin: 0 auto; padding: 2rem 1rem;">
-        <h1 class="category-title" style="margin-bottom: 1.5rem; text-transform: capitalize;">
-          Categoría: <%= categoryName %>
-        </h1>
+      <main class="main-content">
+        <%
+          // Relaciono cada categoría con su imagen.
+          const categoryIcons = {
+            electronica: "/logos/CatElectronica.png",
+            alimentos: "/logos/CatAlimentos.png",
+            bebidas: "/logos/CatBebidas.png",
+            indumentaria: "/logos/CatIndumentaria.png",
+            juegos: "/logos/CatJuegos.png",
+            automotor: "/logos/CatAutomotor.png",
+            hogar: "/logos/CatHogar.png"
+          };
+
+          // Permite reconocer tanto "Electrónica" como "Electronica".
+          const categoryKey = categoryName
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+
+          const categoryIcon = categoryIcons[categoryKey];
+          const productCount = products ? products.length : 0;
+        %>
+
+        <a href="/" class="category-back-link">← Volver al inicio</a>
+
+        <header class="category-heading">
+          <div class="category-heading__icon" aria-hidden="true">
+            <% if (categoryIcon) { %>
+              <img src="<%= categoryIcon %>" alt="" />
+            <% } else { %>
+              <span>＋</span>
+            <% } %>
+          </div>
+
+          <div class="category-heading__text">
+            <h1 class="category-heading__title"><%= categoryName %></h1>
+
+            <p class="category-heading__count">
+              <%= productCount %>
+              <%= productCount === 1 ? "producto disponible" : "productos disponibles" %>
+            </p>
+          </div>
+        </header>
 
         <% if (products && products.length > 0) { %>
           <div class="product-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem;">
