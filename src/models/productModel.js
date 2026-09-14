@@ -12,11 +12,9 @@ const PRODUCTS_FILE_PATH = path.join(__dirname, "..", "data", "products.json");
  * @returns products
  */
 function readProducts() {
-  // Leo el contenido como texto
-  const content = fs.readFileSync(PRODUCTS_FILE_PATH, "utf8"); // con uft8 indico que quiero obtener texto.
-  // Convierto el texto JSON en datos de JS.
+  const content = fs.readFileSync(PRODUCTS_FILE_PATH, "utf8");
   const products = JSON.parse(content);
-  // El catálogo tiene que ser un arreglo de productos.
+  
   if (!Array.isArray(products)) {
     throw new Error("El catálogo de productos debe ser un arreglo.");
   }
@@ -38,37 +36,34 @@ function getAll() {
  * @returns product
  */
 function getById(id) {
-    const products = readProducts();
-    return products.find((product) => product.id === id);
+  const products = readProducts();
+  return products.find((product) => product.id === id);
 }
 
 /**
- * Ordena primero los productos de la misma categoría y luego los que
- * comparten palabras clave. De esta manera las sugerencias son relevantes.
+ * Filtra únicamente productos de la MISMA categoría (Punto 3 de corrección).
+ * Excluye el producto actual y elige hasta 4 al azar si hay más.
  * @param {*} selectedProduct 
  * @param {*} limit 
  * @returns products
  */
 function getRelatedProducts(selectedProduct, limit = 4) {
+  if (!selectedProduct || !selectedProduct.category) return [];
+
   const products = readProducts();
 
-  return products
-    .filter((product) => product.id !== selectedProduct.id)
-    .map((product) => {
-      const sharedKeywords = (product.keywords || []).filter((keyword) =>
-        (selectedProduct.keywords || []).includes(keyword)
-      ).length;
+  // Filtrado estricto: misma categoría y diferente ID
+  const sameCategoryProducts = products.filter(
+    (product) =>
+      product.id !== selectedProduct.id &&
+      product.category &&
+      product.category.toLowerCase() === selectedProduct.category.toLowerCase()
+  );
 
-      const sameCategory = product.category === selectedProduct.category ? 10 : 0;
-
-      return {
-        product,
-        score: sameCategory + sharedKeywords
-      };
-    })
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map((item) => item.product);
+  // Si hay más de 4, seleccionamos 4 al azar
+  return sameCategoryProducts
+    .sort(() => Math.random() - 0.5)
+    .slice(0, limit);
 }
 
 /**
