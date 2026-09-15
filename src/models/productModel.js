@@ -40,48 +40,9 @@ function getById(id) {
   return products.find((product) => product.id === id);
 }
 
-/**
- * Filtra únicamente productos de la MISMA categoría (Punto 3 de corrección).
- * Excluye el producto actual y elige hasta 4 al azar si hay más.
- * @param {*} selectedProduct 
- * @param {*} limit 
- * @returns products
- */
-function getRelatedProducts(selectedProduct, limit = 4) {
-  if (!selectedProduct || !selectedProduct.category) return [];
-
-  const products = readProducts();
-
-  // Filtrado estricto: misma categoría y diferente ID
-  const sameCategoryProducts = products.filter(
-    (product) =>
-      product.id !== selectedProduct.id &&
-      product.category &&
-      product.category.toLowerCase() === selectedProduct.category.toLowerCase()
-  );
-
-  // Si hay más de 4, seleccionamos 4 al azar
-  return sameCategoryProducts
-    .sort(() => Math.random() - 0.5)
-    .slice(0, limit);
-}
-
-/**
- * Se utiliza en la pantalla de error para ofrecer productos diferentes.
- * @param {*} limit 
- * @returns products
- */
-function getRandomProducts(limit = 4) {
-  const products = readProducts();
-  return [...products]
-    .sort(() => Math.random() - 0.5)
-    .slice(0, limit);
-}
 
 // Exporto las funciones que van a poder utilizar otros archivos.
 module.exports = {
-  getAll, 
-  getRelatedProducts,
-  getRandomProducts,
-  getById
+    getAll,
+    getById
 };
