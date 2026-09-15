@@ -21,11 +21,18 @@ function errorHandler(err, req, res, next) {
     const currentUser = res.locals.currentUser ?? null;
     const cartCount = res.locals.cartCount ?? 0;
 
-    // Enviamos el estado HTTP 500 y una vista sin detalles técnicos.
-    return res.status(500).render("pages/500", {
+    return res.status(500).render("layouts/main", {
+        pageTitle: "MiEcommerce | Error interno",
+        pageStyles: ["/css/404.css"],
+        bodyClass: "page-not-found",
+        shellClass: "",
+        contentView: "../pages/500",
+
+        // Conservamos los valores de respaldo para el header.
         currentUser,
         cartCount
     });
+
 }
 
 module.exports = errorHandler;

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title><%= pageTitle %></title>
+
+    <!-- Estilos comunes de la tienda. -->
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/partials.css" />
+
+    <!-- Estilos específicos de la página actual. -->
+    <% pageStyles.forEach((stylesheet) => { %>
+      <link rel="stylesheet" href="<%= stylesheet %>" />
+    <% }); %>
+  </head>
+
+  <body class="<%= bodyClass %>">
+    <% if (shellClass) { %>
+      <div class="<%= shellClass %>">
+    <% } %>
+
+    <%- include("../partials/header") %>
+
+    <!-- Contenido específico de la página actual. -->
+    <%- include(contentView) %>
+
+    <%- include("../partials/footer") %>
+
+    <% if (shellClass) { %>
+      </div>
+    <% } %>
+  </body>
+</html>

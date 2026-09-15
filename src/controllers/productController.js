@@ -13,17 +13,32 @@ function showProductPage(req, res) {
     ? productModel.getById(requestedId)
     : productModel.getAll()[0];
 
-    // Si el producto no existe, respondo con HTTP 404.
+    // Si el producto no existe, conservo el estado HTTP 404.
     if (!product) {
-        return res.status(404).render("pages/product", {
-            product: null, relatedProducts: productModel.getRandomProducts()
+        return res.status(404).render("layouts/main", {
+            pageTitle: "Producto no encontrado | MiEcommerce",
+            pageStyles: ["/css/product.css"],
+            bodyClass: "page-product",
+            shellClass: "page-shell",
+            contentView: "../pages/product",
+
+            product: null,
+            relatedProducts: productModel.getRandomProducts()
         });
     }
 
-    // Muestro el producto encontrado y sus sugerencias.
-    return res.render("pages/product", {
-        product, relatedProducts: productModel.getRelatedProducts(product)
+    // Muestro el detalle dentro del layout compartido.
+    return res.render("layouts/main", {
+        pageTitle: `${product.name} | MiEcommerce`,
+        pageStyles: ["/css/product.css"],
+        bodyClass: "page-product",
+        shellClass: "page-shell",
+        contentView: "../pages/product",
+
+        product,
+        relatedProducts: productModel.getRelatedProducts(product)
     });
+
 }
 
 // Atiendo la petición para filtrar productos por categoría.
@@ -36,9 +51,20 @@ function getByCategory(req, res) {
         (product) => product.category && product.category.toLowerCase() === categoryName.toLowerCase()
     );
 
-    return res.render("pages/categoryProducts", {
-        products: filteredProducts,
-        categoryName
+    return res.render("layouts/main", {
+    // Configuración visual de la página.
+    pageTitle: `Categoría: ${categoryName} | MiEcommerce`,
+    pageStyles: [
+        "/css/product.css",
+        "/css/category.css"
+    ],
+    bodyClass: "page-category",
+    shellClass: "page-shell",
+    contentView: "../pages/categoryProducts",
+
+    // Datos para mostrar la categoría y sus productos.
+    products: filteredProducts,
+    categoryName
     });
 }
 

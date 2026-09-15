@@ -73,8 +73,17 @@ function showCheckout(req, res) {
   // Guardo la selección actual y el código de descuento.
   checkoutDraftModel.save(draftId, cart, couponCode);
 
-  // Enviamos el resumen a la vista del checkout.
-  return res.render("pages/checkout", summary);
+    return res.render("layouts/main", {
+      // Configuración visual del checkout.
+      pageTitle: "MiEcommerce | Pago",
+      pageStyles: ["/css/checkout.css"],
+      bodyClass: "page-checkout",
+      shellClass: "",
+      contentView: "../pages/checkout",
+
+    // Productos e importes calculados para esta compra.
+    ...summary
+  });
 }
 
 
@@ -113,10 +122,24 @@ function processCheckout(req, res) {
   return res.redirect("/order-success");
 }
 
-// Muestra la confirmación de la compra simulada.
-function showOrderSuccess(req, res) {
-  return res.render("pages/order-success");
-}
+  /**
+   * Muestra la confirmación de la compra simulada
+   * dentro del layout compartido.
+   *
+   * @param {import("express").Request} req - Petición recibida.
+   * @param {import("express").Response} res - Respuesta al navegador.
+   * @returns {void}
+   */
+  
+  function showOrderSuccess(req, res) {
+    return res.render("layouts/main", {
+      pageTitle: "MiEcommerce | Compra confirmada",
+      pageStyles: ["/css/order-success.css"],
+      bodyClass: "page-order-success",
+      shellClass: "",
+      contentView: "../pages/order-success"
+    });
+  }
 
 module.exports = {
   showCheckout,
