@@ -63,10 +63,12 @@
 
               <form action="/cart/add" method="POST">
                 <input type="hidden" name="productId" value="<%= product.id %>" />
-                <button type="submit" class="add-to-cart-button">
-                  Agregar al carrito
+                <button type="submit" class="add-to-cart-button"
+                <% if (product.stock === 0) { %>disabled<% } %>
+                >
+                <%= product.stock === 0 ? "Sin stock" : "Agregar al carrito" %>
                 </button>
-              </form>
+                </form>
 
               <div class="product-description">
                 <% product.description.forEach((paragraph) => { %>
