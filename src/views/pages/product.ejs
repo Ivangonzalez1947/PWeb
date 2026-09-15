@@ -1,18 +1,3 @@
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/css/variables.css" />
-    <link rel="stylesheet" href="/css/partials.css" />
-    <link rel="stylesheet" href="/css/product.css" />
-    <title><%= product ? product.name + " | MiEcommerce" : "Producto no encontrado | MiEcommerce" %></title>
-  </head>
-
-  <body class="page-product">
-    <div class="page-shell">
-      <%- include("../partials/header") %>
-
       <main class="product-page">
         <% if (product) { %>
           <!-- Navegación secundaria con enlace a la categoría actual -->
@@ -153,8 +138,6 @@
         </nav>
       </main>
 
-      <%- include("../partials/footer") %>
-    </div>
 
     <% if (product) { %>
       <script>
@@ -177,5 +160,3 @@
         });
       </script>
     <% } %>
-  </body>
-</html>

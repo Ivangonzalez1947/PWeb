@@ -8,5 +8,19 @@
       }
     ],
     "couponCode": ""
+  },
+  {
+    "id": "fb1c561e-3e06-470a-8872-52c97a247472",
+    "cart": [
+      {
+        "productId": "alitas-bbq",
+        "quantity": 1
+      },
+      {
+        "productId": "combo-hamburguesa",
+        "quantity": 1
+      }
+    ],
+    "couponCode": ""
   }
 ]

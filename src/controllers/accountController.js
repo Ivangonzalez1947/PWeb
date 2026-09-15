@@ -16,11 +16,20 @@ function showAccount(req, res) {
     // Esto solo modifica cómo se va a mostrar, no cifra la contraseña.
     const maskedPassword = (user.password || defaultUser.password).split("").map(() => "•").join("");
 
-    // Muestro la cuenta con los datos que necesita la vista.
-    return res.render("pages/account", {
+    return res.render("layouts/main", {
+        // Configuración visual de Mi cuenta.
+        pageTitle: "MiEcommerce | Mi cuenta",
+        pageStyles: ["/css/account.css"],
+        bodyClass: "page-account",
+        shellClass: "",
+        contentView: "../pages/account",
+
+        // Datos que necesita la vista.
         user,
         maskedPassword
     });
+
+
 }
 
 module.exports = {

@@ -37,8 +37,15 @@ function showCart(req, res) {
     couponStatus = "error";
   }
 
-  // Enviamos el resumen y los mensajes a la vista.
-  return res.render("pages/cart", {
+  return res.render("layouts/main", {
+    // Configuración visual del carrito.
+    pageTitle: "Carrito | MiEcommerce",
+    pageStyles: ["/css/cart.css"],
+    bodyClass: "page-cart",
+    shellClass: "cart-page-shell",
+    contentView: "../pages/cart",
+
+    // Productos, importes y mensajes del descuento.
     ...summary,
     couponMessage,
     couponStatus
