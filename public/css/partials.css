@@ -541,6 +541,7 @@
 }
 
 .product-card__image {
+  position: relative;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -589,6 +590,32 @@
   color: #aaa;
   font-weight: 600;
 }
+
+/* Aviso superpuesto en la esquina superior izquierda de la imagen. */
+.product-card__stock-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: #fde8e8;
+  color: #9b1c1c;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+/* Aspecto del botón cuando está deshabilitado. */
+.product-card__add-button:disabled {
+    background: #e5e7eb;
+    color: #59616b;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
 
 /* ---------- VARIANTE HOME ---------- */
 
@@ -720,6 +747,39 @@
   text-transform: uppercase;
 }
 
+/* Medidas consistentes dentro de las tarjetas en todas las páginas. */
+.product-card,
+.product-card * {
+  box-sizing: border-box;
+}
+
+/* Organización vertical de las tarjetas de inicio y categorías. */
+@media (min-width: 641px) {
+  .product-card--home {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  /* La imagen conserva su tamaño aunque el texto sea más largo. */
+  .product-card--home .product-card__image {
+    flex-shrink: 0;
+  }
+
+  /* El contenido ocupa el espacio disponible sobre el botón. */
+  .product-card--home .product-card__content {
+    flex: 1;
+    align-content: start;
+  }
+
+  /* El botón mantiene la misma separación respecto del borde inferior. */
+  .product-card--home .product-card__form {
+    margin: 10px 0 0;
+    flex-shrink: 0;
+  }
+}
+
+
 /* ---------- RESPONSIVE DE PRODUCT CARDS ---------- */
 
 @media (max-width: 1100px) {
@@ -826,26 +886,6 @@
   }
 }
 
-/* Aviso de producto sin stock. */
-.product-card__stock-badge {
-    display: inline-block;
-    align-self: flex-start;
-    margin: 8px;
-    padding: 5px 10px;
-    border-radius: 6px;
-    background-color: #fde8e8;
-    color: #9b1c1c;
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-
-/* Aspecto del botón cuando está deshabilitado. */
-.product-card__add-button:disabled {
-    background: #e5e7eb;
-    color: #59616b;
-    cursor: not-allowed;
-    box-shadow: none;
-}
 
 @media (max-width: 400px) {
   .product-card--related .product-card__image {

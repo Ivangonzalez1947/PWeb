@@ -19,11 +19,10 @@
       alt="<%= product.name %>" 
       onerror="this.onerror=null; this.src='/img/sin foto.png';"
     />
+    <% if (isOutOfStock) { %>
+      <span class="product-card__stock-badge">Sin stock</span>
+    <% } %>
   </a>
-
- <% if (isOutOfStock) { %>
-  <span class="product-card__stock-badge">Sin stock</span>
- <% } %>
 
   <div class="product-card__content">
     <div class="product-card__details">
