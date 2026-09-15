@@ -5,6 +5,7 @@
     "subtitle": "750ml · Premium",
     "category": "Bebidas",
     "price": 19900,
+    "stock": 10,
     "image": "/img/whisky.png",
     "images": ["/img/whisky.png", "/img/JackDaniels2.png", "/img/JackDaniels3.png"],
     "description": [
@@ -20,6 +21,7 @@
     "subtitle": "Incluye gaseosa + papas",
     "category": "Alimentos",
     "price": 5000,
+    "stock": 10,
     "image": "/img/comboburguer.jpg",
     "images": ["/img/comboburguer.jpg"],
     "description": [
@@ -34,6 +36,7 @@
     "subtitle": "2 unidades · 600ml",
     "category": "Bebidas",
     "price": 760,
+    "stock": 0,
     "image": "/img/cocacola.png",
     "images": ["/img/cocacola.png"],
     "description": [
@@ -48,6 +51,7 @@
     "subtitle": "1kg · Picante",
     "category": "Alimentos",
     "price": 4200,
+    "stock": 10,
     "image": "/img/alitasbbq.jpg",
     "images": ["/img/alitasbbq.jpg"],
     "description": [
@@ -62,6 +66,7 @@
     "subtitle": "500ml · Premium",
     "category": "Alimentos",
     "price": 2900,
+    "stock": 10,
     "image": "/img/heladovainilla.jpg",
     "images": ["/img/heladovainilla.jpg"],
     "description": [
@@ -76,6 +81,7 @@
     "subtitle": "250gr · Intenso",
     "category": "Bebidas",
     "price": 3400,
+    "stock": 10,
     "image": "/img/cafe.jpg",
     "images": ["/img/cafe.jpg"],
     "description": [
@@ -90,6 +96,7 @@
     "subtitle": "8 porciones",
     "category": "Alimentos",
     "price": 4700,
+    "stock": 10,
     "image": "/img/pizzapeperoni.jpg",
     "images": ["/img/pizzapeperoni.jpg"],
     "description": [
@@ -104,6 +111,7 @@
     "subtitle": "Incluye gaseosa",
     "category": "Alimentos",
     "price": 4100,
+    "stock": 10,
     "image": "/img/superpancho.png",
     "images": ["/img/superpancho.png"],
     "description": [
@@ -118,6 +126,7 @@
     "subtitle": "8 núcleos y 16 hilos",
     "category": "Electronica",
     "price": 500000,
+    "stock": 10,
     "image": "",
     "images": [""],
     "description": [

@@ -826,6 +826,27 @@
   }
 }
 
+/* Aviso de producto sin stock. */
+.product-card__stock-badge {
+    display: inline-block;
+    align-self: flex-start;
+    margin: 8px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background-color: #fde8e8;
+    color: #9b1c1c;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Aspecto del botón cuando está deshabilitado. */
+.product-card__add-button:disabled {
+    background: #e5e7eb;
+    color: #59616b;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
 @media (max-width: 400px) {
   .product-card--related .product-card__image {
     height: 100%;

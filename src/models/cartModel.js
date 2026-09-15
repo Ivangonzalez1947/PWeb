@@ -45,13 +45,20 @@ function getSummary(cart, couponCode) {
   };
 }
 
-// Agrega una unidad del producto al carrito.
-// Devuelve false si el producto no existe y true si se agregó.
+/**
+ * Agrega una unidad de un producto al carrito.
+ * Rechaza productos inexistentes o con stock igual a cero.
+ * @param {Array<{productId: string, quantity: number}>} cart - Carrito actual.
+ * @param {string} productId - Identificador del producto.
+ * @returns {boolean} true si se agregó; false si fue rechazado.
+ */
+
 function addItem(cart, productId) {
-  // Comprobamos que el producto exista en el catálogo.
+  
   const product = productModel.getById(productId);
 
-  if (!product) {
+  //Impido agregar productos inexistentes o que tengan stock 0.
+  if (!product || product.stock === 0) {
     return false;
   }
 
@@ -72,25 +79,44 @@ function addItem(cart, productId) {
   return true;
 }
 
-// Modifica la cantidad de un producto dentro del carrito.
-function updateQuantity(cart, productId, action) {
-  // Buscamos la posición del producto en el arreglo.
-  const index = cart.findIndex((item) => item.productId === productId);
 
-  // Si no está en el carrito, terminamos sin modificarlo.
-  if (index === -1) {
+/**
+ * Modifica la cantidad de un producto del carrito.
+ * Impide aumentar productos inexistentes o sin stock.
+ * Elimina el producto cuando su cantidad llega a cero.
+ *
+ * @param {Array<{productId: string, quantity: number}>} cart - Carrito actual.
+ * @param {string} productId - Identificador del producto.
+ * @param {string} action - Acción: "increase" o "decrease".
+ * @returns {void}
+ */
+
+function updateQuantity(cart, productId, action) {
+  const index = cart.findIndex(
+    (item) => item.productId === productId
+  );
+
+  //Si el producto no esta en el carrito, termino.
+  if(index === -1) {
     return;
   }
 
-  if (action === "increase") {
-    cart[index].quantity += 1;
+  if(action === "increase"){
+    const product = productModel.getById(productId);
+
+    //Solo controlo el stock cuando se intenta aumentar.
+    if(!product || product.stock === 0){
+      return;
+    }
+
+    cart[index].quantity +=1;
   }
 
-  if (action === "decrease") {
+  if(action === "decrease"){
     cart[index].quantity -= 1;
 
-    // Si la cantidad llega a cero, quitamos el producto.
-    if (cart[index].quantity <= 0) {
+    //Al llegar a cero, elimino el elemento del carrito.
+    if(cart[index].quantity <= 0){
       cart.splice(index, 1);
     }
   }
