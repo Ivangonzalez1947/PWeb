@@ -9,6 +9,7 @@ const checkoutRoutes = require("./src/routes/checkoutRoutes");
 const viewLocals = require("./src/middleware/viewLocals");
 const errorController = require("./src/controllers/errorController");
 const createCartSession = require("./src/middleware/cartSession");
+const errorHandler = require("./src/middleware/errorHandler");
 
 const app = express();
 
@@ -31,7 +32,17 @@ app.use("/account", accountRoutes);
 app.use("/cart", cartRoutes);
 app.use("/", checkoutRoutes);
 
+// Ruta temporal para probar el manejo de errores.
+app.get("/prueba-error", (req, res, next) => {
+    const error = new Error("Error de prueba de la US13");
+
+    return next(error);
+});
+
 app.use(errorController.notFound); // Si ninguna ruta respondió, muestro 404.
+
+// Maneja los errores recibidos desde los middleware y las rutas.
+app.use(errorHandler);
 
 app.listen(3000, () => {
   console.log("✅ ⚙️  El servidor está listo  ⚙️  ✅");

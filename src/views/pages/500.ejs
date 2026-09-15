@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/partials.css" />
+
+    <!-- Reutilizamos el diseño que ya tiene nuestra página de error. -->
+    <link rel="stylesheet" href="/css/404.css" />
+
+    <title>MiEcommerce | Error interno</title>
+  </head>
+
+  <body class="page-not-found">
+    <%- include("../partials/header") %>
+
+    <main class="not-found">
+      <p class="not-found__code">500</p>
+
+      <h1>Ocurrió un problema</h1>
+
+      <p class="not-found__message">
+        No pudimos completar tu solicitud.
+        Podés volver al inicio o intentarlo nuevamente más tarde.
+      </p>
+
+      <a href="/" class="not-found__link">Volver al inicio</a>
+    </main>
+
+    <%- include("../partials/footer") %>
+  </body>
+</html>
