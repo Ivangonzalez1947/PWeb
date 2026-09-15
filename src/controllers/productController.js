@@ -1,72 +1,69 @@
-// Importo el modelo para consultar los productos.
-const productModel = require("../models/productModel");
+const productsService = require("../services/productsService");
 
-// Atiendo la petición para mostrar el detalle de un producto.
+
+/**
+ * Muestra el detalle del producto o responde con estado 404.
+ *
+ * @param {import("express").Request} req - Petición recibida.
+ * @param {import("express").Response} res - Respuesta al navegador.
+ * @returns {void}
+ */
 function showProductPage(req, res) {
-    // Busco el ID en la ruta o en los parámetros de consulta.
-    // como por ejemplo: /product/jack-daniels o /product?id=jack-daniels
-    const requestedId = (req.params.id || req.query.id || "").trim();
+    // Leemos el identificador enviado en la petición.
+    const rawId = req.params.id || req.query.id || "";
+    const requestedId = typeof rawId === "string"
+        ? rawId.trim()
+        : "";
 
-    // Si hay un ID, busco ese producto.
-    // Si no hay un ID, uso el primero de la lista.
-    const product = requestedId 
-    ? productModel.getById(requestedId)
-    : productModel.getAll()[0];
+    // El servicio obtiene el producto y sus recomendaciones.
+    const pageData = productsService.getProductPageData(requestedId);
+    const { product } = pageData;
 
-    // Si el producto no existe, conservo el estado HTTP 404.
-    if (!product) {
-        return res.status(404).render("layouts/main", {
-            pageTitle: "Producto no encontrado | MiEcommerce",
-            pageStyles: ["/css/product.css"],
-            bodyClass: "page-product",
-            shellClass: "page-shell",
-            contentView: "../pages/product",
+    // El controlador determina el estado HTTP de la respuesta.
+    const statusCode = product ? 200 : 404;
 
-            product: null,
-            relatedProducts: productModel.getRandomProducts()
-        });
-    }
-
-    // Muestro el detalle dentro del layout compartido.
-    return res.render("layouts/main", {
-        pageTitle: `${product.name} | MiEcommerce`,
+    return res.status(statusCode).render("layouts/main", {
+        pageTitle: product
+            ? `${product.name} | MiEcommerce`
+            : "Producto no encontrado | MiEcommerce",
         pageStyles: ["/css/product.css"],
         bodyClass: "page-product",
         shellClass: "page-shell",
         contentView: "../pages/product",
 
-        product,
-        relatedProducts: productModel.getRelatedProducts(product)
-    });
-
-}
-
-// Atiendo la petición para filtrar productos por categoría.
-function getByCategory(req, res) {
-    const { categoryName } = req.params;
-    const allProducts = productModel.getAll();
-
-    // Filtramos comparando en minúsculas para evitar errores
-    const filteredProducts = allProducts.filter(
-        (product) => product.category && product.category.toLowerCase() === categoryName.toLowerCase()
-    );
-
-    return res.render("layouts/main", {
-    // Configuración visual de la página.
-    pageTitle: `Categoría: ${categoryName} | MiEcommerce`,
-    pageStyles: [
-        "/css/product.css",
-        "/css/category.css"
-    ],
-    bodyClass: "page-category",
-    shellClass: "page-shell",
-    contentView: "../pages/categoryProducts",
-
-    // Datos para mostrar la categoría y sus productos.
-    products: filteredProducts,
-    categoryName
+        ...pageData
     });
 }
+    /**
+     * Muestra los productos de la categoría indicada en la URL.
+     *
+     * @param {import("express").Request} req - Petición recibida.
+     * @param {import("express").Response} res - Respuesta al navegador.
+     * @returns {void}
+     */
+    function getByCategory(req, res) {
+        // Leemos la categoría enviada en la dirección.
+        const { categoryName } = req.params;
+
+        // El servicio selecciona los productos correspondientes.
+        const filteredProducts =
+            productsService.getByCategory(categoryName);
+
+        // El controlador prepara la respuesta con el layout compartido.
+        return res.render("layouts/main", {
+            pageTitle: `Categoría: ${categoryName} | MiEcommerce`,
+            pageStyles: [
+                "/css/product.css",
+                "/css/category.css"
+            ],
+            bodyClass: "page-category",
+            shellClass: "page-shell",
+            contentView: "../pages/categoryProducts",
+
+            products: filteredProducts,
+            categoryName
+        });
+    }
 
 // Exporto las funciones para conectarlas a las rutas.
 module.exports = {
