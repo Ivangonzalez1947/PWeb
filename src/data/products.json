@@ -1,642 +1,1195 @@
 [
   {
-    "id": "jack-daniels",
+    "id": 1,
     "name": "Whiskey Jack Daniel's Honey",
     "subtitle": "750ml · Premium",
     "category": "Bebidas",
     "price": 19900,
     "stock": 10,
     "image": "/img/whisky.png",
-    "images": ["/img/whisky.png", "/img/JackDaniels2.png", "/img/JackDaniels3.png"],
+    "images": [
+      "/img/whisky.png",
+      "/img/JackDaniels2.png",
+      "/img/JackDaniels3.png"
+    ],
     "description": [
       "Un licor de whiskey Jack Daniel's con una mezcla de especias suaves, miel y el sabor característico de Tennessee.",
       "Presenta aromas de caramelo y roble, con notas de vainilla y un acabado redondeado.",
       "No incluye vasos. Las fotografías son ilustrativas."
     ],
-    "keywords": ["whisky", "whiskey", "jack", "daniels", "honey", "bebida", "alcohol"]
+    "keywords": [
+      "whisky",
+      "whiskey",
+      "jack",
+      "daniels",
+      "honey",
+      "bebida",
+      "alcohol"
+    ]
   },
   {
-    "id": "combo-hamburguesa",
+    "id": 2,
     "name": "Combo Hamburguesa",
     "subtitle": "Incluye gaseosa + papas",
     "category": "Alimentos",
     "price": 5000,
     "stock": 10,
     "image": "/img/comboburguer.jpg",
-    "images": ["/img/comboburguer.jpg"],
+    "images": [
+      "/img/comboburguer.jpg"
+    ],
     "description": [
       "Combo de hamburguesa acompañado de papas y gaseosa.",
       "La presentación puede variar según disponibilidad."
     ],
-    "keywords": ["hamburguesa", "combo", "comida", "alimentos", "papas", "gaseosa", "fast food"]
+    "keywords": [
+      "hamburguesa",
+      "combo",
+      "comida",
+      "alimentos",
+      "papas",
+      "gaseosa",
+      "fast food"
+    ]
   },
   {
-    "id": "coca-cola",
+    "id": 3,
     "name": "Coca Cola",
     "subtitle": "2 unidades · 600ml",
     "category": "Bebidas",
     "price": 760,
     "stock": 0,
     "image": "/img/cocacola.png",
-    "images": ["/img/cocacola.png"],
+    "images": [
+      "/img/cocacola.png"
+    ],
     "description": [
       "Pack de dos unidades de Coca Cola de 600ml.",
       "Servir fría. La fotografía es ilustrativa."
     ],
-    "keywords": ["coca", "cola", "gaseosa", "bebida", "bebidas", "refresco"]
+    "keywords": [
+      "coca",
+      "cola",
+      "gaseosa",
+      "bebida",
+      "bebidas",
+      "refresco"
+    ]
   },
   {
-    "id": "alitas-bbq",
+    "id": 4,
     "name": "Alitas BBQ",
     "subtitle": "1kg · Picante",
     "category": "Alimentos",
     "price": 4200,
     "stock": 10,
     "image": "/img/alitasbbq.jpg",
-    "images": ["/img/alitasbbq.jpg"],
+    "images": [
+      "/img/alitasbbq.jpg"
+    ],
     "description": [
       "Porción de alitas de pollo con salsa barbacoa y un toque picante.",
       "Producto preparado para compartir."
     ],
-    "keywords": ["alitas", "bbq", "pollo", "picante", "comida", "alimentos"]
+    "keywords": [
+      "alitas",
+      "bbq",
+      "pollo",
+      "picante",
+      "comida",
+      "alimentos"
+    ]
   },
   {
-    "id": "helado-vainilla",
+    "id": 5,
     "name": "Helado Vainilla",
     "subtitle": "500ml · Premium",
     "category": "Alimentos",
     "price": 2900,
     "stock": 10,
     "image": "/img/heladovainilla.jpg",
-    "images": ["/img/heladovainilla.jpg"],
+    "images": [
+      "/img/heladovainilla.jpg"
+    ],
     "description": [
       "Helado cremoso sabor vainilla en presentación de 500ml.",
       "Conservar congelado hasta el momento de consumir."
     ],
-    "keywords": ["helado", "vainilla", "postre", "dulce", "frio", "alimentos"]
+    "keywords": [
+      "helado",
+      "vainilla",
+      "postre",
+      "dulce",
+      "frio",
+      "alimentos"
+    ]
   },
   {
-    "id": "cafe-especial",
+    "id": 6,
     "name": "Café de Especialidad",
     "subtitle": "250gr · Intenso",
     "category": "Bebidas",
     "price": 3400,
     "stock": 10,
     "image": "/img/cafe.jpg",
-    "images": ["/img/cafe.jpg"],
+    "images": [
+      "/img/cafe.jpg"
+    ],
     "description": [
       "Café de especialidad de perfil intenso, presentado en un paquete de 250 gramos.",
       "Ideal para espresso, filtro o cafetera italiana."
     ],
-    "keywords": ["cafe", "café", "especial", "bebida", "bebidas", "cafeina", "espresso"]
+    "keywords": [
+      "cafe",
+      "café",
+      "especial",
+      "bebida",
+      "bebidas",
+      "cafeina",
+      "espresso"
+    ]
   },
   {
-    "id": "pizza-peperoni",
+    "id": 7,
     "name": "Pizza de Peperoni",
     "subtitle": "8 porciones",
     "category": "Alimentos",
     "price": 4700,
     "stock": 10,
     "image": "/img/pizzapeperoni.jpg",
-    "images": ["/img/pizzapeperoni.jpg"],
-    "description": [
-        "Pizza con salsa de tomate, abundante mozzarella y rodajas de pepperoni, horneada hasta lograr una masa dorada y crujiente.",
-        "Un clásico con un toque picante."
+    "images": [
+      "/img/pizzapeperoni.jpg"
     ],
-    "keywords": ["pizza", "peperoni", "comida", "alimentos", "alimento", "mozzarella", "crujiente"]
+    "description": [
+      "Pizza con salsa de tomate, abundante mozzarella y rodajas de pepperoni, horneada hasta lograr una masa dorada y crujiente.",
+      "Un clásico con un toque picante."
+    ],
+    "keywords": [
+      "pizza",
+      "peperoni",
+      "comida",
+      "alimentos",
+      "alimento",
+      "mozzarella",
+      "crujiente"
+    ]
   },
   {
-    "id": "superpancho",
+    "id": 8,
     "name": "Superpancho",
     "subtitle": "Incluye gaseosa",
     "category": "Alimentos",
     "price": 4100,
     "stock": 10,
     "image": "/img/superpancho.png",
-    "images": ["/img/superpancho.png"],
-    "description": [
-        "Superpancho con salchicha extralarga, pan suave y una combinación de ketchup, mostaza y mayonesa, coronado con crujientes papas pay.",
-        "Gaseosa a elección"
+    "images": [
+      "/img/superpancho.png"
     ],
-    "keywords": ["pancho", "salchicha", "papas", "pay", "aderezos", "gaseosa", "super"]
+    "description": [
+      "Superpancho con salchicha extralarga, pan suave y una combinación de ketchup, mostaza y mayonesa, coronado con crujientes papas pay.",
+      "Gaseosa a elección"
+    ],
+    "keywords": [
+      "pancho",
+      "salchicha",
+      "papas",
+      "pay",
+      "aderezos",
+      "gaseosa",
+      "super"
+    ]
   },
   {
-    "id": "ryzen7-9800x3d",
+    "id": 9,
     "name": "Ryzen 7 9800X3D",
     "subtitle": "8 núcleos y 16 hilos",
     "category": "Electronica",
     "price": 500000,
     "stock": 10,
     "image": "/img/ryzen79800x3d.jpg",
-    "images": ["/img/ryzen79800x3d.jpg"],
-    "description": [
-        "Procesador AMD Ryzen 7 9800X3D con 8 núcleos y 16 hilos, ideal para gaming y tareas exigentes.",
-        "Cuenta con tecnología AMD 3D V-Cache y una frecuencia máxima de hasta 5.2 GHz."
+    "images": [
+      "/img/ryzen79800x3d.jpg"
     ],
-    "keywords": ["amd", "ryzen", "9800x3d", "procesador", "cache", "cpu", "gaming", "computadora"]
+    "description": [
+      "Procesador AMD Ryzen 7 9800X3D con 8 núcleos y 16 hilos, ideal para gaming y tareas exigentes.",
+      "Cuenta con tecnología AMD 3D V-Cache y una frecuencia máxima de hasta 5.2 GHz."
+    ],
+    "keywords": [
+      "amd",
+      "ryzen",
+      "9800x3d",
+      "procesador",
+      "cache",
+      "cpu",
+      "gaming",
+      "computadora"
+    ]
   },
   {
-    "id": "mouse-inalambrico",
+    "id": 10,
     "name": "Mouse inalámbrico",
     "subtitle": "Con receptor USB",
     "category": "Electronica",
     "price": 8500,
     "stock": 24,
     "image": "/img/mouseinalambrico.jpg",
-    "images": ["/img/mouseinalambrico.jpg"],
-    "description": ["Mouse inalámbrico de tamaño compacto para tareas de estudio y oficina.", "Incluye receptor USB."],
-    "keywords": ["mouse", "raton", "inalambrico", "usb", "computadora"]
+    "images": [
+      "/img/mouseinalambrico.jpg"
+    ],
+    "description": [
+      "Mouse inalámbrico de tamaño compacto para tareas de estudio y oficina.",
+      "Incluye receptor USB."
+    ],
+    "keywords": [
+      "mouse",
+      "raton",
+      "inalambrico",
+      "usb",
+      "computadora"
+    ]
   },
   {
-    "id": "teclado-mecanico",
+    "id": 11,
     "name": "Teclado mecánico",
     "subtitle": "USB · Retroiluminado",
     "category": "Electronica",
     "price": 35000,
     "stock": 12,
     "image": "/img/tecladomecanico.png",
-    "images": ["/img/tecladomecanico.png"],
-    "description": ["Teclado mecánico con retroiluminación para escribir y jugar.", "Conexión mediante cable USB."],
-    "keywords": ["teclado", "mecanico", "gaming", "usb", "computadora"]
+    "images": [
+      "/img/tecladomecanico.png"
+    ],
+    "description": [
+      "Teclado mecánico con retroiluminación para escribir y jugar.",
+      "Conexión mediante cable USB."
+    ],
+    "keywords": [
+      "teclado",
+      "mecanico",
+      "gaming",
+      "usb",
+      "computadora"
+    ]
   },
   {
-    "id": "auriculares-microfono",
+    "id": 12,
     "name": "Auriculares con micrófono",
     "subtitle": "Vincha ajustable",
     "category": "Electronica",
     "price": 22000,
     "stock": 18,
     "image": "/img/aurisinalambricos.jpg",
-    "images": ["/img/aurisinalambricos.jpg"],
-    "description": ["Auriculares con almohadillas y micrófono para llamadas, clases y juegos.", "La vincha permite ajustar su tamaño."],
-    "keywords": ["auriculares", "microfono", "audio", "gaming", "clases"]
+    "images": [
+      "/img/aurisinalambricos.jpg"
+    ],
+    "description": [
+      "Auriculares con almohadillas y micrófono para llamadas, clases y juegos.",
+      "La vincha permite ajustar su tamaño."
+    ],
+    "keywords": [
+      "auriculares",
+      "microfono",
+      "audio",
+      "gaming",
+      "clases"
+    ]
   },
   {
-    "id": "monitor-24",
+    "id": 13,
     "name": "Monitor de 24 pulgadas",
     "subtitle": "Full HD · HDMI",
     "category": "Electronica",
     "price": 160000,
     "stock": 7,
     "image": "/img/monitor.jpg",
-    "images": ["/img/monitor.jpg"],
-    "description": ["Monitor de 24 pulgadas con resolución Full HD para estudio, trabajo y entretenimiento.", "Dispone de entrada HDMI."],
-    "keywords": ["monitor", "pantalla", "24", "full hd", "hdmi"]
+    "images": [
+      "/img/monitor.jpg"
+    ],
+    "description": [
+      "Monitor de 24 pulgadas con resolución Full HD para estudio, trabajo y entretenimiento.",
+      "Dispone de entrada HDMI."
+    ],
+    "keywords": [
+      "monitor",
+      "pantalla",
+      "24",
+      "full hd",
+      "hdmi"
+    ]
   },
   {
-    "id": "camara-web",
+    "id": 14,
     "name": "Cámara web",
     "subtitle": "Full HD · USB",
     "category": "Electronica",
     "price": 19000,
     "stock": 0,
     "image": "/img/webcam.jpg",
-    "images": ["/img/webcam.jpg"],
-    "description": ["Cámara web para videollamadas y clases virtuales.", "Incluye soporte para colocar sobre el monitor."],
-    "keywords": ["camara", "webcam", "videollamada", "usb", "clases"]
+    "images": [
+      "/img/webcam.jpg"
+    ],
+    "description": [
+      "Cámara web para videollamadas y clases virtuales.",
+      "Incluye soporte para colocar sobre el monitor."
+    ],
+    "keywords": [
+      "camara",
+      "webcam",
+      "videollamada",
+      "usb",
+      "clases"
+    ]
   },
   {
-    "id": "ssd-1tb",
+    "id": 15,
     "name": "Disco SSD de 1 TB",
     "subtitle": "SATA · Formato 2,5 pulgadas",
     "category": "Electronica",
     "price": 85000,
     "stock": 9,
     "image": "/img/ssd1tb.jpg",
-    "images": ["/img/ssd1tb.jpg"],
-    "description": ["Unidad de estado sólido de 1 TB para almacenar archivos e instalar programas.", "Verificá la compatibilidad SATA y el espacio de montaje de tu equipo."],
-    "keywords": ["ssd", "disco", "almacenamiento", "1tb", "sata"]
+    "images": [
+      "/img/ssd1tb.jpg"
+    ],
+    "description": [
+      "Unidad de estado sólido de 1 TB para almacenar archivos e instalar programas.",
+      "Verificá la compatibilidad SATA y el espacio de montaje de tu equipo."
+    ],
+    "keywords": [
+      "ssd",
+      "disco",
+      "almacenamiento",
+      "1tb",
+      "sata"
+    ]
   },
   {
-    "id": "memoria-ram-16gb",
+    "id": 16,
     "name": "Memoria RAM de 16 GB",
     "subtitle": "DDR4 · 3200 MHz",
     "category": "Electronica",
     "price": 42000,
     "stock": 14,
     "image": "/img/ram.png",
-    "images": ["/img/ram.png"],
-    "description": ["Módulo de memoria DDR4 de 16 GB para computadora de escritorio.", "Verificá la compatibilidad con tu placa madre antes de elegirlo."],
-    "keywords": ["ram", "memoria", "16gb", "ddr4", "computadora"]
+    "images": [
+      "/img/ram.png"
+    ],
+    "description": [
+      "Módulo de memoria DDR4 de 16 GB para computadora de escritorio.",
+      "Verificá la compatibilidad con tu placa madre antes de elegirlo."
+    ],
+    "keywords": [
+      "ram",
+      "memoria",
+      "16gb",
+      "ddr4",
+      "computadora"
+    ]
   },
   {
-    "id": "empanadas-carne",
+    "id": 17,
     "name": "Empanadas de carne",
     "subtitle": "Media docena · Al horno",
     "category": "Alimentos",
     "price": 4800,
     "stock": 20,
     "image": "/img/empanadascarne.jpg",
-    "images": ["/img/empanadascarne.jpg"],
-    "description": ["Seis empanadas al horno rellenas de carne y cebolla.", "Una opción para compartir en el almuerzo o la cena."],
-    "keywords": ["empanadas", "carne", "horno", "comida", "media docena"]
+    "images": [
+      "/img/empanadascarne.jpg"
+    ],
+    "description": [
+      "Seis empanadas al horno rellenas de carne y cebolla.",
+      "Una opción para compartir en el almuerzo o la cena."
+    ],
+    "keywords": [
+      "empanadas",
+      "carne",
+      "horno",
+      "comida",
+      "media docena"
+    ]
   },
   {
-    "id": "sandwich-milanesa",
+    "id": 18,
     "name": "Sándwich de milanesa",
     "subtitle": "Con lechuga y tomate",
     "category": "Alimentos",
     "price": 5600,
     "stock": 13,
     "image": "/img/sandwichmilanesa.jpeg",
-    "images": ["/img/sandwichmilanesa.jpeg"],
-    "description": ["Sándwich de milanesa de carne con lechuga y tomate en pan fresco.", "No incluye bebida ni guarnición."],
-    "keywords": ["sandwich", "milanesa", "carne", "comida", "pan"]
+    "images": [
+      "/img/sandwichmilanesa.jpeg"
+    ],
+    "description": [
+      "Sándwich de milanesa de carne con lechuga y tomate en pan fresco.",
+      "No incluye bebida ni guarnición."
+    ],
+    "keywords": [
+      "sandwich",
+      "milanesa",
+      "carne",
+      "comida",
+      "pan"
+    ]
   },
   {
-    "id": "papas-cheddar",
+    "id": 19,
     "name": "Papas fritas con cheddar",
     "subtitle": "Porción para compartir",
     "category": "Alimentos",
     "price": 3200,
     "stock": 25,
     "image": "/img/papascheddar.jpg",
-    "images": ["/img/papascheddar.jpg"],
-    "description": ["Papas fritas acompañadas de salsa de queso cheddar.", "Se entregan listas para consumir."],
-    "keywords": ["papas", "fritas", "cheddar", "queso", "guarnicion"]
+    "images": [
+      "/img/papascheddar.jpg"
+    ],
+    "description": [
+      "Papas fritas acompañadas de salsa de queso cheddar.",
+      "Se entregan listas para consumir."
+    ],
+    "keywords": [
+      "papas",
+      "fritas",
+      "cheddar",
+      "queso",
+      "guarnicion"
+    ]
   },
   {
-    "id": "nuggets-pollo",
+    "id": 20,
     "name": "Nuggets de pollo",
     "subtitle": "10 unidades · Con salsa",
     "category": "Alimentos",
     "price": 3800,
     "stock": 17,
     "image": "/img/nuggetspollo.jpg",
-    "images": ["/img/nuggetspollo.jpg"],
-    "description": ["Diez bocados de pollo rebozados, acompañados de una salsa.", "Ideales como entrada o para compartir."],
-    "keywords": ["nuggets", "pollo", "bocados", "comida", "salsa"]
+    "images": [
+      "/img/nuggetspollo.jpg"
+    ],
+    "description": [
+      "Diez bocados de pollo rebozados, acompañados de una salsa.",
+      "Ideales como entrada o para compartir."
+    ],
+    "keywords": [
+      "nuggets",
+      "pollo",
+      "bocados",
+      "comida",
+      "salsa"
+    ]
   },
   {
-    "id": "tostado-jamon-queso",
+    "id": 21,
     "name": "Tostado de jamón y queso",
     "subtitle": "Pan de miga · Porción individual",
     "category": "Alimentos",
     "price": 2400,
     "stock": 19,
     "image": "/img/tostadajamonyqueso.jpg",
-    "images": ["/img/tostadajamonyqueso.jpg"],
-    "description": ["Tostado de pan de miga relleno de jamón cocido y queso.", "Una opción para el desayuno o la merienda."],
-    "keywords": ["tostado", "jamon", "queso", "sandwich", "merienda"]
+    "images": [
+      "/img/tostadajamonyqueso.jpg"
+    ],
+    "description": [
+      "Tostado de pan de miga relleno de jamón cocido y queso.",
+      "Una opción para el desayuno o la merienda."
+    ],
+    "keywords": [
+      "tostado",
+      "jamon",
+      "queso",
+      "sandwich",
+      "merienda"
+    ]
   },
   {
-    "id": "brownie-chocolate",
+    "id": 22,
     "name": "Brownie de chocolate",
     "subtitle": "Porción individual · Con nueces",
     "category": "Alimentos",
     "price": 1800,
     "stock": 0,
     "image": "/img/browniechoco.jpg",
-    "images": ["/img/browniechoco.jpg"],
-    "description": ["Brownie de chocolate con nueces y centro húmedo.", "Ideal para acompañar con café o una bebida caliente."],
-    "keywords": ["brownie", "chocolate", "nueces", "postre", "dulce"]
+    "images": [
+      "/img/browniechoco.jpg"
+    ],
+    "description": [
+      "Brownie de chocolate con nueces y centro húmedo.",
+      "Ideal para acompañar con café o una bebida caliente."
+    ],
+    "keywords": [
+      "brownie",
+      "chocolate",
+      "nueces",
+      "postre",
+      "dulce"
+    ]
   },
   {
-    "id": "medialunas",
+    "id": 23,
     "name": "Medialunas",
     "subtitle": "6 unidades · De manteca",
     "category": "Alimentos",
     "price": 2700,
     "stock": 22,
     "image": "/img/medialunas.jpg",
-    "images": ["/img/medialunas.jpg"],
-    "description": ["Media docena de medialunas de manteca.", "Para compartir en el desayuno o la merienda."],
-    "keywords": ["medialunas", "facturas", "manteca", "desayuno", "merienda"]
+    "images": [
+      "/img/medialunas.jpg"
+    ],
+    "description": [
+      "Media docena de medialunas de manteca.",
+      "Para compartir en el desayuno o la merienda."
+    ],
+    "keywords": [
+      "medialunas",
+      "facturas",
+      "manteca",
+      "desayuno",
+      "merienda"
+    ]
   },
   {
-    "id": "agua-mineral",
+    "id": 24,
     "name": "Agua mineral",
     "subtitle": "1,5 litros · Sin gas",
     "category": "Bebidas",
     "price": 900,
     "stock": 45,
     "image": "/img/aguamineral.jpg",
-    "images": ["/img/aguamineral.jpg"],
-    "description": ["Agua mineral sin gas en botella de 1,5 litros.", "Presentación individual."],
-    "keywords": ["agua", "mineral", "sin gas", "bebida", "botella"]
+    "images": [
+      "/img/aguamineral.jpg"
+    ],
+    "description": [
+      "Agua mineral sin gas en botella de 1,5 litros.",
+      "Presentación individual."
+    ],
+    "keywords": [
+      "agua",
+      "mineral",
+      "sin gas",
+      "bebida",
+      "botella"
+    ]
   },
   {
-    "id": "agua-con-gas",
+    "id": 25,
     "name": "Agua con gas",
     "subtitle": "1,5 litros",
     "category": "Bebidas",
     "price": 1000,
     "stock": 32,
     "image": "/img/aguacongas.jpg",
-    "images": ["/img/aguacongas.jpg"],
-    "description": ["Agua con gas en botella de 1,5 litros.", "Servir fría."],
-    "keywords": ["agua", "gas", "bebida", "botella", "refresco"]
+    "images": [
+      "/img/aguacongas.jpg"
+    ],
+    "description": [
+      "Agua con gas en botella de 1,5 litros.",
+      "Servir fría."
+    ],
+    "keywords": [
+      "agua",
+      "gas",
+      "bebida",
+      "botella",
+      "refresco"
+    ]
   },
   {
-    "id": "jugo-naranja",
+    "id": 26,
     "name": "Jugo de naranja",
     "subtitle": "1 litro",
     "category": "Bebidas",
     "price": 1600,
     "stock": 26,
     "image": "/img/jugonaranja.jpg",
-    "images": ["/img/jugonaranja.jpg"],
-    "description": ["Jugo de naranja en presentación de un litro.", "Conservar refrigerado después de abrir."],
-    "keywords": ["jugo", "naranja", "fruta", "bebida", "desayuno"]
+    "images": [
+      "/img/jugonaranja.jpg"
+    ],
+    "description": [
+      "Jugo de naranja en presentación de un litro.",
+      "Conservar refrigerado después de abrir."
+    ],
+    "keywords": [
+      "jugo",
+      "naranja",
+      "fruta",
+      "bebida",
+      "desayuno"
+    ]
   },
   {
-    "id": "limonada",
+    "id": 27,
     "name": "Limonada",
     "subtitle": "500 ml · Menta y jengibre",
     "category": "Bebidas",
     "price": 1400,
     "stock": 18,
     "image": "/img/limonada.jpg",
-    "images": ["/img/limonada.jpg"],
-    "description": ["Limonada con menta y jengibre en presentación de 500 ml.", "Servir bien fría."],
-    "keywords": ["limonada", "limon", "menta", "jengibre", "bebida"]
+    "images": [
+      "/img/limonada.jpg"
+    ],
+    "description": [
+      "Limonada con menta y jengibre en presentación de 500 ml.",
+      "Servir bien fría."
+    ],
+    "keywords": [
+      "limonada",
+      "limon",
+      "menta",
+      "jengibre",
+      "bebida"
+    ]
   },
   {
-    "id": "remera-basica",
+    "id": 28,
     "name": "Remera básica",
     "subtitle": "Algodón · Talle M",
     "category": "Indumentaria",
     "price": 12000,
     "stock": 23,
     "image": "/img/remerabasica.jpg",
-    "images": ["/img/remerabasica.jpg"],
-    "description": ["Remera de algodón de manga corta y cuello redondo.", "Modelo liso para uso diario, talle M."],
-    "keywords": ["remera", "algodon", "ropa", "basica", "manga corta"]
+    "images": [
+      "/img/remerabasica.jpg"
+    ],
+    "description": [
+      "Remera de algodón de manga corta y cuello redondo.",
+      "Modelo liso para uso diario, talle M."
+    ],
+    "keywords": [
+      "remera",
+      "algodon",
+      "ropa",
+      "basica",
+      "manga corta"
+    ]
   },
   {
-    "id": "remera-deportiva",
+    "id": 29,
     "name": "Remera deportiva",
     "subtitle": "Secado rápido · Talle L",
     "category": "Indumentaria",
     "price": 16000,
     "stock": 16,
     "image": "/img/remeradeportiva.png",
-    "images": ["/img/remeradeportiva.png"],
-    "description": ["Remera liviana de tejido de secado rápido para entrenar.", "Presentación en talle L."],
-    "keywords": ["remera", "deportiva", "entrenamiento", "ropa", "deporte"]
+    "images": [
+      "/img/remeradeportiva.png"
+    ],
+    "description": [
+      "Remera liviana de tejido de secado rápido para entrenar.",
+      "Presentación en talle L."
+    ],
+    "keywords": [
+      "remera",
+      "deportiva",
+      "entrenamiento",
+      "ropa",
+      "deporte"
+    ]
   },
   {
-    "id": "buzo-capucha",
+    "id": 30,
     "name": "Buzo con capucha",
     "subtitle": "Con bolsillo · Talle L",
     "category": "Indumentaria",
     "price": 32000,
     "stock": 11,
     "image": "/img/buzocapucha.jpg",
-    "images": ["/img/buzocapucha.jpg"],
-    "description": ["Buzo con capucha y bolsillo delantero.", "Interior abrigado para días frescos, talle L."],
-    "keywords": ["buzo", "capucha", "abrigo", "ropa", "invierno"]
+    "images": [
+      "/img/buzocapucha.jpg"
+    ],
+    "description": [
+      "Buzo con capucha y bolsillo delantero.",
+      "Interior abrigado para días frescos, talle L."
+    ],
+    "keywords": [
+      "buzo",
+      "capucha",
+      "abrigo",
+      "ropa",
+      "invierno"
+    ]
   },
   {
-    "id": "campera-impermeable",
+    "id": 31,
     "name": "Campera impermeable",
     "subtitle": "Con capucha · Talle M",
     "category": "Indumentaria",
     "price": 48000,
     "stock": 6,
     "image": "/img/camperaimpermeable.jpg",
-    "images": ["/img/camperaimpermeable.jpg"],
-    "description": ["Campera con cierre frontal y capucha para días de lluvia.", "Modelo liviano en talle M."],
-    "keywords": ["campera", "impermeable", "lluvia", "capucha", "abrigo"]
+    "images": [
+      "/img/camperaimpermeable.jpg"
+    ],
+    "description": [
+      "Campera con cierre frontal y capucha para días de lluvia.",
+      "Modelo liviano en talle M."
+    ],
+    "keywords": [
+      "campera",
+      "impermeable",
+      "lluvia",
+      "capucha",
+      "abrigo"
+    ]
   },
   {
-    "id": "pantalon-jean",
+    "id": 32,
     "name": "Pantalón de jean",
     "subtitle": "Corte recto · Talle 42",
     "category": "Indumentaria",
     "price": 35000,
     "stock": 13,
     "image": "/img/jean.png",
-    "images": ["/img/jean.png"],
-    "description": ["Pantalón de jean de corte recto con bolsillos delanteros y traseros.", "Presentación en talle 42."],
-    "keywords": ["pantalon", "jean", "denim", "ropa", "recto"]
+    "images": [
+      "/img/jean.png"
+    ],
+    "description": [
+      "Pantalón de jean de corte recto con bolsillos delanteros y traseros.",
+      "Presentación en talle 42."
+    ],
+    "keywords": [
+      "pantalon",
+      "jean",
+      "denim",
+      "ropa",
+      "recto"
+    ]
   },
   {
-    "id": "short-deportivo",
+    "id": 33,
     "name": "Short deportivo",
     "subtitle": "Liviano · Talle L",
     "category": "Indumentaria",
     "price": 14000,
     "stock": 21,
     "image": "/img/shortdeportivo.jpg",
-    "images": ["/img/shortdeportivo.jpg"],
-    "description": ["Short liviano con cintura elástica para actividad física.", "Presentación en talle L."],
-    "keywords": ["short", "deportivo", "pantalon corto", "ropa", "verano"]
+    "images": [
+      "/img/shortdeportivo.jpg"
+    ],
+    "description": [
+      "Short liviano con cintura elástica para actividad física.",
+      "Presentación en talle L."
+    ],
+    "keywords": [
+      "short",
+      "deportivo",
+      "pantalon corto",
+      "ropa",
+      "verano"
+    ]
   },
   {
-    "id": "ajedrez",
+    "id": 34,
     "name": "Ajedrez",
     "subtitle": "Tablero plegable · 32 piezas",
     "category": "Juegos",
     "price": 18000,
     "stock": 12,
     "image": "/img/ajedrez.jpg",
-    "images": ["/img/ajedrez.jpg"],
-    "description": ["Juego de ajedrez con tablero plegable y juego completo de piezas.", "Para dos jugadores."],
-    "keywords": ["ajedrez", "tablero", "estrategia", "juego", "piezas"]
+    "images": [
+      "/img/ajedrez.jpg"
+    ],
+    "description": [
+      "Juego de ajedrez con tablero plegable y juego completo de piezas.",
+      "Para dos jugadores."
+    ],
+    "keywords": [
+      "ajedrez",
+      "tablero",
+      "estrategia",
+      "juego",
+      "piezas"
+    ]
   },
   {
-    "id": "juego-damas",
+    "id": 35,
     "name": "Juego de damas",
     "subtitle": "Tablero y 24 fichas",
     "category": "Juegos",
     "price": 8500,
     "stock": 15,
     "image": "/img/damas.webp",
-    "images": ["/img/damas.webp"],
-    "description": ["Juego de damas con tablero y fichas de dos colores.", "Para dos jugadores."],
-    "keywords": ["damas", "tablero", "fichas", "juego", "mesa"]
+    "images": [
+      "/img/damas.webp"
+    ],
+    "description": [
+      "Juego de damas con tablero y fichas de dos colores.",
+      "Para dos jugadores."
+    ],
+    "keywords": [
+      "damas",
+      "tablero",
+      "fichas",
+      "juego",
+      "mesa"
+    ]
   },
   {
-    "id": "naipes-espanoles",
+    "id": 36,
     "name": "Naipes españoles",
     "subtitle": "Mazo de 50 cartas",
     "category": "Juegos",
     "price": 3500,
     "stock": 40,
     "image": "/img/naipesespanoles.jpg",
-    "images": ["/img/naipesespanoles.jpg"],
-    "description": ["Mazo de naipes españoles de 50 cartas.", "Para jugar al truco, la escoba y otros juegos tradicionales."],
-    "keywords": ["naipes", "cartas", "españoles", "espanoles", "truco", "escoba"]
+    "images": [
+      "/img/naipesespanoles.jpg"
+    ],
+    "description": [
+      "Mazo de naipes españoles de 50 cartas.",
+      "Para jugar al truco, la escoba y otros juegos tradicionales."
+    ],
+    "keywords": [
+      "naipes",
+      "cartas",
+      "españoles",
+      "espanoles",
+      "truco",
+      "escoba"
+    ]
   },
   {
-    "id": "naipes-poker",
+    "id": 37,
     "name": "Naipes de póker",
     "subtitle": "52 cartas y 2 comodines",
     "category": "Juegos",
     "price": 4200,
     "stock": 31,
     "image": "/img/naipespoker.png",
-    "images": ["/img/naipespoker.png"],
-    "description": ["Mazo de 52 cartas con dos comodines.", "Para póker y otros juegos de cartas."],
-    "keywords": ["naipes", "cartas", "poker", "póker", "mazo"]
+    "images": [
+      "/img/naipespoker.png"
+    ],
+    "description": [
+      "Mazo de 52 cartas con dos comodines.",
+      "Para póker y otros juegos de cartas."
+    ],
+    "keywords": [
+      "naipes",
+      "cartas",
+      "poker",
+      "póker",
+      "mazo"
+    ]
   },
   {
-    "id": "rompecabezas-1000",
+    "id": 38,
     "name": "Rompecabezas de 1000 piezas",
     "subtitle": "Diseño de paisaje",
     "category": "Juegos",
     "price": 15000,
     "stock": 9,
     "image": "/img/rompecabezas1000.webp",
-    "images": ["/img/rompecabezas1000.webp"],
-    "description": ["Rompecabezas de mil piezas con ilustración de un paisaje.", "Para armar en una superficie amplia."],
-    "keywords": ["rompecabezas", "puzzle", "1000", "piezas", "paisaje"]
+    "images": [
+      "/img/rompecabezas1000.webp"
+    ],
+    "description": [
+      "Rompecabezas de mil piezas con ilustración de un paisaje.",
+      "Para armar en una superficie amplia."
+    ],
+    "keywords": [
+      "rompecabezas",
+      "puzzle",
+      "1000",
+      "piezas",
+      "paisaje"
+    ]
   },
   {
-    "id": "torre-bloques",
+    "id": 39,
     "name": "Torre de bloques",
     "subtitle": "54 bloques de madera",
     "category": "Juegos",
     "price": 12000,
     "stock": 0,
     "image": "",
-    "images": [""],
-    "description": ["Juego de equilibrio con 54 bloques de madera.", "Retirá bloques y volvé a colocarlos arriba sin derribar la torre."],
-    "keywords": ["torre", "bloques", "madera", "equilibrio", "juego"]
+    "images": [
+      ""
+    ],
+    "description": [
+      "Juego de equilibrio con 54 bloques de madera.",
+      "Retirá bloques y volvé a colocarlos arriba sin derribar la torre."
+    ],
+    "keywords": [
+      "torre",
+      "bloques",
+      "madera",
+      "equilibrio",
+      "juego"
+    ]
   },
   {
-    "id": "compresor-portatil",
+    "id": 40,
     "name": "Compresor portátil",
     "subtitle": "12 V · Con manómetro",
     "category": "Automotor",
     "price": 38000,
     "stock": 8,
     "image": "/img/compresorportatil.webp",
-    "images": ["/img/compresorportatil.webp"],
-    "description": ["Compresor portátil con manómetro para inflar neumáticos.", "Funciona conectado a una toma compatible de 12 V."],
-    "keywords": ["compresor", "inflador", "neumaticos", "auto", "manometro"]
+    "images": [
+      "/img/compresorportatil.webp"
+    ],
+    "description": [
+      "Compresor portátil con manómetro para inflar neumáticos.",
+      "Funciona conectado a una toma compatible de 12 V."
+    ],
+    "keywords": [
+      "compresor",
+      "inflador",
+      "neumaticos",
+      "auto",
+      "manometro"
+    ]
   },
   {
-    "id": "kit-limpieza-auto",
+    "id": 41,
     "name": "Kit de limpieza",
     "subtitle": "Shampoo · Esponja · Paño",
     "category": "Automotor",
     "price": 14500,
     "stock": 14,
     "image": "/img/kitlimpiezaauto.webp",
-    "images": ["/img/kitlimpiezaauto.webp"],
-    "description": ["Kit para el lavado del vehículo con shampoo, esponja y paño.", "Seguí las indicaciones de uso de cada componente."],
-    "keywords": ["kit", "limpieza", "auto", "lavado", "shampoo"]
+    "images": [
+      "/img/kitlimpiezaauto.webp"
+    ],
+    "description": [
+      "Kit para el lavado del vehículo con shampoo, esponja y paño.",
+      "Seguí las indicaciones de uso de cada componente."
+    ],
+    "keywords": [
+      "kit",
+      "limpieza",
+      "auto",
+      "lavado",
+      "shampoo"
+    ]
   },
   {
-    "id": "panos-microfibra",
+    "id": 42,
     "name": "Paños de microfibra",
     "subtitle": "Pack de 3 · 40 × 40 cm",
     "category": "Automotor",
     "price": 4500,
     "stock": 36,
     "image": "/img/microfibraauto.webp",
-    "images": ["/img/microfibraauto.webp"],
-    "description": ["Tres paños de microfibra para tareas de limpieza del vehículo.", "Medidas de cada paño: 40 × 40 cm."],
-    "keywords": ["paños", "panos", "microfibra", "limpieza", "auto"]
+    "images": [
+      "/img/microfibraauto.webp"
+    ],
+    "description": [
+      "Tres paños de microfibra para tareas de limpieza del vehículo.",
+      "Medidas de cada paño: 40 × 40 cm."
+    ],
+    "keywords": [
+      "paños",
+      "panos",
+      "microfibra",
+      "limpieza",
+      "auto"
+    ]
   },
   {
-    "id": "parasol-plegable",
+    "id": 43,
     "name": "Parasol plegable",
     "subtitle": "Para parabrisas · 130 × 60 cm",
     "category": "Automotor",
     "price": 8000,
     "stock": 19,
     "image": "/img/pararsolauto.jpeg",
-    "images": ["/img/pararsolauto.jpeg"],
-    "description": ["Parasol plegable para colocar en el parabrisas con el vehículo estacionado.", "Verificá las medidas de tu parabrisas."],
-    "keywords": ["parasol", "sol", "parabrisas", "auto", "plegable"]
+    "images": [
+      "/img/pararsolauto.jpeg"
+    ],
+    "description": [
+      "Parasol plegable para colocar en el parabrisas con el vehículo estacionado.",
+      "Verificá las medidas de tu parabrisas."
+    ],
+    "keywords": [
+      "parasol",
+      "sol",
+      "parabrisas",
+      "auto",
+      "plegable"
+    ]
   },
   {
-    "id": "pava-electrica",
+    "id": 44,
     "name": "Pava eléctrica",
     "subtitle": "1,7 litros",
     "category": "Hogar",
     "price": 30000,
     "stock": 13,
     "image": "/img/pavaelectrica.jpg",
-    "images": ["/img/pavaelectrica.jpg"],
-    "description": ["Pava eléctrica de 1,7 litros para calentar agua.", "Cuenta con base desmontable y apagado automático al hervir."],
-    "keywords": ["pava", "electrica", "agua", "cocina", "hogar"]
+    "images": [
+      "/img/pavaelectrica.jpg"
+    ],
+    "description": [
+      "Pava eléctrica de 1,7 litros para calentar agua.",
+      "Cuenta con base desmontable y apagado automático al hervir."
+    ],
+    "keywords": [
+      "pava",
+      "electrica",
+      "agua",
+      "cocina",
+      "hogar"
+    ]
   },
   {
-    "id": "tostadora",
+    "id": 45,
     "name": "Tostadora",
     "subtitle": "2 rebanadas · Dorado regulable",
     "category": "Hogar",
     "price": 26000,
     "stock": 10,
     "image": "/img/tostadora.jpg",
-    "images": ["/img/tostadora.jpg"],
-    "description": ["Tostadora para dos rebanadas con regulación del nivel de dorado.", "Incluye bandeja recolectora de migas."],
-    "keywords": ["tostadora", "pan", "desayuno", "cocina", "hogar"]
+    "images": [
+      "/img/tostadora.jpg"
+    ],
+    "description": [
+      "Tostadora para dos rebanadas con regulación del nivel de dorado.",
+      "Incluye bandeja recolectora de migas."
+    ],
+    "keywords": [
+      "tostadora",
+      "pan",
+      "desayuno",
+      "cocina",
+      "hogar"
+    ]
   },
   {
-    "id": "cafetera-filtro",
+    "id": 46,
     "name": "Cafetera de filtro",
     "subtitle": "Jarra de 1,2 litros",
     "category": "Hogar",
     "price": 42000,
     "stock": 7,
     "image": "/img/cafeterafiltro.jpg",
-    "images": ["/img/cafeterafiltro.jpg"],
-    "description": ["Cafetera eléctrica de filtro con jarra de vidrio.", "Capacidad de la jarra: 1,2 litros."],
-    "keywords": ["cafetera", "cafe", "filtro", "desayuno", "cocina"]
+    "images": [
+      "/img/cafeterafiltro.jpg"
+    ],
+    "description": [
+      "Cafetera eléctrica de filtro con jarra de vidrio.",
+      "Capacidad de la jarra: 1,2 litros."
+    ],
+    "keywords": [
+      "cafetera",
+      "cafe",
+      "filtro",
+      "desayuno",
+      "cocina"
+    ]
   },
   {
-    "id": "licuadora",
+    "id": 47,
     "name": "Licuadora",
     "subtitle": "Jarra de 1,5 litros",
     "category": "Hogar",
     "price": 39000,
     "stock": 0,
     "image": "/img/licuadora.jpg",
-    "images": ["/img/licuadora.jpg"],
-    "description": ["Licuadora de uso doméstico para preparar licuados y otras mezclas.", "Cuenta con jarra de 1,5 litros y velocidades seleccionables."],
-    "keywords": ["licuadora", "licuados", "cocina", "electrodomestico", "hogar"]
+    "images": [
+      "/img/licuadora.jpg"
+    ],
+    "description": [
+      "Licuadora de uso doméstico para preparar licuados y otras mezclas.",
+      "Cuenta con jarra de 1,5 litros y velocidades seleccionables."
+    ],
+    "keywords": [
+      "licuadora",
+      "licuados",
+      "cocina",
+      "electrodomestico",
+      "hogar"
+    ]
   },
   {
-    "id": "sarten-antiadherente",
+    "id": 48,
     "name": "Sartén antiadherente",
     "subtitle": "24 cm · Con mango",
     "category": "Hogar",
     "price": 18000,
     "stock": 22,
     "image": "/img/sartenantiadherente.webp",
-    "images": ["/img/sartenantiadherente.webp"],
-    "description": ["Sartén de 24 cm con recubrimiento antiadherente.", "Utilizá utensilios adecuados para cuidar su superficie."],
-    "keywords": ["sarten", "sartén", "antiadherente", "cocina", "utensilio"]
+    "images": [
+      "/img/sartenantiadherente.webp"
+    ],
+    "description": [
+      "Sartén de 24 cm con recubrimiento antiadherente.",
+      "Utilizá utensilios adecuados para cuidar su superficie."
+    ],
+    "keywords": [
+      "sarten",
+      "sartén",
+      "antiadherente",
+      "cocina",
+      "utensilio"
+    ]
   },
   {
-    "id": "mochila",
+    "id": 49,
     "name": "Mochila",
     "subtitle": "20 litros · Uso diario",
     "category": "Otros",
     "price": 28000,
     "stock": 15,
     "image": "/img/mochila.jpg",
-    "images": ["/img/mochila.jpg"],
-    "description": ["Mochila con compartimento principal y bolsillo delantero.", "Capacidad aproximada de 20 litros."],
-    "keywords": ["mochila", "estudio", "viaje", "facultad", "transporte"]
+    "images": [
+      "/img/mochila.jpg"
+    ],
+    "description": [
+      "Mochila con compartimento principal y bolsillo delantero.",
+      "Capacidad aproximada de 20 litros."
+    ],
+    "keywords": [
+      "mochila",
+      "estudio",
+      "viaje",
+      "facultad",
+      "transporte"
+    ]
   },
   {
-    "id": "paraguas",
+    "id": 50,
     "name": "Paraguas",
     "subtitle": "Plegable · Con funda",
     "category": "Otros",
     "price": 10000,
     "stock": 12,
     "image": "/img/paraguas.webp",
-    "images": ["/img/paraguas.webp"],
-    "description": ["Paraguas plegable de tamaño compacto.", "Incluye funda para guardarlo y transportarlo."],
-    "keywords": ["paraguas", "lluvia", "plegable", "funda", "accesorio"]
+    "images": [
+      "/img/paraguas.webp"
+    ],
+    "description": [
+      "Paraguas plegable de tamaño compacto.",
+      "Incluye funda para guardarlo y transportarlo."
+    ],
+    "keywords": [
+      "paraguas",
+      "lluvia",
+      "plegable",
+      "funda",
+      "accesorio"
+    ]
   },
   {
-    "id": "correa-mascotas",
+    "id": 51,
     "name": "Correa para mascotas",
     "subtitle": "1,5 metros · Con mosquetón",
     "category": "Otros",
     "price": 6500,
     "stock": 24,
     "image": "/img/correamascotas.webp",
-    "images": ["/img/correamascotas.webp"],
-    "description": ["Correa de paseo con asa y mosquetón para sujetar al collar o arnés.", "Longitud de 1,5 metros. No incluye collar ni arnés."],
-    "keywords": ["correa", "mascotas", "perro", "paseo", "mosqueton"]
+    "images": [
+      "/img/correamascotas.webp"
+    ],
+    "description": [
+      "Correa de paseo con asa y mosquetón para sujetar al collar o arnés.",
+      "Longitud de 1,5 metros. No incluye collar ni arnés."
+    ],
+    "keywords": [
+      "correa",
+      "mascotas",
+      "perro",
+      "paseo",
+      "mosqueton"
+    ]
   }
 ]
