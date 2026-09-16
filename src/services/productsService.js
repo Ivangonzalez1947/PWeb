@@ -127,8 +127,8 @@ function getHomeData(search = "", sort = "") {
             ? visibleProducts
             : products.slice(0, 5),
 
-        // Conservamos la selección actual de esta sección.
-        topProducts: products.slice(0, 10),
+        // Seleccionamos hasta diez productos al azar, sin repetirlos.
+        topProducts: getRandomProducts(10),
         sort
     };
 }
