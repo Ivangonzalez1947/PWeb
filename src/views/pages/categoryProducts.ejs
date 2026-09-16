@@ -58,8 +58,13 @@
           </div>
         <% } else { %>
           <div class="no-products-message" style="text-align: center; padding: 3rem 1rem;">
-            <h2>No encontramos productos para esta categoría</h2>
-            <p style="margin: 1rem 0;">Actualmente no hay artículos disponibles en "<%= categoryName %>".</p>
+            <% if (typeof isSearchPage !== "undefined" && isSearchPage) { %>
+              <h2>No encontramos productos</h2>
+              <p style="margin: 1rem 0;">No hay productos que coincidan con tu búsqueda.</p>
+            <% } else { %>
+              <h2>No encontramos productos para esta categoría</h2>
+              <p style="margin: 1rem 0;">Actualmente no hay artículos disponibles en "<%= categoryName %>".</p>
+            <% } %>
             <a href="/" class="btn-back" style="display: inline-block; padding: 0.5rem 1rem; background-color: #008080; color: white; text-decoration: none; border-radius: 4px;">
               Volver al inicio
             </a>

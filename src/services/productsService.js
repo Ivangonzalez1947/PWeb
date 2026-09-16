@@ -25,6 +25,24 @@ function getSortedByPrice(direction) {
     });
 }
 
+ * Busca productos por coincidencia parcial en el nombre.
+ *
+ * @param {string} query - Texto ingresado por la persona usuaria.
+ * @returns {Array<Object>} Productos cuyo nombre coincide con la búsqueda.
+ */
+function searchByName(query = "") {
+    const normalizedQuery = query.trim().toLowerCase();
+
+    if (!normalizedQuery) {
+        return [];
+    }
+
+    return getAll().filter((product) => {
+        return typeof product.name === "string" &&
+            product.name.toLowerCase().includes(normalizedQuery);
+    });
+}
+
 /**
  * Busca un producto por su identificador.
  *
@@ -202,6 +220,7 @@ function getProductPageData(id = "") {
 module.exports = {
     getAll,
     getSortedByPrice,
+    searchByName,
     getById,
     getByCategory,
     getHomeData,
