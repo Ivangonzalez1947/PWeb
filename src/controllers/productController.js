@@ -14,9 +14,9 @@ function showProductPage(req, res) {
     const requestedId = typeof rawId === "string"
         ? rawId.trim()
         : "";
-
-    // El servicio obtiene el producto y sus recomendaciones.
-    const pageData = productsService.getProductPageData(requestedId);
+        
+    // La ruta proporciona el ID y el servicio se encarga de validarlo.
+    const pageData = productsService.getProductPageData(req.params.id);
     const { product } = pageData;
 
     // El controlador determina el estado HTTP de la respuesta.

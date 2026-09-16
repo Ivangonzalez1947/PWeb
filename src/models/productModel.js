@@ -1,6 +1,7 @@
 // Módulos de Node para leer archivos y construir rutas.
 const fs = require("node:fs");
 const path = require("node:path");
+const normalizeId = require("../utils/normalizeId");
 
 /**
  * Ruta al catálogo que se calcula desde src/models
@@ -31,13 +32,16 @@ function getAll() {
 }
 
 /**
- * Busca un producto por su ID, si no encuentra devuelve undefined.
- * @param {*} id 
- * @returns product
+ * Busca un producto usando un identificador numérico normalizado.
+ *
+ * @param {string|number} id - Identificador solicitado.
+ * @returns {Object|undefined} Producto encontrado, si existe.
  */
 function getById(id) {
+  const normalizedId = normalizeId(id);
   const products = readProducts();
-  return products.find((product) => product.id === id);
+
+  return products.find((product) => product.id === normalizedId);
 }
 
 

@@ -1,4 +1,26 @@
 const cartModel = require("../models/cartModel");
+const productsService = require("./productsService");
+const normalizeId = require("../utils/normalizeId");
+
+
+/**
+ * Valida el ID y comprueba que el producto exista.
+ *
+ * @param {string|number} value - ID recibido.
+ * @returns {number} ID normalizado.
+ */
+function requireProductId(value) {
+  const id = normalizeId(value);
+
+  if (!productsService.getById(id)) {
+    const error = new Error("No encontramos ese producto.");
+    error.status = 404;
+    throw error;
+  }
+
+  return id;
+}
+
 
 /**
  * Servicio que encapsula el estado del carrito almacenado en la sesión.
@@ -19,15 +41,12 @@ function getCart(req) {
   return req.session.cart;
 }
 
-/**
- * Agrega un producto al carrito si existe y tiene stock disponible.
- * @param {import("express").Request} req - Petición HTTP actual.
- * @param {string} productId - Identificador del producto a agregar.
- * @returns {boolean} True si se agregó correctamente, false si fue rechazado.
- */
+
 function addProduct(req, productId) {
+  // Validamos antes de modificar el carrito.
+  const id = requireProductId(productId);
   const cart = getCart(req);
-  const added = cartModel.addItem(cart, productId);
+  const added = cartModel.addItem(cart, id);
 
   if (added) {
     req.session.cart = cart;
@@ -36,30 +55,21 @@ function addProduct(req, productId) {
   return added;
 }
 
-/**
- * Aumenta o disminuye la cantidad de un producto según la acción indicada.
- * @param {import("express").Request} req - Petición HTTP actual.
- * @param {string} productId - Identificador del producto a modificar.
- * @param {string} action - Acción a ejecutar: "increase" o "decrease".
- * @returns {Array<{productId: string, quantity: number}>} El carrito actualizado.
- */
 function updateProduct(req, productId, action) {
+  const id = requireProductId(productId);
   const cart = getCart(req);
-  cartModel.updateQuantity(cart, productId, action);
+
+  cartModel.updateQuantity(cart, id, action);
   req.session.cart = cart;
 
   return cart;
 }
 
-/**
- * Elimina un producto completo del carrito por su identificador.
- * @param {import("express").Request} req - Petición HTTP actual.
- * @param {string} productId - Identificador del producto a quitar.
- * @returns {Array<{productId: string, quantity: number}>} El carrito sin ese producto.
- */
 function removeProduct(req, productId) {
+  const id = requireProductId(productId);
   const cart = getCart(req);
-  const updatedCart = cartModel.removeItem(cart, productId);
+  const updatedCart = cartModel.removeItem(cart, id);
+
   req.session.cart = updatedCart;
 
   return updatedCart;
@@ -73,15 +83,18 @@ function clear(req) {
   req.session.cart = [];
 }
 
-/**
- * Reemplaza el contenido del carrito por un arreglo nuevo recibido desde otra parte del sistema.
- * @param {import("express").Request} req - Petición HTTP actual.
- * @param {Array<{productId: string, quantity: number}>} cart - Nuevo contenido del carrito.
- * @returns {Array<{productId: string, quantity: number}>} El carrito restaurado en la sesión.
- */
+
 function replaceCart(req, cart) {
-  req.session.cart = Array.isArray(cart) ? cart : [];
-  return req.session.cart;
+  const items = Array.isArray(cart) ? cart : [];
+
+  // Validamos todos los IDs antes de reemplazar la sesión.
+  const normalizedCart = items.map((item) => ({
+    productId: requireProductId(item.productId),
+    quantity: item.quantity
+  }));
+
+  req.session.cart = normalizedCart;
+  return normalizedCart;
 }
 
 /**

@@ -191,31 +191,27 @@ function getRelatedProducts(product, limit = 4) {
 function getRandomProducts(limit = 4) {
     return selectRandomProducts(getAll(), limit);
 }
-
 /**
- * Obtiene los datos necesarios para mostrar el detalle.
- * Si no se indica un ID, utiliza el primer producto del catálogo.
+ * Obtiene el producto solicitado y sus recomendaciones.
  *
- * @param {string} id - Identificador solicitado.
- * @returns {{
- *   product: Object|null,
- *   relatedProducts: Array<Object>
- * }} Producto y recomendaciones.
+ * @param {string|number} id - Identificador solicitado.
+ * @returns {{product: Object|null, relatedProducts: Array<Object>}}
  */
-function getProductPageData(id = "") {
-    const product = id ? getById(id) : getAll()[0];
+function getProductPageData(id) {
+  // getById valida el identificador mediante el modelo.
+  const product = getById(id);
 
-    if (!product) {
-        return {
-            product: null,
-            relatedProducts: getRandomProducts()
-        };
-    }
-
+  if (!product) {
     return {
-        product,
-        relatedProducts: getRelatedProducts(product)
+      product: null,
+      relatedProducts: getRandomProducts()
     };
+  }
+
+  return {
+    product,
+    relatedProducts: getRelatedProducts(product)
+  };
 }
 
 module.exports = {
