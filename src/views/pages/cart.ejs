@@ -37,7 +37,7 @@
                 <li class="cart-item">
                   <article class="cart-item__product">
                     <a
-                      href="/product/<%= encodeURIComponent(item.id) %>"
+                      href="/products/<%= encodeURIComponent(item.id) %>"
                       class="cart-item__image"
                       aria-label="Ver <%= item.name %>"
                     >
@@ -45,7 +45,7 @@
                     </a>
 
                     <div class="cart-item__details">
-                      <a href="/product/<%= encodeURIComponent(item.id) %>">
+                      <a href="/products/<%= encodeURIComponent(item.id) %>">
                         <h3><%= item.name %></h3>
                       </a>
                       <p><%= item.subtitle %></p>
