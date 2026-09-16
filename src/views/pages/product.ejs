@@ -1,162 +1,206 @@
-      <main class="product-page">
-        <% if (product) { %>
-          <!-- Navegación secundaria con enlace a la categoría actual -->
-          <nav class="breadcrumb" aria-label="Navegación secundaria">
-            <a href="/" class="breadcrumb__back">← Volver al listado</a>
-            <span aria-hidden="true">›</span>
-            <a href="/categories/<%= encodeURIComponent(product.category) %>" class="breadcrumb__category">
-              <%= product.category %>
-            </a>
-          </nav>
+<main class="product-page">
+  <% if (product) { %>
+    <%
+      const fallbackImage = "/img/Sin foto.png";
 
-          <!-- Información principal del producto -->
-          <section class="product-detail-card" aria-labelledby="product-title">
-            <div class="product-gallery">
-              <div class="product-thumbnails" aria-label="Imágenes del producto">
-                <% product.images.forEach((image, index) => { %>
-                  <button
-                    type="button"
-                    class="thumbnail-button<%= index === 0 ? " is-active" : "" %>"
-                    data-image="<%= image %>"
-                    data-alt="<%= product.name %> - imagen <%= index + 1 %>"
-                    aria-label="Mostrar imagen <%= index + 1 %> de <%= product.name %>"
-                    aria-pressed="<%= index === 0 ? "true" : "false" %>"
-                  >
-                    <img src="<%= image %>" alt="" />
-                  </button>
-                <% }) %>
-              </div>
+      // Conservamos solamente las rutas de imágenes que tengan contenido.
+      const productImages = Array.isArray(product.images)
+        ? product.images.filter(
+            (image) => typeof image === "string" && image.trim() !== ""
+          )
+        : [];
 
-              <div class="product-main-image">
-                <img
-                  id="mainProductImage"
-                  src="<%= product.images[0] || '/img/sin foto.png' %>"
-                  alt="<%= product.name %> - imagen principal"
-                  onerror="this.onerror=null; this.src='/img/sin foto.png';"
-                />
-              </div>
-            </div>
+      // Si no hay galería, usamos la foto principal o la imagen de reemplazo.
+      if (productImages.length === 0) {
+        const hasMainImage =
+          typeof product.image === "string" && product.image.trim() !== "";
 
-            <article class="product-info-panel">
-              <h1 id="product-title"><%= product.name %></h1>
-              <p class="product-subtitle"><%= product.subtitle %></p>
+        productImages.push(hasMainImage ? product.image : fallbackImage);
+      }
+    %>
 
-              <div class="product-price" aria-label="<%= formatPrice(product.price) %> puntos">
-                <strong><%= formatPrice(product.price) %></strong>
-                <span>PUNTOS</span>
-              </div>
+    <!-- Navegación secundaria con enlace a la categoría actual -->
+    <nav class="breadcrumb" aria-label="Navegación secundaria">
+      <a href="/" class="breadcrumb__back">← Volver al listado</a>
+      <span aria-hidden="true">›</span>
+      <a
+        href="/categories/<%= encodeURIComponent(product.category) %>"
+        class="breadcrumb__category"
+      >
+        <%= product.category %>
+      </a>
+    </nav>
 
-              <form action="/cart/add" method="POST">
-                <input type="hidden" name="productId" value="<%= product.id %>" />
-                <button type="submit" class="add-to-cart-button"
-                <% if (product.stock === 0) { %>disabled<% } %>
-                >
-                <%= product.stock === 0 ? "Sin stock" : "Agregar al carrito" %>
-                </button>
-                </form>
+    <!-- Información principal del producto -->
+    <section class="product-detail-card" aria-labelledby="product-title">
+      <div class="product-gallery">
+        <div class="product-thumbnails" aria-label="Imágenes del producto">
+          <% productImages.forEach((image, index) => { %>
+            <button
+              type="button"
+              class="thumbnail-button<%= index === 0 ? ' is-active' : '' %>"
+              data-image="<%= image %>"
+              data-alt="<%= product.name %> - imagen <%= index + 1 %>"
+              aria-label="Mostrar imagen <%= index + 1 %> de <%= product.name %>"
+              aria-pressed="<%= index === 0 ? 'true' : 'false' %>"
+            >
+              <img
+                src="<%= image %>"
+                alt=""
+                onerror="this.onerror=null; this.src='/img/Sin foto.png';"
+              />
+            </button>
+          <% }) %>
+        </div>
 
-              <div class="product-description">
-                <% product.description.forEach((paragraph) => { %>
-                  <p><%= paragraph %></p>
-                <% }) %>
-              </div>
-            </article>
-          </section>
-        <% } else { %>
-          <!-- Estado de error 404 cuando el producto no existe -->
-          <section class="product-not-found" aria-labelledby="not-found-title">
-            <span class="product-not-found__icon" aria-hidden="true">!</span>
-            <p class="product-not-found__eyebrow">Error 404</p>
-            <h1 id="not-found-title">No encontramos ese producto</h1>
-            <p>Es posible que el enlace sea incorrecto o que el producto ya no esté disponible.</p>
-            <a href="/" class="product-not-found__button">Volver al inicio</a>
-          </section>
-        <% } %>
+        <div class="product-main-image">
+          <img
+            id="mainProductImage"
+            src="<%= productImages[0] %>"
+            data-fallback="<%= fallbackImage %>"
+            alt="<%= product.name %> - imagen principal"
+            onerror="this.onerror=null; this.src=this.dataset.fallback;"
+          />
+        </div>
+      </div>
 
-        <!-- Productos relacionados (misma categoría) -->
-        <section class="related-section" aria-labelledby="related-title">
-          <h2 id="related-title">
-            <%= product ? "También te puede interesar" : "Quizás te interesen estos productos" %>
-          </h2>
+      <article class="product-info-panel">
+        <h1 id="product-title"><%= product.name %></h1>
+        <p class="product-subtitle"><%= product.subtitle %></p>
 
-          <% if (relatedProducts && relatedProducts.length > 0) { %>
-            <div class="related-grid">
-              <% relatedProducts.forEach((relatedProduct) => { %>
-                <%- include("../partials/productCard", { product: relatedProduct, variant: "related" }) %>
-              <% }) %>
-            </div>
-          <% } else { %>
-            <div class="no-results" style="padding: 2rem 0; text-align: center; color: var(--text-secondary, #666);">
-              <p>No hay productos relacionados disponibles en este momento.</p>
-            </div>
-          <% } %>
-        </section>
+        <div
+          class="product-price"
+          aria-label="<%= formatPrice(product.price) %> puntos"
+        >
+          <strong><%= formatPrice(product.price) %></strong>
+          <span>PUNTOS</span>
+        </div>
 
-        <!-- Barra de categorías conectada a /categories/:categoryName -->
-        <nav class="category-bar" aria-label="Categorías de productos">
-          <a href="/categories/Electronica" class="category-item">
-            <img src="/logos/CatElectronica.png" class="category-icon" alt="" aria-hidden="true" />
-            <span>Electrónica</span>
-          </a>
+        <form action="/cart/add" method="POST">
+          <input type="hidden" name="productId" value="<%= product.id %>" />
+          <button
+            type="submit"
+            class="add-to-cart-button"
+            <% if (product.stock === 0) { %>disabled<% } %>
+          >
+            <%= product.stock === 0 ? "Sin stock" : "Agregar al carrito" %>
+          </button>
+        </form>
 
-          <a href="/categories/Alimentos" class="category-item">
-            <img src="/logos/CatAlimentos.png" class="category-icon" alt="" aria-hidden="true" />
-            <span>Alimentos</span>
-          </a>
+        <div class="product-description">
+          <% product.description.forEach((paragraph) => { %>
+            <p><%= paragraph %></p>
+          <% }) %>
+        </div>
+      </article>
+    </section>
+  <% } else { %>
+    <!-- Estado de error 404 cuando el producto no existe -->
+    <section class="product-not-found" aria-labelledby="not-found-title">
+      <span class="product-not-found__icon" aria-hidden="true">!</span>
+      <p class="product-not-found__eyebrow">Error 404</p>
+      <h1 id="not-found-title">No encontramos ese producto</h1>
+      <p>Es posible que el enlace sea incorrecto o que el producto ya no esté disponible.</p>
+      <a href="/" class="product-not-found__button">Volver al inicio</a>
+    </section>
+  <% } %>
 
-          <a href="/categories/Bebidas" class="category-item">
-            <img src="/logos/CatBebidas.png" class="category-icon" alt="" aria-hidden="true" />
-            <span>Bebidas</span>
-          </a>
+  <!-- Productos relacionados (misma categoría) -->
+  <section class="related-section" aria-labelledby="related-title">
+    <h2 id="related-title">
+      <%= product ? "También te puede interesar" : "Quizás te interesen estos productos" %>
+    </h2>
 
-          <a href="/categories/Indumentaria" class="category-item">
-            <img src="/logos/CatIndumentaria.png" class="category-icon" alt="" aria-hidden="true" />
-            <span>Indumentaria</span>
-          </a>
-
-          <a href="/categories/Juegos" class="category-item">
-            <img src="/logos/CatJuegos.png" class="category-icon" alt="" aria-hidden="true" />
-            <span>Juegos</span>
-          </a>
-
-          <a href="/categories/Automotor" class="category-item">
-            <img src="/logos/CatAutomotor.png" class="category-icon" alt="" aria-hidden="true" />
-            <span>Automotor</span>
-          </a>
-
-          <a href="/categories/Hogar" class="category-item">
-            <img src="/logos/CatHogar.png" class="category-icon" alt="" aria-hidden="true" />
-            <span>Hogar</span>
-          </a>
-
-          <a href="/categories/Otros" class="category-item">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 12h12M12 6v12"></path>
-            </svg>
-            <span>Otros</span>
-          </a>
-        </nav>
-      </main>
-
-
-    <% if (product) { %>
-      <script>
-        const mainImage = document.getElementById("mainProductImage");
-        const thumbnailButtons = document.querySelectorAll(".thumbnail-button");
-
-        thumbnailButtons.forEach((button) => {
-          button.addEventListener("click", () => {
-            mainImage.src = button.dataset.image;
-            mainImage.alt = button.dataset.alt;
-
-            thumbnailButtons.forEach((thumbnail) => {
-              thumbnail.classList.remove("is-active");
-              thumbnail.setAttribute("aria-pressed", "false");
-            });
-
-            button.classList.add("is-active");
-            button.setAttribute("aria-pressed", "true");
-          });
-        });
-      </script>
+    <% if (relatedProducts && relatedProducts.length > 0) { %>
+      <div class="related-grid">
+        <% relatedProducts.forEach((relatedProduct) => { %>
+          <%- include("../partials/productCard", {
+            product: relatedProduct,
+            variant: "related"
+          }) %>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div
+        class="no-results"
+        style="padding: 2rem 0; text-align: center; color: var(--text-secondary, #666);"
+      >
+        <p>No hay productos relacionados disponibles en este momento.</p>
+      </div>
     <% } %>
+  </section>
+
+  <!-- Barra de categorías conectada a /categories/:categoryName -->
+  <nav class="category-bar" aria-label="Categorías de productos">
+    <a href="/categories/Electronica" class="category-item">
+      <img src="/logos/CatElectronica.png" class="category-icon" alt="" aria-hidden="true" />
+      <span>Electrónica</span>
+    </a>
+
+    <a href="/categories/Alimentos" class="category-item">
+      <img src="/logos/CatAlimentos.png" class="category-icon" alt="" aria-hidden="true" />
+      <span>Alimentos</span>
+    </a>
+
+    <a href="/categories/Bebidas" class="category-item">
+      <img src="/logos/CatBebidas.png" class="category-icon" alt="" aria-hidden="true" />
+      <span>Bebidas</span>
+    </a>
+
+    <a href="/categories/Indumentaria" class="category-item">
+      <img src="/logos/CatIndumentaria.png" class="category-icon" alt="" aria-hidden="true" />
+      <span>Indumentaria</span>
+    </a>
+
+    <a href="/categories/Juegos" class="category-item">
+      <img src="/logos/CatJuegos.png" class="category-icon" alt="" aria-hidden="true" />
+      <span>Juegos</span>
+    </a>
+
+    <a href="/categories/Automotor" class="category-item">
+      <img src="/logos/CatAutomotor.png" class="category-icon" alt="" aria-hidden="true" />
+      <span>Automotor</span>
+    </a>
+
+    <a href="/categories/Hogar" class="category-item">
+      <img src="/logos/CatHogar.png" class="category-icon" alt="" aria-hidden="true" />
+      <span>Hogar</span>
+    </a>
+
+    <a href="/categories/Otros" class="category-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 12h12M12 6v12"></path>
+      </svg>
+      <span>Otros</span>
+    </a>
+  </nav>
+</main>
+
+<% if (product) { %>
+  <script>
+    const mainImage = document.getElementById("mainProductImage");
+    const thumbnailButtons = document.querySelectorAll(".thumbnail-button");
+
+    thumbnailButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        // Reactivamos el reemplazo para cada imagen seleccionada.
+        mainImage.onerror = function () {
+          // Evitamos un bucle si también falla la imagen de reemplazo.
+          this.onerror = null;
+          this.src = this.dataset.fallback;
+        };
+
+        mainImage.src = button.dataset.image || mainImage.dataset.fallback;
+        mainImage.alt = button.dataset.alt;
+
+        thumbnailButtons.forEach((thumbnail) => {
+          thumbnail.classList.remove("is-active");
+          thumbnail.setAttribute("aria-pressed", "false");
+        });
+
+        button.classList.add("is-active");
+        button.setAttribute("aria-pressed", "true");
+      });
+    });
+  </script>
+<% } %>
