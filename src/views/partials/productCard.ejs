@@ -3,7 +3,7 @@
   // Punto 5: La URL del detalle según la consigna debe ser /products/:id
   const cardUrl = `/products/${encodeURIComponent(product.id)}`;
   // Punto 4: Imagen por defecto si el producto no tiene foto
-  const productImage = product.image && product.image.trim() !== "" ? product.image : "/img/sin foto.png";
+  const productImage = product.image && product.image.trim() !== "" ? product.image : "/img/Sin foto.png";
   // Compruebo si el producto tiene stock igual a cero.
   const isOutOfStock = product.stock === 0;
   %>
@@ -17,7 +17,7 @@
     <img 
       src="<%= productImage %>" 
       alt="<%= product.name %>" 
-      onerror="this.onerror=null; this.src='/img/sin foto.png';"
+      onerror="this.onerror=null; this.src='/img/Sin foto.png'"
     />
     <% if (isOutOfStock) { %>
       <span class="product-card__stock-badge">Sin stock</span>

@@ -575,7 +575,7 @@
     "price": 42000,
     "stock": 7,
     "image": "/img/cafeterafiltro.jpg",
-    "images": ["cafeterafiltro"],
+    "images": ["/img/cafeterafiltro.jpg"],
     "description": ["Cafetera eléctrica de filtro con jarra de vidrio.", "Capacidad de la jarra: 1,2 litros."],
     "keywords": ["cafetera", "cafe", "filtro", "desayuno", "cocina"]
   },
