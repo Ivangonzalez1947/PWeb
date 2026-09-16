@@ -11,6 +11,21 @@ function getAll() {
 }
 
 /**
+ * Ordena una copia del catálogo por precio.
+ *
+ * @param {string} direction - Dirección del orden: "asc" o "desc".
+ * @returns {Array<Object>} Productos ordenados por precio.
+ */
+function getSortedByPrice(direction) {
+    const products = getAll();
+    const multiplier = direction === "desc" ? -1 : 1;
+
+    return products.sort((firstProduct, secondProduct) => {
+        return (Number(firstProduct.price) - Number(secondProduct.price)) * multiplier;
+    });
+}
+
+/**
  * Busca un producto por su identificador.
  *
  * @param {string} id - Identificador del producto.
@@ -53,8 +68,10 @@ function getByCategory(categoryName) {
  *   topProducts: Array<Object>
  * }} Datos necesarios para mostrar el inicio.
  */
-function getHomeData(search = "") {
-    const products = getAll();
+function getHomeData(search = "", sort = "") {
+    const products = sort === "asc" || sort === "desc"
+        ? getSortedByPrice(sort)
+        : getAll();
 
     // Normalizamos el texto para comparar sin distinguir mayúsculas.
     const searchTerm = search.trim().toLowerCase();
@@ -92,7 +109,8 @@ function getHomeData(search = "") {
             : products.slice(0, 5),
 
         // Conservamos la selección actual de esta sección.
-        topProducts: products.slice(0, 10)
+        topProducts: products.slice(0, 10),
+        sort
     };
 }
 
@@ -183,6 +201,7 @@ function getProductPageData(id = "") {
 
 module.exports = {
     getAll,
+    getSortedByPrice,
     getById,
     getByCategory,
     getHomeData,

@@ -204,11 +204,124 @@ img {
   font-weight: 700;
 }
 
+.interest-heading {
+  width: 100%;
+  max-width: 1415px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.interest-heading h2 {
+  margin: 0;
+}
+
+.view-all-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
+}
+
+.view-all-button:hover {
+  border-color: var(--teal-dark);
+  background: var(--teal-dark);
+  box-shadow: 0 4px 10px rgba(0, 128, 128, 0.22);
+  transform: translateY(-1px);
+}
+
+.view-all-button:focus-visible {
+  outline: 3px solid rgba(0, 128, 128, 0.35);
+  outline-offset: 2px;
+}
+
+.sort-controls {
+  width: 100%;
+  max-width: 1415px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sort-controls__label {
+  margin-right: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.sort-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--teal-dark);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease,
+    border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.sort-button:hover {
+  border-color: var(--teal-dark);
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 128, 128, 0.2);
+  transform: translateY(-1px);
+}
+
+.sort-button:focus-visible {
+  outline: 3px solid rgba(0, 128, 128, 0.35);
+  outline-offset: 2px;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 320px));
   justify-content: center;
   gap: 45px;
+}
+
+@media (max-width: 640px) {
+  .interest-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sort-controls {
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .sort-controls__label {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .sort-button {
+    flex: 1 1 210px;
+  }
 }
 
 .no-results {

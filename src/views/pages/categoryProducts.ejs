@@ -42,6 +42,14 @@
           </div>
         </header>
 
+        <% if (categoryName === "Todos los productos") { %>
+          <nav class="sort-controls" aria-label="Ordenar productos por precio">
+            <span class="sort-controls__label">Ordenar por precio:</span>
+            <a href="/products?sort=asc" class="sort-button">Precio: menor a mayor</a>
+            <a href="/products?sort=desc" class="sort-button">Precio: mayor a menor</a>
+          </nav>
+        <% } %>
+
         <% if (products && products.length > 0) { %>
           <div class="product-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem;">
             <% products.forEach((product) => { %>

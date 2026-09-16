@@ -12,9 +12,15 @@ function index(req, res) {
     const search = typeof req.query.search === "string"
         ? req.query.search
         : "";
+    const requestedSort = typeof req.query.sort === "string"
+        ? req.query.sort.toLowerCase()
+        : "";
+    const sort = requestedSort === "asc" || requestedSort === "desc"
+        ? requestedSort
+        : "";
 
     // Delegamos la búsqueda y selección de productos al servicio.
-    const homeData = productsService.getHomeData(search);
+    const homeData = productsService.getHomeData(search, sort);
 
     return res.render("layouts/main", {
         pageTitle: "MiEcommerce",
