@@ -37,7 +37,12 @@ function getAll() {
  */
 function getById(id) {
   const products = readProducts();
-  return products.find((product) => product.id === id);
+  const normalizedId = String(id ?? "").trim().toLowerCase();
+
+  return products.find((product) => {
+    const productId = String(product.id ?? "").trim().toLowerCase();
+    return productId === normalizedId;
+  });
 }
 
 

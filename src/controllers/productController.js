@@ -11,28 +11,46 @@ const productsService = require("../services/productsService");
 function showProductPage(req, res) {
     // Leemos el identificador enviado en la petición.
     const rawId = req.params.id || req.query.id || "";
-    const requestedId = typeof rawId === "string"
-        ? rawId.trim()
-        : "";
 
-    // El servicio obtiene el producto y sus recomendaciones.
-    const pageData = productsService.getProductPageData(requestedId);
-    const { product } = pageData;
+    try {
+        const requestedId = productsService.normalizeId(rawId);
 
-    // El controlador determina el estado HTTP de la respuesta.
-    const statusCode = product ? 200 : 404;
+        // El servicio obtiene el producto y sus recomendaciones.
+        const pageData = productsService.getProductPageData(requestedId);
+        const { product } = pageData;
 
-    return res.status(statusCode).render("layouts/main", {
-        pageTitle: product
-            ? `${product.name} | MiEcommerce`
-            : "Producto no encontrado | MiEcommerce",
-        pageStyles: ["/css/product.css"],
-        bodyClass: "page-product",
-        shellClass: "page-shell",
-        contentView: "../pages/product",
+        // El controlador determina el estado HTTP de la respuesta.
+        const statusCode = product ? 200 : 404;
 
-        ...pageData
-    });
+        if (!product) {
+            return res.status(404).render("layouts/main", {
+                pageTitle: "Producto no encontrado | MiEcommerce",
+                pageStyles: ["/css/product.css"],
+                bodyClass: "page-product",
+                shellClass: "page-shell",
+                contentView: "../pages/product",
+                ...pageData,
+                product: null,
+                relatedProducts: pageData.relatedProducts || []
+            });
+        }
+
+        return res.status(statusCode).render("layouts/main", {
+            pageTitle: `${product.name} | MiEcommerce`,
+            pageStyles: ["/css/product.css"],
+            bodyClass: "page-product",
+            shellClass: "page-shell",
+            contentView: "../pages/product",
+
+            ...pageData
+        });
+    } catch (error) {
+        if (error && error.statusCode === 400) {
+            return res.status(400).send("ID de producto inválido");
+        }
+
+        return res.status(500).send("Error interno al consultar el producto");
+    }
 }
     /**
      * Muestra los productos de la categoría indicada en la URL.

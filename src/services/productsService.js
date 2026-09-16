@@ -11,13 +11,46 @@ function getAll() {
 }
 
 /**
+ * Normaliza y valida un identificador de producto antes de usarlo.
+ *
+ * - Si el valor viene vacío o con caracteres inválidos, responde como error 400.
+ * - Si es numérico, lo convierte a número para un manejo consistente.
+ * - Si es un slug/literal válido, lo deja normalizado en minúsculas.
+ *
+ * @param {string|number} id - Identificador ingresado por la petición.
+ * @returns {string|number} Identificador normalizado.
+ */
+function normalizeId(id) {
+    const rawValue = typeof id === "string" ? id.trim() : String(id ?? "").trim();
+
+    if (rawValue === "") {
+        const error = new Error("El ID del producto es obligatorio.");
+        error.statusCode = 400;
+        throw error;
+    }
+
+    if (/^\d+$/.test(rawValue)) {
+        return Number(rawValue);
+    }
+
+    if (!/^[a-z0-9][a-z0-9-]*$/i.test(rawValue)) {
+        const error = new Error("El ID del producto no es válido.");
+        error.statusCode = 400;
+        throw error;
+    }
+
+    return rawValue.toLowerCase();
+}
+
+/**
  * Busca un producto por su identificador.
  *
  * @param {string} id - Identificador del producto.
  * @returns {Object|undefined} Producto encontrado o undefined.
  */
 function getById(id) {
-    return productModel.getById(id);
+    const normalizedId = normalizeId(id);
+    return productModel.getById(normalizedId);
 }
 
 /**
@@ -183,6 +216,7 @@ function getProductPageData(id = "") {
 
 module.exports = {
     getAll,
+    normalizeId,
     getById,
     getByCategory,
     getHomeData,
