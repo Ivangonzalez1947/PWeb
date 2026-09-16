@@ -6,6 +6,7 @@ const authRoutes = require("./src/routes/authRoutes");
 const accountRoutes = require("./src/routes/accountRoutes");
 const cartRoutes = require("./src/routes/cartRoutes");
 const checkoutRoutes = require("./src/routes/checkoutRoutes");
+const searchRoutes = require("./src/routes/searchRoutes");
 const viewLocals = require("./src/middleware/viewLocals");
 const errorController = require("./src/controllers/errorController");
 const createCartSession = require("./src/middleware/cartSession");
@@ -27,6 +28,7 @@ app.use(viewLocals);
 
 app.use("/", homeRoutes);
 app.use("/", productRoutes); // Montado en la raíz para permitir /products/:id y /categories/:category
+app.use("/", searchRoutes);
 app.use("/", authRoutes);
 app.use("/account", accountRoutes);
 app.use("/cart", cartRoutes);
