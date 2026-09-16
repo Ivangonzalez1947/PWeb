@@ -25,6 +25,7 @@ function getSortedByPrice(direction) {
     });
 }
 
+/**
  * Busca productos por coincidencia parcial en el nombre.
  *
  * @param {string} query - Texto ingresado por la persona usuaria.
