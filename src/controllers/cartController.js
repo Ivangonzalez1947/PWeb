@@ -1,8 +1,5 @@
 // Modelo que calcula los productos e importes del carrito.
-const cartModel = require("../models/cartModel");
-
-// Funciones que leen los datos guardados en las cookies.
-const { readCart, writeCart } = require("../utils/cartUtils");
+const cartService = require("../services/cartService");
 const { readDiscountCode, writeDiscountCode } = require("../utils/discountUtils");
 const discountModel = require("../models/discountModel"); // Consultamos los descuentos disponibles
 const { clearCookie } = require("../utils/cookiesUtils"); // Permite eliminar el descuento anterior si el código es inválido
@@ -12,11 +9,10 @@ const { readDraftId, clearDraftId } = require("../utils/checkoutDraftUtils");
 // Muestra la página del carrito.
 function showCart(req, res) {
   // Obtenemos los datos desde las cookies.
-  const cart = readCart(req);
   const couponCode = readDiscountCode(req);
 
   // Le pedimos al modelo que calcule el resumen.
-  const summary = cartModel.getSummary(cart, couponCode);
+  const summary = cartService.getSummary(req, couponCode);
 
   // Consultamos el resultado de la aplicación del cupón.
   const couponState = req.query.coupon; // Lee el parámetro coupon de la URL
@@ -57,16 +53,7 @@ function addToCart(req, res) {
   // Leemos el ID enviado desde el formulario.
   const productId = req.body.productId;
 
-  // Obtenemos el carrito actual.
-  const cart = readCart(req);
-
-  // Le pedimos al modelo que agregue una unidad.
-  const added = cartModel.addItem(cart, productId);
-
-  // Guardamos el carrito únicamente si se agregó el producto.
-  if (added) {
-    writeCart(req, cart);
-  }
+  cartService.addProduct(req, productId);
 
   // Volvemos a la página desde la que se envió el formulario.
   return res.redirect(req.get("Referrer") || "/");
@@ -78,11 +65,7 @@ function updateCart(req, res) {
   const productId = req.body.productId;
   const action = req.body.action;
 
-  // Recuperamos el carrito desde la cookie.
-  const cart = readCart(req);
-
-  // Delegamos la modificación al modelo.
-  cartModel.updateQuantity(cart, productId, action);
+  const cart = cartService.updateProduct(req, productId, action);
 
   // Si al disminuir la cantidad desapareció el último producto, entonces 
   // descarto también el borrador y el descuento.
@@ -91,7 +74,6 @@ function updateCart(req, res) {
   }
 
   // Guardamos el carrito y volvemos a mostrarlo.
-  writeCart(req, cart);
   return res.redirect("/cart");
 }
 
@@ -104,19 +86,12 @@ function updateCart(req, res) {
 function removeFromCart(req, res) {
   // Leemos el ID enviado por el formulario.
   const productId = req.body.productId;
-  // Obtenemos el carrito actual.
-  const cart = readCart(req);
-
-  // El modelo devuelve un nuevo carrito sin ese producto.
-  const updatedCart = cartModel.removeItem(cart, productId);
+  const updatedCart = cartService.removeProduct(req, productId);
 
   // Si quitamos el último producto, limpio toda la selección pendiente.
   if (updatedCart.length === 0) {
     return clearCart(req, res);
   }
-
-  // Guardamos el nuevo arreglo en la cookie.
-  writeCart(req, updatedCart);
 
   return res.redirect("/cart");
 }
@@ -163,7 +138,7 @@ function clearCart(req, res) {
   clearDraftId(res);
 
   // Vacío el carrito de la sesión y quito el descuento.
-  writeCart(req, []);
+  cartService.clear(req);
   clearCookie(res, "discountCode");
 
   return res.redirect("/cart")
