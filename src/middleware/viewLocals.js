@@ -1,12 +1,12 @@
 // Modelos y funciones necesarios para preparar los datos de las vistas.
 const productModel = require("../models/productModel");
 const { readUser } = require("../utils/sessionUtils");
-const { readCart } = require("../utils/cartUtils");
+const cartService = require("../services/cartService");
 
 // Prepara los datos compartidos durante cada petición.
 function viewLocals(req, res, next) {
   const user = readUser(req);
-  const cart = readCart(req);
+  const cart = cartService.getCart(req);
 
   // Sumamos las cantidades para obtener el contador del header.
   const cartCount = cart.reduce(

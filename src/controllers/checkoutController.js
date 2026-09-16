@@ -1,5 +1,5 @@
 // Modelo que calcula el resumen del carrito.
-const cartModel = require("../models/cartModel");
+const cartService = require("../services/cartService");
 // Permite eliminar las cookies del carrito y del descuento.
 const { clearCookie } = require("../utils/cookiesUtils");
 // Modelo que guarda y recupera los borradores del archivo JSON.
@@ -8,7 +8,6 @@ const checkoutDraftModel = require("../models/checkoutDraftModel");
 const { readDraftId, createDraftId, clearDraftId } = require("../utils/checkoutDraftUtils");
 
 // Funciones que leen las cookies del carrito y del descuento.
-const { readCart, writeCart } = require("../utils/cartUtils");
 const { readDiscountCode, writeDiscountCode } = require("../utils/discountUtils");
 
 
@@ -21,7 +20,7 @@ const { readDiscountCode, writeDiscountCode } = require("../utils/discountUtils"
  */
 function showCheckout(req, res) {
   // Leo el estado actual del carrito y del descuento.
-  let cart = readCart(req);
+  let cart = cartService.getCart(req);
   let couponCode = readDiscountCode(req);
 
   // Si el carrito está vacío, intento recuperar el borrador.
@@ -37,7 +36,7 @@ function showCheckout(req, res) {
       couponCode = savedDraft.couponCode || "";
 
       // Restauro el carrito en la sesión actual.
-      writeCart(req, cart);
+      cartService.replaceCart(req, cart);
 
       // Restauro también la cookie del descuento.
       if (couponCode) {
@@ -52,7 +51,7 @@ function showCheckout(req, res) {
   }
 
   // Calculamos el mismo resumen que utiliza la página del carrito.
-  const summary = cartModel.getSummary(cart, couponCode);
+  const summary = cartService.getSummary(req, couponCode);
 
   // Si no hay productos válidos, volvemos al carrito.
   if (!summary.cartItems.length) {
@@ -96,7 +95,7 @@ function showCheckout(req, res) {
  */
 function processCheckout(req, res) {
   // Leemos el carrito actual.
-  const cart = readCart(req);
+  const cart = cartService.getCart(req);
 
   // Si está vacío, volvemos al carrito.
   if (!cart.length) {
@@ -115,7 +114,7 @@ function processCheckout(req, res) {
   clearDraftId(res);
 
   // Vaciamos el carrito almacenado en la sesión y quitamos el descuento del navegador.
-  writeCart(req, []);
+  cartService.clear(req);
   clearCookie(res, "discountCode");
 
   // Redirigimos a la página de confirmación.
