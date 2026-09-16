@@ -34,6 +34,32 @@ function showProductPage(req, res) {
         ...pageData
     });
 }
+
+/**
+ * Muestra el catálogo completo ordenado por precio.
+ *
+ * @param {import("express").Request} req - Petición recibida.
+ * @param {import("express").Response} res - Respuesta al navegador.
+ * @returns {void}
+ */
+function showProducts(req, res) {
+    const requestedSort = typeof req.query.sort === "string"
+        ? req.query.sort.toLowerCase()
+        : "";
+    const sort = requestedSort === "desc" ? "desc" : "asc";
+    const products = productsService.getSortedByPrice(sort);
+
+    return res.render("layouts/main", {
+        pageTitle: "Productos | MiEcommerce",
+        pageStyles: ["/css/index.css", "/css/category.css"],
+        bodyClass: "page-category",
+        shellClass: "page-shell",
+        contentView: "../pages/categoryProducts",
+        products,
+        categoryName: "Todos los productos",
+        sort
+    });
+}
     /**
      * Muestra los productos de la categoría indicada en la URL.
      *
@@ -67,6 +93,7 @@ function showProductPage(req, res) {
 
 // Exporto las funciones para conectarlas a las rutas.
 module.exports = {
+    showProducts,
     showProductPage,
     getByCategory
 };
