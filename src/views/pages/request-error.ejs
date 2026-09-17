@@ -1,5 +1,19 @@
 <main class="not-found">
-  <h1>Error <%= statusCode %></h1>
-  <p><%= errorMessage %></p>
-  <a href="/products">Volver al catálogo</a>
+  <!-- Número del error con el mismo estilo que 404 y 500 -->
+  <p class="not-found__code"><%= statusCode %></p>
+
+  <h1>
+    <%= statusCode === 400
+      ? "Solicitud incorrecta"
+      : "Producto no encontrado" %>
+  </h1>
+
+  <p class="not-found__message">
+    <%= errorMessage %>
+    Podés volver al catálogo y seguir explorando nuestros productos.
+  </p>
+
+  <a href="/products" class="not-found__link">
+    Volver al catálogo
+  </a>
 </main>
