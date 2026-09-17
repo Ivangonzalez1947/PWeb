@@ -867,6 +867,7 @@ body.page-cart {
   .empty-cart h2 {
     font-size: 1.4rem;
   }
+}
 
     /* Desglose de productos antes del subtotal */
   .totals-list > .totals-product {
@@ -904,4 +905,3 @@ body.page-cart {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
-}
