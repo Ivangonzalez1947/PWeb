@@ -1,10 +1,5 @@
 const express = require("express");
 const path = require("path");
-
-// Abrimos la conexión a SQLite y creamos las tablas si todavía no existen.
-// Lo hacemos antes de cargar las rutas y los modelos que usarán la base.
-require("./db/database");
-
 const homeRoutes = require("./src/routes/homeRoutes");
 const productRoutes = require("./src/routes/productRoutes");
 const authRoutes = require("./src/routes/authRoutes");
