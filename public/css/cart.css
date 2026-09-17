@@ -867,4 +867,41 @@ body.page-cart {
   .empty-cart h2 {
     font-size: 1.4rem;
   }
+
+    /* Desglose de productos antes del subtotal */
+  .totals-list > .totals-product {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border, #d1d5db);
+  }
+
+  .totals-product dt {
+    min-width: 0;
+  }
+
+  .totals-product__name {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .totals-product__calculation {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted, #667085);
+    font-size: 0.8rem;
+  }
+
+  .totals-product dd {
+    flex-shrink: 0;
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
 }

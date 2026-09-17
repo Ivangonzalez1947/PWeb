@@ -715,9 +715,9 @@
     "category": "Indumentaria",
     "price": 48000,
     "stock": 6,
-    "image": "/img/camperaimpermeable.jpg",
+    "image": "/img/camperaimper.jpg",
     "images": [
-      "/img/camperaimpermeable.jpg"
+      "/img/camperaimper.jpg"
     ],
     "description": [
       "Campera con cierre frontal y capucha para días de lluvia.",
@@ -761,9 +761,9 @@
     "category": "Indumentaria",
     "price": 14000,
     "stock": 21,
-    "image": "/img/shortdeportivo.jpg",
+    "image": "/img/shortdepor.jpg",
     "images": [
-      "/img/shortdeportivo.jpg"
+      "/img/shortdepor.jpg"
     ],
     "description": [
       "Short liviano con cintura elástica para actividad física.",
