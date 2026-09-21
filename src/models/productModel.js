@@ -1,52 +1,242 @@
-// Módulos de Node para leer archivos y construir rutas.
-const fs = require("node:fs");
-const path = require("node:path");
+// Reutilizamos la conexión compartida a SQLite.
+const db = require("../../db/database");
 const normalizeId = require("../utils/normalizeId");
 
-/**
- * Ruta al catálogo que se calcula desde src/models
- */
-const PRODUCTS_FILE_PATH = path.join(__dirname, "..", "data", "products.json");
+// Permitimos que SQL use la conversión a minúsculas de JavaScript.
+// También funciona con letras como Á, É y Ñ.
+db.function("lowercase", { deterministic: true }, (text) => {
+    return text.toLowerCase();
+});
+
+
+// Seleccionamos los datos del producto y el nombre de su categoría.
+// Reutilizamos este SQL en las dos consultas.
+const productSelect = `
+    SELECT
+        products.id,
+        products.name,
+        products.subtitle,
+        categories.name AS category,
+        products.price,
+        products.stock,
+        products.image,
+        products.images,
+        products.description,
+        products.keywords
+    FROM products
+    JOIN categories ON products.category_id = categories.id
+`;
+
+// Preparamos las consultas una sola vez al cargar el módulo.
+const selectAll = db.prepare(`
+    ${productSelect}
+    ORDER BY products.id
+`);
+
+const selectById = db.prepare(`
+    ${productSelect}
+    WHERE products.id = ?
+`);
+
+// Preparamos ambos órdenes usando SQL fijo.
+const selectByPriceAsc = db.prepare(`
+    ${productSelect}
+    ORDER BY products.price ASC, products.id ASC
+`);
+
+const selectByPriceDesc = db.prepare(`
+    ${productSelect}
+    ORDER BY products.price DESC, products.id ASC
+`);
+
+// Obtenemos los productos de la categoría indicada.
+// El nombre se pasa como parámetro, separado del SQL.
+const selectByCategory = db.prepare(`
+    ${productSelect}
+    WHERE categories.name = ? COLLATE NOCASE
+    ORDER BY products.id
+`);
+
+// instr() devuelve la posición del texto buscado.
+// Si devuelve un número mayor que cero, encontró una coincidencia.
+const selectByName = db.prepare(`
+    ${productSelect}
+    WHERE instr(lowercase(products.name), ?) > 0
+    ORDER BY products.id
+`);
+
+// Ordenamos al azar y limitamos la cantidad de resultados.
+const selectRandom = db.prepare(`
+    ${productSelect}
+    ORDER BY RANDOM()
+    LIMIT ?
+`);
+
+// Buscamos otros productos de la categoría del producto actual.
+const selectRelated = db.prepare(`
+    ${productSelect}
+    WHERE products.category_id = (
+        SELECT category_id
+        FROM products
+        WHERE id = :id
+    )
+    AND products.id != :id
+    ORDER BY RANDOM()
+    LIMIT :limit
+`);
+
+// Buscamos sobre los mismos campos que utilizaba el inicio.
+// json_each permite recorrer las palabras clave guardadas en SQLite.
+// group_concat las reúne en un texto separado por espacios.
+const selectForHome = db.prepare(`
+    ${productSelect}
+    WHERE
+        :search = ''
+        OR instr(
+            lowercase(
+                products.name || ' ' ||
+                products.subtitle || ' ' ||
+                products.id || ' ' ||
+                categories.name || ' ' ||
+                COALESCE(
+                    (
+                        SELECT group_concat(value, ' ')
+                        FROM json_each(products.keywords)
+                    ),
+                    ''
+                )
+            ),
+            :search
+        ) > 0
+    ORDER BY
+        CASE WHEN :sort = 'asc' THEN products.price END ASC,
+        CASE WHEN :sort = 'desc' THEN products.price END DESC,
+        products.id ASC
+`);
+
 
 /**
- * Lee el catálogo guardado en el archivo.
- * @returns products
+ * Convierte los campos almacenados como texto en arreglos.
+ * Así conservamos el formato que utilizan las vistas.
  */
-function readProducts() {
-  const content = fs.readFileSync(PRODUCTS_FILE_PATH, "utf8");
-  const products = JSON.parse(content);
-  
-  if (!Array.isArray(products)) {
-    throw new Error("El catálogo de productos debe ser un arreglo.");
-  }
+function parseProduct(row) {
+    if (!row) {
+        return undefined;
+    }
 
-  return products;
+    return {
+        ...row,
+        images: JSON.parse(row.images),
+        description: JSON.parse(row.description),
+        keywords: JSON.parse(row.keywords)
+    };
 }
 
 /**
- * Con esta función devuelvo todos los productos.
- * @returns products
+ * Obtiene todos los productos desde SQLite.
  */
 function getAll() {
-  return readProducts();
+    return selectAll.all().map(parseProduct);
 }
 
 /**
- * Busca un producto usando un identificador numérico normalizado.
- *
- * @param {string|number} id - Identificador solicitado.
- * @returns {Object|undefined} Producto encontrado, si existe.
+ * Obtiene un producto por su ID.
+ * Devuelve undefined si no existe.
  */
 function getById(id) {
-  const normalizedId = normalizeId(id);
-  const products = readProducts();
+    const normalizedId = normalizeId(id);
+    const row = selectById.get(normalizedId);
 
-  return products.find((product) => product.id === normalizedId);
+    return parseProduct(row);
 }
 
+/**
+ * Obtiene los productos ordenados por precio desde SQLite.
+ */
+function getSortedByPrice(direction = "asc") {
+    const statement = direction === "desc"
+        ? selectByPriceDesc
+        : selectByPriceAsc;
 
-// Exporto las funciones que van a poder utilizar otros archivos.
+    return statement.all().map(parseProduct);
+}
+
+/**
+ * Obtiene los productos de una categoría desde SQLite.
+ */
+function getByCategory(categoryName) {
+    const rows = selectByCategory.all(categoryName.trim());
+
+    return rows.map(parseProduct);
+}
+
+/**
+ * Busca coincidencias parciales en el nombre del producto.
+ */
+function searchByName(query = "") {
+    const normalizedQuery = query.trim().toLowerCase();
+
+    // Conservamos el comportamiento anterior para búsquedas vacías.
+    if (!normalizedQuery) {
+        return [];
+    }
+
+    const rows = selectByName.all(normalizedQuery);
+
+    return rows.map(parseProduct);
+}
+
+/**
+ * Obtiene los productos del inicio aplicando búsqueda y orden.
+ */
+function getForHome(search = "", sort = "") {
+    const rows = selectForHome.all({
+        search: search.trim().toLowerCase(),
+        sort
+    });
+
+    return rows.map(parseProduct);
+}
+
+/**
+ * Obtiene productos aleatorios sin repetirlos.
+ */
+function getRandomProducts(limit = 4) {
+    // Evitamos límites inválidos o negativos.
+    if (!Number.isSafeInteger(limit) || limit < 0) {
+        throw new Error("El límite debe ser un entero mayor o igual a cero.");
+    }
+
+    const rows = selectRandom.all(limit);
+
+    return rows.map(parseProduct);
+}
+
+/**
+ * Obtiene otros productos de la misma categoría, seleccionados al azar.
+ */
+function getRelatedProducts(id, limit = 4) {
+    const normalizedId = normalizeId(id);
+
+    if (!Number.isSafeInteger(limit) || limit < 0) {
+        throw new Error("El límite debe ser un entero mayor o igual a cero.");
+    }
+
+    const rows = selectRelated.all({
+        id: normalizedId,
+        limit
+    });
+
+    return rows.map(parseProduct);
+}
+
 module.exports = {
     getAll,
-    getById
+    getById,
+    getSortedByPrice,
+    getByCategory,
+    searchByName,
+    getForHome,
+    getRandomProducts,
+    getRelatedProducts
 };

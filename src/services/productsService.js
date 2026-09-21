@@ -11,37 +11,17 @@ function getAll() {
 }
 
 /**
- * Ordena una copia del catálogo por precio.
- *
- * @param {string} direction - Dirección del orden: "asc" o "desc".
- * @returns {Array<Object>} Productos ordenados por precio.
+ * Solicita al modelo los productos ordenados por precio.
  */
 function getSortedByPrice(direction) {
-    const products = getAll();
-    const multiplier = direction === "desc" ? -1 : 1;
-
-    return products.sort((firstProduct, secondProduct) => {
-        return (Number(firstProduct.price) - Number(secondProduct.price)) * multiplier;
-    });
+    return productModel.getSortedByPrice(direction);
 }
 
 /**
- * Busca productos por coincidencia parcial en el nombre.
- *
- * @param {string} query - Texto ingresado por la persona usuaria.
- * @returns {Array<Object>} Productos cuyo nombre coincide con la búsqueda.
+ * Solicita al modelo los productos cuyo nombre coincide.
  */
 function searchByName(query = "") {
-    const normalizedQuery = query.trim().toLowerCase();
-
-    if (!normalizedQuery) {
-        return [];
-    }
-
-    return getAll().filter((product) => {
-        return typeof product.name === "string" &&
-            product.name.toLowerCase().includes(normalizedQuery);
-    });
+    return productModel.searchByName(query);
 }
 
 /**
@@ -55,142 +35,56 @@ function getById(id) {
 }
 
 /**
- * Obtiene los productos de una categoría.
- * No distingue entre mayúsculas y minúsculas.
- *
- * @param {string} categoryName - Nombre de la categoría.
- * @returns {Array<Object>} Productos de esa categoría.
+ * Solicita al modelo los productos de una categoría.
  */
 function getByCategory(categoryName) {
-    const products = getAll();
-
-    // Preparamos el nombre recibido para compararlo.
-    const normalizedCategory = categoryName.trim().toLowerCase();
-
-    return products.filter((product) => {
-        return (
-            typeof product.category === "string" &&
-            product.category.toLowerCase() === normalizedCategory
-        );
-    });
+    return productModel.getByCategory(categoryName);
 }
 
 /**
- * Prepara los productos que se muestran en el inicio.
- * Si recibe una búsqueda, selecciona los productos coincidentes.
- *
- * @param {string} search - Texto ingresado en el buscador.
- * @returns {{
- *   products: Array<Object>,
- *   searchTerm: string,
- *   suggestedProducts: Array<Object>,
- *   topProducts: Array<Object>
- * }} Datos necesarios para mostrar el inicio.
+ * Prepara los datos del inicio con productos consultados desde SQLite.
  */
 function getHomeData(search = "", sort = "") {
-    const products = sort === "asc" || sort === "desc"
-        ? getSortedByPrice(sort)
-        : getAll();
-
-    // Normalizamos el texto para comparar sin distinguir mayúsculas.
     const searchTerm = search.trim().toLowerCase();
 
-    const visibleProducts = products.filter((product) => {
-        // Si no hay búsqueda, incluimos todos los productos.
-        if (searchTerm === "") {
-            return true;
-        }
-
-        // Unimos las palabras clave en un solo texto.
-        const keywords = Array.isArray(product.keywords)
-            ? product.keywords.join(" ")
-            : "";
-
-        // Reunimos los campos donde buscamos coincidencias.
-        const searchableText = [
-            product.name,
-            product.subtitle,
-            product.id,
-            product.category,
-            keywords
-        ].join(" ").toLowerCase();
-
-        return searchableText.includes(searchTerm);
-    });
+    // SQLite realiza la búsqueda y el ordenamiento.
+    const products = productModel.getForHome(searchTerm, sort);
 
     return {
-        products: visibleProducts,
+        products,
         searchTerm,
 
-        // Con búsqueda mostramos coincidencias; sin ella, los primeros cinco.
+        // Con búsqueda mostramos las coincidencias.
+        // Sin búsqueda conservamos los primeros cinco productos.
         suggestedProducts: searchTerm
-            ? visibleProducts
+            ? products
             : products.slice(0, 5),
 
-        // Seleccionamos hasta diez productos al azar, sin repetirlos.
+        // Conservamos la selección aleatoria del catálogo.
         topProducts: getRandomProducts(10),
         sort
     };
 }
 
-/**
- * Selecciona productos al azar sin modificar el arreglo original.
- *
- * @param {Array<Object>} products - Productos candidatos.
- * @param {number} limit - Cantidad máxima que se devolverá.
- * @returns {Array<Object>} Productos seleccionados.
- */
-function selectRandomProducts(products, limit) {
-    // Copiamos el arreglo para no cambiar el orden del original.
-    const shuffledProducts = [...products];
-
-    // Mezclamos intercambiando posiciones.
-    for (let i = shuffledProducts.length - 1; i > 0; i--) {
-        const randomIndex = Math.floor(Math.random() * (i + 1));
-
-        const temporaryProduct = shuffledProducts[i];
-        shuffledProducts[i] = shuffledProducts[randomIndex];
-        shuffledProducts[randomIndex] = temporaryProduct;
-    }
-
-    return shuffledProducts.slice(0, limit);
-}
 
 /**
- * Obtiene otros productos de la misma categoría.
- * Si hay más candidatos que el límite, selecciona algunos al azar.
- *
- * @param {Object} product - Producto consultado.
- * @param {number} limit - Cantidad máxima de relacionados.
- * @returns {Array<Object>} Productos relacionados.
+ * Solicita al modelo otros productos de la misma categoría.
  */
 function getRelatedProducts(product, limit = 4) {
-    if (!product || !product.category) {
+    if (!product) {
         return [];
     }
 
-    // Reutilizamos la consulta por categoría y excluimos el actual.
-    const candidates = getByCategory(product.category).filter(
-        (candidate) => candidate.id !== product.id
-    );
-
-    // Si hay pocos, mostramos todos los disponibles.
-    if (candidates.length <= limit) {
-        return candidates;
-    }
-
-    return selectRandomProducts(candidates, limit);
+    return productModel.getRelatedProducts(product.id, limit);
 }
 
 /**
- * Obtiene una selección aleatoria del catálogo.
- *
- * @param {number} limit - Cantidad máxima de productos.
- * @returns {Array<Object>} Productos seleccionados.
+ * Solicita al modelo una selección aleatoria de productos.
  */
 function getRandomProducts(limit = 4) {
-    return selectRandomProducts(getAll(), limit);
+    return productModel.getRandomProducts(limit);
 }
+
 /**
  * Obtiene el producto solicitado y sus recomendaciones.
  *
@@ -214,6 +108,19 @@ function getProductPageData(id) {
   };
 }
 
+/**
+ * Busca por nombre, subtítulo, ID, categoría y palabras clave.
+ */
+function searchProducts(query = "") {
+    // Una búsqueda vacía no devuelve resultados.
+    if (!query.trim()) {
+        return [];
+    }
+
+    return productModel.getForHome(query);
+}
+
+
 module.exports = {
     getAll,
     getSortedByPrice,
@@ -223,5 +130,6 @@ module.exports = {
     getHomeData,
     getRelatedProducts,
     getRandomProducts,
-    getProductPageData
+    getProductPageData,
+    searchProducts
 };
