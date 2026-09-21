@@ -1,134 +1,82 @@
-const fs = require("node:fs"); // Para poder trabajar con archivos
-const { get } = require("node:http");
-const path = require("node:path");
+const db = require("../../db/database");
 
+// Consultas preparadas para recuperar un borrador y sus productos.
+const findDraft = db.prepare(`
+    SELECT id, coupon_code AS couponCode
+    FROM checkout_drafts
+    WHERE id = ?
+`);
 
-// Construyo la ruta desde esta carpeta hasta el archivo JSON que es el borrador.
-const DRAFT_FILE_PATH = path.join(__dirname, "..", "data", "checkoutDrafts.json");
+const findItems = db.prepare(`
+    SELECT product_id AS productId, quantity
+    FROM checkout_draft_items
+    WHERE draft_id = ?
+    ORDER BY product_id
+`);
 
+const upsertDraft = db.prepare(`
+    INSERT INTO checkout_drafts (id, coupon_code)
+    VALUES (?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+        coupon_code = excluded.coupon_code
+`);
 
-/**
- * Lee los borradores de checkout guardados en el archivo JSON.
- * @returns {Array<Object>} Arreglo de borradores.
- * @throws {Error} Si el archivo no puede leerse,
- * contiene JSON inválido o no contiene un arreglo.
- */
-function getAll() {
-    // Leo el archivo como texto.
-    const content = fs.readFileSync(DRAFT_FILE_PATH, "utf-8");
-    // Convierto el texto JSON en datos de JS.
-    const drafts = JSON.parse(content);
-    // Compruebo que el contenido tenga la estructura esperada.
-    if (!Array.isArray(drafts)) {
-        throw new Error("El archivo de borradores debe contener un arreglo.");
-    }
-    return drafts;
-}
+const deleteItems = db.prepare(`
+    DELETE FROM checkout_draft_items
+    WHERE draft_id = ?
+`);
 
+const insertItem = db.prepare(`
+    INSERT INTO checkout_draft_items (draft_id, product_id, quantity)
+    VALUES (?, ?, ?)
+`);
 
-/**
- * Guarda el arreglo completo de borradores en el archivo JSON.
- * Reemplaza el contenido anterior del archivo.
- * @param {Array<Object>} drafts - Borradores que se guardarán.
- * @returns {void} No devuelve un valor.
- * @throws {Error} Si no recibe un arreglo o falla la escritura.
- */
-function saveAll(drafts){
-    // Compruebo el tipo de dato antes de modificar el archivo
-    if (!Array.isArray(drafts)) {
-        throw new Error("Los borradores deben ser un arreglo.")
-    }
-
-    // Convierto los datos de JS a texto JSON.
-    const content = JSON.stringify(drafts, null, 2);
-
-    // Escribo el texto en el archivo, reemplazando su contenido.
-    fs.writeFileSync(DRAFT_FILE_PATH, content, "utf-8");
-}
-
+const deleteDraft = db.prepare(`
+    DELETE FROM checkout_drafts
+    WHERE id = ?
+`);
 
 /**
- * Busca un borrador por su identificador.
- * @param {string} id - Identificador del borrador buscado.
- * @returns {Object|undefined} Borrador encontrado o undefined si no existe.
- * @throws {Error} Si falla la lectura del archivo.
+ * Recupera el borrador con la misma estructura que usaba el JSON.
  */
 function getById(id) {
-    // Obtengo los borradores guardados
-    const drafts = getAll();
-    // Devuelvo el primer borrador cuyo identificador coincide.
-    return drafts.find((draft) => draft.id === id);
-}
+    const draft = findDraft.get(id);
 
-
-/**
- * Crea un borrador o actualiza uno existente.
- * Guarda únicamente los identificadores y cantidades de los productos.
- * @param {string} id - Identificador del borrador.
- * @param {Array<{productId: string, quantity: number}>} cart - Carrito actual.
- * @param {string} couponCode - Código de descuento, si corresponde.
- * @returns {Object} Borrador guardado.
- * @throws {Error} Si falla la lectura o escritura del archivo.
- */
-function save(id, cart, couponCode = "") {
-    const drafts = getAll();
-
-    // Busco la posición del borrador, si ya existe.
-    const index = drafts.findIndex((draft) => draft.id === id);
-
-    // Armo el borrador copiando solamente los datos necesarios.
-    const draft = {
-        id,
-        cart: cart.map((item) => ({
-            productId: item.productId,
-            quantity: item.quantity
-        })),
-        couponCode
-    };
-
-    if (index === -1) {
-        // No existe: lo agrego al arreglo.
-        drafts.push(draft);
-    } else {
-        // Ya existe: reemplazo su contenido por los datos actuales.
-        drafts[index] = draft;
+    if (!draft) {
+        return undefined;
     }
 
-    // Guardo el arreglo completo, incluyendo los demás borradores.
-    saveAll(drafts);
-
-    return draft;
+    return {                    //Arma un objeto que reúne información de las dos tablas:
+        ...draft,               // ...draft copia las propiedades del borrador: id y couponCode.
+        cart: findItems.all(id) // findItems.all(id) busca todos los productos de ese borrador y devuelve un arreglo. cart guarda ese arreglo.
+    };
 }
 
+/**
+ * Guarda el borrador y reemplaza sus productos.
+ * La transacción evita que quede guardado a medias si ocurre un error.
+ */
+const save = db.transaction((id, cart, couponCode = "") => { // La transacción hace que todas las operaciones se completen juntas: si alguna falla, se deshacen los cambios realizados dentro de ella.
+    upsertDraft.run(id, couponCode);    // Crea el borrador si no existe. Si ya existe, actualiza su cupón, según el ON CONFLICT de la consulta.
+    deleteItems.run(id);                // Borra los productos guardados en ese borrador, para reemplazarlos por el carrito actual. No borra productos del catálogo.
+
+    for (const item of cart) {
+        insertItem.run(id, item.productId, item.quantity); // Recorre el carrito e inserta cada producto con su cantidad, asociado al borrador.
+    }
+
+    return getById(id);
+});
 
 /**
- * Elimina el borrador correspondiente al identificador recibido.
- * Si no existe, no modifica el archivo.
- * @param {string} id - Identificador del borrador que se eliminará.
- * @returns {boolean} true si lo eliminó; false si no existía.
- * @throws {Error} Si falla la lectura o escritura del archivo.
+ * Elimina el borrador.
+ * ON DELETE CASCADE elimina también sus productos asociados.
  */
 function remove(id) {
-    const drafts = getAll();
-    // Creo un arreglo con todos los borradores excepto el indicado.
-    // Es como decir "Quedate los borradores cuyo identificador sea distinto del que quiero eliminar”.
-    const remainingDrafts = drafts.filter((draft) => draft.id !== id);
-
-    // Si la cantidad no cambió, no había un borrador con ese ID.
-    if (remainingDrafts.length === drafts.length) {
-        return false;
-    }
-
-    // Guardo los borradores que quedaron.
-    saveAll(remainingDrafts);
-
-    return true;
+    return deleteDraft.run(id).changes > 0;
 }
 
 module.exports = {
-    getAll,
-    saveAll,
     getById,
     save,
     remove
-}
+};

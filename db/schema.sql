@@ -56,3 +56,19 @@ CREATE TABLE IF NOT EXISTS order_items (
     FOREIGN KEY (order_id) REFERENCES orders(id),
     FOREIGN KEY (product_id) REFERENCES products(id)
 );
+
+CREATE TABLE IF NOT EXISTS checkout_drafts (
+    id TEXT PRIMARY KEY NOT NULL,
+    coupon_code TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS checkout_draft_items (
+    draft_id TEXT NOT NULL,
+    product_id INTEGER NOT NULL,
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
+    PRIMARY KEY (draft_id, product_id),
+    FOREIGN KEY (draft_id)
+        REFERENCES checkout_drafts(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id)
+        REFERENCES products(id) ON DELETE CASCADE
+);
