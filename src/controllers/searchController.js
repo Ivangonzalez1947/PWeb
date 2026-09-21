@@ -1,7 +1,7 @@
 const productsService = require("../services/productsService");
 
 /**
- * Muestra los productos cuyo nombre coincide parcialmente con la consulta.
+ * Muestra los productos que coinciden con la búsqueda en el catálogo.
  *
  * @param {import("express").Request} req - Petición recibida.
  * @param {import("express").Response} res - Respuesta al navegador.
@@ -11,7 +11,7 @@ function search(req, res) {
     const query = typeof req.query.query === "string"
         ? req.query.query.trim()
         : "";
-    const products = productsService.searchByName(query);
+    const products = productsService.searchProducts(query);
 
     return res.render("layouts/main", {
         pageTitle: query
