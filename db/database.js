@@ -82,5 +82,38 @@ db.prepare(`
     )
 `).run();
 
+// Borradores identificados por la cookie del navegador.
+// Conservamos los IDs de texto qye ya genera randomUUID().
+db.prepare(`
+    CREATE TABLE IF NOT EXISTS checkout_drafts (
+        id TEXT PRIMARY KEY NOT NULL,
+        coupon_code TEXT NOT NULL DEFAULT ''
+    )
+    `).run();
+
+
+// Productos que integran cada borrador.
+// Los precios se consultan desde products al recuperar el carrito.
+db.prepare(`
+    CREATE TABLE IF NOT EXISTS checkout_draft_items (
+        draft_id TEXT NOT NULL,
+        product_id INTEGER NOT NULL,
+        quantity INTEGER NOT NULL CHECK (quantity > 0),
+
+        PRIMARY KEY (draft_id, product_id),
+
+        FOREIGN KEY (draft_id)
+            REFERENCES checkout_drafts(id)
+            ON DELETE CASCADE,
+        
+        FOREIGN KEY (product_id)
+            REFERENCES products(id)
+            ON DELETE CASCADE 
+    )
+    `).run();
+
+    // ON DELETE CASCADE elimina los elementos asociados cuando se borra el borrador. Si se elimina un producto del catálogo, también desaparece de los borradores.
+
+
 // Compartimos la conexión con los módulos que necesiten consultar la base.
 module.exports = db;
