@@ -15,13 +15,9 @@ function showProductPage(req, res) {
     const pageData = productsService.getProductPageData(req.params.id);
     const { product } = pageData;
 
-    // El controlador determina el estado HTTP de la respuesta.
-    const statusCode = product ? 200 : 404;
 
-    return res.status(statusCode).render("layouts/main", {
-        pageTitle: product
-            ? `${product.name} | MiEcommerce`
-            : "Producto no encontrado | MiEcommerce",
+    return res.render("layouts/main", {
+        pageTitle: `${product.name} | MiEcommerce`,
         pageStyles: ["/css/product.css"],
         bodyClass: "page-product",
         shellClass: "page-shell",
