@@ -87,25 +87,15 @@ function getRandomProducts(limit = 4) {
 
 /**
  * Obtiene el producto solicitado y sus recomendaciones.
- *
- * @param {string|number} id - Identificador solicitado.
- * @returns {{product: Object|null, relatedProducts: Array<Object>}}
+ * Si el ID es inválido o no existe, la validación lanza un error.
  */
 function getProductPageData(id) {
-  // getById valida el identificador mediante el modelo.
-  const product = getById(id);
+    const product = getById(id);
 
-  if (!product) {
     return {
-      product: null,
-      relatedProducts: getRandomProducts()
+        product,
+        relatedProducts: getRelatedProducts(product)
     };
-  }
-
-  return {
-    product,
-    relatedProducts: getRelatedProducts(product)
-  };
 }
 
 /**

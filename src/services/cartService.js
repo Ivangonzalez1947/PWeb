@@ -1,25 +1,5 @@
 const cartModel = require("../models/cartModel");
-const productsService = require("./productsService");
 const normalizeId = require("../utils/normalizeId");
-
-
-/**
- * Valida el ID y comprueba que el producto exista.
- *
- * @param {string|number} value - ID recibido.
- * @returns {number} ID normalizado.
- */
-function requireProductId(value) {
-  const id = normalizeId(value);
-
-  if (!productsService.getById(id)) {
-    const error = new Error("No encontramos ese producto.");
-    error.status = 404;
-    throw error;
-  }
-
-  return id;
-}
 
 
 /**
@@ -44,7 +24,7 @@ function getCart(req) {
 
 function addProduct(req, productId) {
   // Validamos antes de modificar el carrito.
-  const id = requireProductId(productId);
+  const id = normalizeId(productId)
   const cart = getCart(req);
   const added = cartModel.addItem(cart, id);
 
@@ -56,7 +36,7 @@ function addProduct(req, productId) {
 }
 
 function updateProduct(req, productId, action) {
-  const id = requireProductId(productId);
+  const id = normalizeId(productId)
   const cart = getCart(req);
 
   cartModel.updateQuantity(cart, id, action);
@@ -66,7 +46,7 @@ function updateProduct(req, productId, action) {
 }
 
 function removeProduct(req, productId) {
-  const id = requireProductId(productId);
+  const id = normalizeId(productId)
   const cart = getCart(req);
   const updatedCart = cartModel.removeItem(cart, id);
 
@@ -89,7 +69,7 @@ function replaceCart(req, cart) {
 
   // Validamos todos los IDs antes de reemplazar la sesión.
   const normalizedCart = items.map((item) => ({
-    productId: requireProductId(item.productId),
+    productId: normalizeId(item.productId),
     quantity: item.quantity
   }));
 
