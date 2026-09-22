@@ -9,13 +9,9 @@ const productsService = require("../services/productsService");
  * @returns {void}
  */
 function showProductPage(req, res) {
-    // Leemos el identificador enviado en la petición.
-    const rawId = req.params.id || req.query.id || "";
-    const requestedId = typeof rawId === "string"
-        ? rawId.trim()
-        : "";
+
         
-    // La ruta proporciona el ID y el servicio se encarga de validarlo.
+    // Consulto el producto usando el ID recibido en la ruta.
     const pageData = productsService.getProductPageData(req.params.id);
     const { product } = pageData;
 

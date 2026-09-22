@@ -2,7 +2,7 @@
 const cartService = require("../services/cartService");
 // Permite eliminar las cookies del carrito y del descuento.
 const { clearCookie } = require("../utils/cookiesUtils");
-// Modelo que guarda y recupera los borradores del archivo JSON.
+// Modelo que guarda y recupera los borradores desde SQLite.
 const checkoutDraftModel = require("../models/checkoutDraftModel");
 // Funciones que identifican el borrador mediante una cookie.
 const { readDraftId, createDraftId, clearDraftId } = require("../utils/checkoutDraftUtils");
@@ -30,7 +30,7 @@ function showCheckout(req, res) {
     const savedDraft = savedDraftId ? checkoutDraftModel.getById(savedDraftId) : undefined;
 
     if (savedDraft) {
-      // Recupero los productos y el cupón de descuento del archivo.
+      // Recupero los productos y el cupón del borrador almacenado en SQLite.
       cart = savedDraft.cart;
 
       couponCode = savedDraft.couponCode || "";
@@ -105,7 +105,7 @@ function processCheckout(req, res) {
   // Obtengo el identificador del borrador de este navegador.
   const draftId = readDraftId(req);
 
-  // Elimino el borrador del archivo si tenemos un identificador.
+  // Elimino el borrador de SQLite si tenemos un identificador.
   if (draftId) {
     checkoutDraftModel.remove(draftId);
   }

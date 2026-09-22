@@ -12,7 +12,7 @@ router.get("/categories/:categoryName", productController.getByCategory);
 // Muestra el catálogo completo con ordenamiento opcional.
 router.get("/products", productController.showProducts);
 
-// Atiende el detalle de producto con la URL requerida por el profesor: /products/coca-cola
+// Atiende el detalle de un producto por su ID numérico: /products/1.
 router.get("/products/:id", productController.showProductPage);
 
 module.exports = router;

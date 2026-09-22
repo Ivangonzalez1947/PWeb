@@ -1,5 +1,4 @@
 const { writeUser } = require("../utils/sessionUtils"); // Para poder guardar el usuario en la cookie de sesión.
-const userModel = require("../models/userModel") // Consultar datos del usuario predeterminado.
 const { clearCookie } = require("../utils/cookiesUtils")
 
 // Muestra src/views/pages/register.ejs
@@ -33,8 +32,6 @@ function register(req, res) {
     const user = {
         name: `${firstName} ${lastName}`,
         email,
-        password,
-
         // Usamos la inicial del nombre y la del apellido.
         avatar: `${firstName[0]}${lastName[0]}`.toUpperCase()
     };
@@ -59,18 +56,16 @@ function login(req, res) {
         });
     }
 
-    // Consulto al modelo los datos que voy a usar como base
-    const defaultUser = userModel.getDefaultUser();
-
     // Creo el usuario de la sesión simulada
     const user = {
-        ...defaultUser, name: username || defaultUser.name,
-
-        // Genero hasta dos iniciales para el avatar.
-        avatar: (username || defaultUser.name).split(" ").map((part) => part[0]).slice(0, 2).join("").toUpperCase() || "AG",
-        password: password || defaultUser.password,
-        // Genero el email simulado a partir del nombre ingresado.
-        email: `${(username || "ana").toLowerCase().replace(/\s+/g, ".")}@miecommerce.com`
+        name: username,
+        email: `${username.toLowerCase().replace(/\s+/g, ".")}@miecommerce.com`,
+        avatar: username
+            .split(/\s+/)
+            .map((part) => part[0])
+            .slice(0, 2)
+            .join("")
+            .toUpperCase()
     };
 
     // Guardo el usuario en la cookie de sesión.

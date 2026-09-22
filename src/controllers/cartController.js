@@ -129,7 +129,7 @@ function clearCart(req, res) {
   // Buscl el identificador del borrador de este navegador.
   const draftId = readDraftId(req);
 
-  // Elimino la selección guardada en el arachivo.
+  // Elimino el borrador guardado en SQLite.
   if (draftId) {
     checkoutDraftModel.remove(draftId);
   }
