@@ -1,9 +1,12 @@
 const express = require("express");
 const path = require("path");
+const http = require("node:http"); // 1. Importamos el módulo HTTP nativo de Node.js
 
 // Abrimos la conexión a SQLite y creamos las tablas si todavía no existen.
-// Lo hacemos antes de cargar las rutas y los modelos que usarán la base.
 require("./db/database");
+
+// Importamos el servicio de WebSockets que maneja las conexiones activas
+const { initWebSocketServer } = require("./src/services/websocketService");
 
 const homeRoutes = require("./src/routes/homeRoutes");
 const productRoutes = require("./src/routes/productRoutes");
@@ -51,6 +54,14 @@ app.use(errorController.notFound); // Si ninguna ruta respondió, muestro 404.
 // Maneja los errores recibidos desde los middleware y las rutas.
 app.use(errorHandler);
 
-app.listen(3000, () => {
-  console.log("✅ ⚙️  El servidor está listo  ⚙️  ✅");
+// 2. Creamos el servidor HTTP envolviendo la aplicación Express
+const server = http.createServer(app);
+
+// 3. Inicializamos el servidor de WebSockets montado sobre el servidor HTTP
+initWebSocketServer(server);
+
+// 4. Escuchamos con el servidor HTTP
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`✅ ⚙️  El servidor HTTP y WebSocket están listos en http://localhost:${PORT}  ⚙️  ✅`);
 });
