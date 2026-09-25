@@ -1,49 +1,75 @@
 const { WebSocketServer } = require("ws");
 
-// Colección para almacenar todas las conexiones activas
-const clients = new Set();
+const { WebSocketServer } = require("ws");
+
+// Colección para guardar todas las conexiones activas
+const activeConnections = new Set();
 
 /**
- * Inicializa el servidor WebSocket integrado con el servidor HTTP
- * @param {import('http').Server} server 
+ * Inicializa el servidor WebSocket asociado al servidor HTTP de Express.
+ * @param {import('http').Server} server
  */
 function initWebSocketServer(server) {
-  const wss = new WebSocketServer({ server });
+    const wss = new WebSocketServer({ server });
 
-  wss.on("connection", (ws) => {
-    console.log("🔌 Cliente WebSocket conectado");
-    clients.add(ws);
+    wss.on("connection", (ws) => {
+        activeConnections.add(ws);
 
-    ws.on("close", () => {
-      console.log("❌ Cliente WebSocket desconectado");
-      clients.delete(ws);
+        console.log(
+            `🔌 Cliente WebSocket conectado. Conexiones activas: ${activeConnections.size}`
+        );
+
+        ws.on("close", () => {
+            activeConnections.delete(ws);
+
+            console.log(
+                `❌ Cliente WebSocket desconectado. Conexiones activas: ${activeConnections.size}`
+            );
+        });
+
+        ws.on("error", (error) => {
+            console.error("⚠️ Error en conexión WebSocket:", error);
+
+            activeConnections.delete(ws);
+        });
     });
 
-    ws.on("error", (error) => {
-      console.error("⚠️ Error en conexión WebSocket:", error);
-      clients.delete(ws);
-    });
-  });
+    console.log("⚙️ Servidor WebSocket iniciado correctamente");
 
-  console.log("⚙️  Servidor WebSocket iniciado correctamente");
+    return wss;
 }
 
 /**
- * Emite un mensaje en formato JSON a todos los clientes conectados
- * @param {string} type 
- * @param {any} payload 
+ * Emite un mensaje en formato JSON a todos los clientes conectados.
+ * @param {string} type
+ * @param {any} payload
  */
 function broadcast(type, payload) {
-  const message = JSON.stringify({ type, payload });
+    const message = JSON.stringify({ type, payload });
 
-  clients.forEach((client) => {
-    if (client.readyState === 1) { // 1 = OPEN
-      client.send(message);
-    }
-  });
+    activeConnections.forEach((client) => {
+        if (client.readyState === 1) {
+            client.send(message);
+        }
+    });
+}
+
+/**
+ * Devuelve la colección de conexiones activas.
+ */
+function getActiveConnections() {
+    return activeConnections;
+}
+
+module.exports = {
+    initWebSocketServer,
+    broadcast,
+    getActiveConnections,
+};
 }
 
 module.exports = {
   initWebSocketServer,
   broadcast,
+  getActiveConnections,
 };
