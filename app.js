@@ -54,13 +54,14 @@ app.use(errorController.notFound); // Si ninguna ruta respondió, muestro 404.
 // Maneja los errores recibidos desde los middleware y las rutas.
 app.use(errorHandler);
 
-// 2. Creamos el servidor HTTP envolviendo la aplicación Express
+// --- CONFIGURACIÓN DE WEBSOCKETS (US #1) ---
+// 1. Creamos el servidor HTTP envolviendo la aplicación Express
 const server = http.createServer(app);
 
-// 3. Inicializamos el servidor de WebSockets montado sobre el servidor HTTP
+// 2. Inicializamos el servidor de WebSockets montado sobre el servidor HTTP
 initWebSocketServer(server);
 
-// 4. Escuchamos con el servidor HTTP
+// 3. Escuchamos las conexiones mediante el servidor HTTP (no con app.listen)
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
   console.log(`✅ ⚙️  El servidor HTTP y WebSocket están listos en http://localhost:${PORT}  ⚙️  ✅`);

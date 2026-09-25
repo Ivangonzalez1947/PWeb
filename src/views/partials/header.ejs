@@ -36,6 +36,12 @@
   </form>
 
   <div class="header-actions">
+    <!-- Indicador de Estado de Conexión WebSocket (US #2) -->
+    <div id="ws-status-badge" class="status-badge disconnected" title="Estado de la conexión">
+      <span class="status-dot"></span>
+      <span id="ws-status-text">Desconectado</span>
+    </div>
+
     <a href="/cart" class="header-icon cart-link" aria-label="Carrito" title="Ver carrito">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="9" cy="18" r="1.5"></circle>
@@ -158,3 +164,6 @@
     });
   })();
 </script>
+
+<!-- Script para el cliente WebSocket (US #2) -->
+<script src="/js/websocket-client.js"></script>
