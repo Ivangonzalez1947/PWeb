@@ -3,10 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const statusText = document.getElementById("ws-status-text");
 
   function setStatus(isConnected) {
-    if (!statusBadge || !statusText) {
-      console.warn("⚠️ No se encontraron los elementos ws-status-badge o ws-status-text en el DOM");
-      return;
-    }
+    if (!statusBadge || !statusText) return;
 
     if (isConnected) {
       statusText.textContent = "Conectado";
@@ -28,10 +25,28 @@ document.addEventListener("DOMContentLoaded", () => {
       setStatus(true);
     });
 
+    // --- US #3: Escuchar actualizaciones del carrito en tiempo real ---
+    socket.addEventListener("message", (event) => {
+      try {
+        const data = JSON.parse(event.data);
+
+        if (data.type === "CART_UPDATED") {
+          console.log("🛒 Actualización del carrito recibida:", data.payload);
+          
+          // Buscar todos los elementos badge del carrito en el DOM
+          const cartBadges = document.querySelectorAll(".cart-badge");
+          cartBadges.forEach((badge) => {
+            badge.textContent = data.payload.cartCount;
+          });
+        }
+      } catch (err) {
+        console.error("⚠️ Error procesando mensaje WebSocket:", err);
+      }
+    });
+
     socket.addEventListener("close", () => {
-      console.log("❌ Conexión WebSocket cerrada. Intentando reconectar...");
+      console.log("❌ Conexión WebSocket cerrada. Reintentando...");
       setStatus(false);
-      // Intenta reconectar automáticamente cada 2 segundos
       setTimeout(connect, 2000);
     });
 

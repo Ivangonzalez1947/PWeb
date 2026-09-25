@@ -5,6 +5,17 @@ const discountModel = require("../models/discountModel"); // Consultamos los des
 const { clearCookie } = require("../utils/cookiesUtils"); // Permite eliminar el descuento anterior si el código es inválido
 const checkoutDraftModel = require("../models/checkoutDraftModel");
 const { readDraftId, clearDraftId } = require("../utils/checkoutDraftUtils"); 
+// Inyección de WebSocket para emisión en tiempo real (US #3)
+const { broadcast } = require("../services/websocketService");
+
+/**
+ * Emite la cantidad total de productos en el carrito a todos los clientes por WebSocket (US #3)
+ * @param {import("express").Request} req 
+ */
+function emitCartCount(req) {
+  const summary = cartService.getSummary(req);
+  broadcast("CART_UPDATED", { cartCount: summary.cartCount });
+}
 
 // Muestra la página del carrito.
 function showCart(req, res) {
@@ -55,6 +66,9 @@ function addToCart(req, res) {
 
   cartService.addProduct(req, productId);
 
+  // Emitimos el cambio del carrito a través del WebSocket (US #3)
+  emitCartCount(req);
+
   // Volvemos a la página desde la que se envió el formulario.
   return res.redirect(req.get("Referrer") || "/");
 }
@@ -72,6 +86,9 @@ function updateCart(req, res) {
   if (cart.length === 0) {
     return clearCart(req, res);
   }
+
+  // Emitimos el cambio del carrito a través del WebSocket (US #3)
+  emitCartCount(req);
 
   // Guardamos el carrito y volvemos a mostrarlo.
   return res.redirect("/cart");
@@ -92,6 +109,9 @@ function removeFromCart(req, res) {
   if (updatedCart.length === 0) {
     return clearCart(req, res);
   }
+
+  // Emitimos el cambio del carrito a través del WebSocket (US #3)
+  emitCartCount(req);
 
   return res.redirect("/cart");
 }
@@ -126,7 +146,7 @@ function applyCoupon(req, res) {
  */
 function clearCart(req, res) {
 
-  // Buscl el identificador del borrador de este navegador.
+  // Busco el identificador del borrador de este navegador.
   const draftId = readDraftId(req);
 
   // Elimino el borrador guardado en SQLite.
@@ -141,7 +161,10 @@ function clearCart(req, res) {
   cartService.clear(req);
   clearCookie(res, "discountCode");
 
-  return res.redirect("/cart")
+  // Emitimos el valor 0 por WebSocket (US #3)
+  broadcast("CART_UPDATED", { cartCount: 0 });
+
+  return res.redirect("/cart");
 }
 
 module.exports = {
