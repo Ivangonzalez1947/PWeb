@@ -1,7 +1,5 @@
 const { WebSocketServer } = require("ws");
 
-const { WebSocketServer } = require("ws");
-
 // Colección para guardar todas las conexiones activas
 const activeConnections = new Set();
 
@@ -66,7 +64,6 @@ module.exports = {
     broadcast,
     getActiveConnections,
 };
-}
 
 module.exports = {
   initWebSocketServer,
