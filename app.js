@@ -28,8 +28,11 @@ app.set("views", path.join(__dirname, "src", "views"));
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 
-// Habilitamos req.session antes de los manejadores que la van a usar.
-app.use(createCartSession());
+// Creamos una única instancia para compartirla con WebSockets.
+// guarda el middleware en una variable para que Express y WebSockets puedan utilizar la misma instancia y el mismo almacenamiento de sesiones.
+const sessionMiddleware = createCartSession();
+
+app.use(sessionMiddleware);
 
 // Preparo los datos compartidos antes de ejecutar las rutas.
 app.use(viewLocals);
@@ -59,7 +62,7 @@ app.use(errorHandler);
 const server = http.createServer(app);
 
 // 2. Inicializamos el servidor de WebSockets montado sobre el servidor HTTP
-initWebSocketServer(server);
+initWebSocketServer(server, sessionMiddleware); // le pasa el middleware al servicio.
 
 // 3. Escuchamos las conexiones mediante el servidor HTTP (no con app.listen)
 const PORT = process.env.PORT || 3000;
