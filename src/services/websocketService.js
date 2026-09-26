@@ -12,7 +12,7 @@ function initWebSocketServer(server, sessionMiddleware) {
             console.error("Error de conexión:", error);
         });
 
-        // Leemos la sesión usando el mismo middleware que Express.
+        // Usamos el mismo middleware de sesión que Express.
         sessionMiddleware(req, new ServerResponse(req), (error) => {
             if (error || !Array.isArray(req.session?.cart)) {
                 socket.write(
@@ -29,7 +29,7 @@ function initWebSocketServer(server, sessionMiddleware) {
     });
 
     wss.on("connection", (ws, req) => {
-        // Asociamos la conexión con la sesión validada por el servidor.
+        // Identificamos a qué sesión pertenece esta conexión.
         ws.sessionId = req.sessionID;
         activeConnections.add(ws);
 
@@ -67,7 +67,7 @@ function emitToSession(sessionId, type, payload) {
     });
 }
 
-// Conservamos la difusión general para futuros avisos comunes.
+// Envía avisos generales a todas las conexiones abiertas.
 function broadcast(type, payload) {
     const message = JSON.stringify({ type, payload });
 

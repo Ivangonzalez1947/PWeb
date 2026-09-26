@@ -1,11 +1,12 @@
 const express = require("express");
 const path = require("path");
-const http = require("node:http");
-const { initWebSocketServer } = require("./src/services/websocketService");
+const http = require("node:http"); // 1. Importamos el módulo HTTP nativo de Node.js
 
 // Abrimos la conexión a SQLite y creamos las tablas si todavía no existen.
-// Lo hacemos antes de cargar las rutas y los modelos que usarán la base.
 require("./db/database");
+
+// Importamos el servicio de WebSockets que maneja las conexiones activas
+const { initWebSocketServer } = require("./src/services/websocketService");
 
 const homeRoutes = require("./src/routes/homeRoutes");
 const productRoutes = require("./src/routes/productRoutes");
