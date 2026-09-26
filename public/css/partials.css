@@ -996,30 +996,3 @@ html[data-theme="dark"] select {
   border-color: #596366 !important;
   color: #f4f6f6 !important;
 }
-
-/* ---------- ESTADO DE CONEXIÓN WEBSOCKET ---------- */
-
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: currentColor;
-    flex-shrink: 0;
-}
-
-/* El cliente cambia estas clases según el estado de la conexión. */
-.status-badge.connected {
-    color: #16803c;
-}
-
-.status-badge.disconnected {
-    color: #c62828;
-}

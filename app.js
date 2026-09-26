@@ -1,12 +1,9 @@
 const express = require("express");
 const path = require("path");
-const http = require("node:http"); // 1. Importamos el módulo HTTP nativo de Node.js
 
 // Abrimos la conexión a SQLite y creamos las tablas si todavía no existen.
+// Lo hacemos antes de cargar las rutas y los modelos que usarán la base.
 require("./db/database");
-
-// Importamos el servicio de WebSockets que maneja las conexiones activas
-const { initWebSocketServer } = require("./src/services/websocketService");
 
 const homeRoutes = require("./src/routes/homeRoutes");
 const productRoutes = require("./src/routes/productRoutes");
@@ -28,11 +25,8 @@ app.set("views", path.join(__dirname, "src", "views"));
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 
-// Creamos una única instancia para compartirla con WebSockets.
-// guarda el middleware en una variable para que Express y WebSockets puedan utilizar la misma instancia y el mismo almacenamiento de sesiones.
-const sessionMiddleware = createCartSession();
-
-app.use(sessionMiddleware);
+// Habilitamos req.session antes de los manejadores que la van a usar.
+app.use(createCartSession());
 
 // Preparo los datos compartidos antes de ejecutar las rutas.
 app.use(viewLocals);
@@ -57,15 +51,6 @@ app.use(errorController.notFound); // Si ninguna ruta respondió, muestro 404.
 // Maneja los errores recibidos desde los middleware y las rutas.
 app.use(errorHandler);
 
-// --- CONFIGURACIÓN DE WEBSOCKETS (US #1) ---
-// 1. Creamos el servidor HTTP envolviendo la aplicación Express
-const server = http.createServer(app);
-
-// 2. Inicializamos el servidor de WebSockets montado sobre el servidor HTTP
-initWebSocketServer(server, sessionMiddleware); // le pasa el middleware al servicio.
-
-// 3. Escuchamos las conexiones mediante el servidor HTTP (no con app.listen)
-const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => {
-  console.log(`✅ ⚙️  El servidor HTTP y WebSocket están listos en http://localhost:${PORT}  ⚙️  ✅`);
+app.listen(3000, () => {
+  console.log("✅ ⚙️  El servidor está listo  ⚙️  ✅");
 });
