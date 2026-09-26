@@ -6,9 +6,9 @@ const { clearCookie } = require("../utils/cookiesUtils");
 const checkoutDraftModel = require("../models/checkoutDraftModel");
 // Funciones que identifican el borrador mediante una cookie.
 const { readDraftId, createDraftId, clearDraftId } = require("../utils/checkoutDraftUtils");
-
 // Funciones que leen las cookies del carrito y del descuento.
 const { readDiscountCode, writeDiscountCode } = require("../utils/discountUtils");
+const { emitToSession } = require("../services/websocketService");
 
 
 /**
@@ -47,6 +47,11 @@ function showCheckout(req, res) {
 
       // Actualizo el contador del header para esta respuesta.
       res.locals.cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+
+      // Informamos a las otras pestañas que se recuperó el carrito.
+      emitToSession(req.sessionID, "CART_UPDATED", {
+          cartCount: res.locals.cartCount
+      });
     }
   }
 
@@ -116,6 +121,11 @@ function processCheckout(req, res) {
   // Vaciamos el carrito almacenado en la sesión y quitamos el descuento del navegador.
   cartService.clear(req);
   clearCookie(res, "discountCode");
+
+  // Actualizamos el contador de todas las pestañas de esta sesión.
+  emitToSession(req.sessionID, "CART_UPDATED", {
+      cartCount: 0
+  });
 
   // Redirigimos a la página de confirmación.
   return res.redirect("/order-success");
