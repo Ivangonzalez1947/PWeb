@@ -6,15 +6,39 @@ const { clearCookie } = require("../utils/cookiesUtils"); // Permite eliminar el
 const checkoutDraftModel = require("../models/checkoutDraftModel");
 const { readDraftId, clearDraftId } = require("../utils/checkoutDraftUtils"); 
 // Inyección de WebSocket para emisión en tiempo real (US #3)
-const { broadcast } = require("../services/websocketService");
+const { emitToSession } = require("../services/websocketService");
 
 /**
- * Emite la cantidad total de productos en el carrito a todos los clientes por WebSocket (US #3)
+ * Emite la cantidad total de productos en el carrito a todos los clientes por WebSocket 
  * @param {import("express").Request} req 
  */
 function emitCartCount(req) {
-  const summary = cartService.getSummary(req);
-  broadcast("CART_UPDATED", { cartCount: summary.cartCount });
+    const cart = cartService.getCart(req);
+
+    // Sumamos las unidades de todos los productos del carrito.
+    const cartCount = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    emitToSession(req.sessionID, "CART_UPDATED", { cartCount });
+}
+
+// Responde con datos para JavaScript o redirige un formulario normal.
+// permite utilizar las mismas rutas con formularios normales y con fetch. Cuando pidamos JSON, devolverá el contador en lugar de una redirección.
+function finishCartRequest(req, res, redirectTo) {
+    if (req.get("Accept") === "application/json") {
+        const cart = cartService.getCart(req);
+
+        const cartCount = cart.reduce(
+            (total, item) => total + item.quantity,
+            0
+        );
+
+        return res.json({ cartCount });
+    }
+
+    return res.redirect(redirectTo);
 }
 
 // Muestra la página del carrito.
@@ -69,8 +93,7 @@ function addToCart(req, res) {
   // Emitimos el cambio del carrito a través del WebSocket (US #3)
   emitCartCount(req);
 
-  // Volvemos a la página desde la que se envió el formulario.
-  return res.redirect(req.get("Referrer") || "/");
+  return finishCartRequest(req, res, req.get("Referrer") || "/");
 }
 
 // Procesa los botones para aumentar o disminuir cantidades.
@@ -90,8 +113,7 @@ function updateCart(req, res) {
   // Emitimos el cambio del carrito a través del WebSocket (US #3)
   emitCartCount(req);
 
-  // Guardamos el carrito y volvemos a mostrarlo.
-  return res.redirect("/cart");
+  return finishCartRequest(req, res, "/cart");
 }
 
 /**
@@ -113,7 +135,7 @@ function removeFromCart(req, res) {
   // Emitimos el cambio del carrito a través del WebSocket (US #3)
   emitCartCount(req);
 
-  return res.redirect("/cart");
+  return finishCartRequest(req, res, "/cart");
 }
 
 // Procesa el código de descuento enviado desde el formulario.
@@ -161,10 +183,9 @@ function clearCart(req, res) {
   cartService.clear(req);
   clearCookie(res, "discountCode");
 
-  // Emitimos el valor 0 por WebSocket (US #3)
-  broadcast("CART_UPDATED", { cartCount: 0 });
+  emitToSession(req.sessionID, "CART_UPDATED", { cartCount: 0 });
 
-  return res.redirect("/cart");
+  return finishCartRequest(req, res, "/cart");
 }
 
 module.exports = {

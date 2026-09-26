@@ -1,49 +1,90 @@
-const { WebSocketServer } = require("ws");
+const { WebSocketServer, WebSocket } = require("ws");
+const { ServerResponse } = require("node:http");
 
-// Colección para almacenar todas las conexiones activas
-const clients = new Set();
+const activeConnections = new Set();
 
-/**
- * Inicializa el servidor WebSocket integrado con el servidor HTTP
- * @param {import('http').Server} server 
- */
-function initWebSocketServer(server) {
-  const wss = new WebSocketServer({ server });
+function initWebSocketServer(server, sessionMiddleware) {
+    // Aceptamos la conexión después de comprobar su sesión.
+    const wss = new WebSocketServer({ noServer: true });
 
-  wss.on("connection", (ws) => {
-    console.log("🔌 Cliente WebSocket conectado");
-    clients.add(ws);
+    server.on("upgrade", (req, socket, head) => {
+        socket.on("error", (error) => {
+            console.error("Error de conexión:", error);
+        });
 
-    ws.on("close", () => {
-      console.log("❌ Cliente WebSocket desconectado");
-      clients.delete(ws);
+        // Leemos la sesión usando el mismo middleware que Express.
+        sessionMiddleware(req, new ServerResponse(req), (error) => {
+            if (error || !Array.isArray(req.session?.cart)) {
+                socket.write(
+                    "HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n"
+                );
+                socket.destroy();
+                return;
+            }
+
+            wss.handleUpgrade(req, socket, head, (ws) => {
+                wss.emit("connection", ws, req);
+            });
+        });
     });
 
-    ws.on("error", (error) => {
-      console.error("⚠️ Error en conexión WebSocket:", error);
-      clients.delete(ws);
-    });
-  });
+    wss.on("connection", (ws, req) => {
+        // Asociamos la conexión con la sesión validada por el servidor.
+        ws.sessionId = req.sessionID;
+        activeConnections.add(ws);
 
-  console.log("⚙️  Servidor WebSocket iniciado correctamente");
+        console.log(
+            `Cliente conectado. Conexiones activas: ${activeConnections.size}`
+        );
+
+        ws.on("close", () => {
+            activeConnections.delete(ws);
+
+            console.log(
+                `Cliente desconectado. Conexiones activas: ${activeConnections.size}`
+            );
+        });
+
+        ws.on("error", (error) => {
+            console.error("Error en WebSocket:", error);
+        });
+    });
+
+    return wss;
 }
 
-/**
- * Emite un mensaje en formato JSON a todos los clientes conectados
- * @param {string} type 
- * @param {any} payload 
- */
-function broadcast(type, payload) {
-  const message = JSON.stringify({ type, payload });
+// Envía un evento únicamente a las conexiones de una sesión.
+function emitToSession(sessionId, type, payload) {
+    const message = JSON.stringify({ type, payload });
 
-  clients.forEach((client) => {
-    if (client.readyState === 1) { // 1 = OPEN
-      client.send(message);
-    }
-  });
+    activeConnections.forEach((client) => {
+        if (
+            client.sessionId === sessionId &&
+            client.readyState === WebSocket.OPEN
+        ) {
+            client.send(message);
+        }
+    });
+}
+
+// Conservamos la difusión general para futuros avisos comunes.
+function broadcast(type, payload) {
+    const message = JSON.stringify({ type, payload });
+
+    activeConnections.forEach((client) => {
+        if (client.readyState === WebSocket.OPEN) {
+            client.send(message);
+        }
+    });
+}
+
+function getActiveConnections() {
+    return activeConnections;
 }
 
 module.exports = {
-  initWebSocketServer,
-  broadcast,
+    initWebSocketServer,
+    emitToSession,
+    broadcast,
+    getActiveConnections
 };
