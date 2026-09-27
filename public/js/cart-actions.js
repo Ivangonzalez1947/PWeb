@@ -1,3 +1,47 @@
+// Identifica la última actualización solicitada en esta pestaña.
+let cartViewRequestId = 0;
+
+/**
+ * Actualiza el contenido del carrito con el HTML del servidor.
+ * Ignora respuestas de solicitudes anteriores a la más reciente.
+ * Si la página no contiene un carrito, no realiza una petición.
+ * @returns {Promise<void>} Finaliza cuando se procesa la actualización.
+ * @throws {Error} Si falla la petición o falta el carrito en la respuesta.
+ */
+async function refreshCartView() {
+    if (!document.querySelector(".cart-page")) return;
+
+    const requestId = ++cartViewRequestId;
+
+    const response = await fetch("/cart?fragment=true", {
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+        throw new Error("No se pudo actualizar la vista del carrito.");
+    }
+
+    const html = await response.text();
+
+    // Si se solicitó otra actualización, descarto esta respuesta.
+    if (requestId !== cartViewRequestId) return;
+
+    const parser = new DOMParser();
+    const updatedDocument = parser.parseFromString(html, "text/html");
+    const updatedCart = updatedDocument.querySelector(".cart-page");
+
+    if (!updatedCart) {
+        throw new Error("La respuesta no contiene al vista del carrito.");
+    }
+
+    // Busco el elemento actual después de esperar la respuesta.
+    const currentCart = document.querySelector(".cart-page");
+
+    if (currentCart) {
+        currentCart.replaceWith(updatedCart);
+    }
+}
+
 document.addEventListener("submit", async (event) => {
     const form = event.target;
 
@@ -48,6 +92,10 @@ document.addEventListener("submit", async (event) => {
         document.querySelectorAll(".cart-badge").forEach((badge) => {
             badge.textContent = data.cartCount;
         });
+
+        // Actualizo la vista después de recibir la confirmación del servidor.
+        await refreshCartView();
+        
     } catch (error) {
         console.error(error);
         alert("No pudimos confirmar la operación. Revisá el carrito antes de reintentar.");

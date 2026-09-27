@@ -10,19 +10,24 @@ const { readDraftId, clearDraftId } = require("../utils/checkoutDraftUtils");
 const { emitToSession } = require("../services/websocketService");
 
 /**
- * Emite la cantidad total de productos en el carrito a todos los clientes por WebSocket 
- * @param {import("express").Request} req 
+ * Programa el envío del contador cuando termina la respuesta HTTP.
+ * Notifica únicamente a las conexiones de la misma sesión.
+ * @param {import("express").Request} req - Petición con la sesión del carrito.
+ * @param {import("express").Response} res - Respuesta cuyo fin dispara el aviso.
+ * @returns {void}
  */
-function emitCartCount(req) {
+function emitCartCount(req, res) {
+      // Avisamos cuando la respuesta termina y la sesión ya fue guardada.
+  res.once("finish", () => {              // ejecuta la función una sola vez para esa respuesta.
     const cart = cartService.getCart(req);
 
-    // Sumamos las unidades de todos los productos del carrito.
     const cartCount = cart.reduce(
-        (total, item) => total + item.quantity,
-        0
+      (total, item) => total + item.quantity,
+      0
     );
 
     emitToSession(req.sessionID, "CART_UPDATED", { cartCount });
+  });
 }
 
 // Responde con datos para JavaScript o redirige un formulario normal.
@@ -42,7 +47,13 @@ function finishCartRequest(req, res, redirectTo) {
     return res.redirect(redirectTo);
 }
 
-// Muestra la página del carrito.
+/**
+ * Renderiza la página completa del carrito o solo su contenido HTML.
+ * Devuelve el fragmento cuando la URL incluye fragment=true.
+ * @param {import("express").Request} req - Petición con la sesión y los parámetros.
+ * @param {import("express").Response} res - Respuesta utilizada para enviar el HTML.
+ * @returns {void}
+ */
 function showCart(req, res) {
   const couponCode = readDiscountCode(req);
   const summary = cartService.getSummary(req, couponCode);
@@ -58,6 +69,15 @@ function showCart(req, res) {
   if (couponState === "invalid") {
     couponMessage = "El código ingresado no es válido.";
     couponStatus = "error";
+  }
+
+  // Devuelve solo el contenido del carrito cuando se solicita un fragmento.
+  if (req.query.fragment === "true") {  // lee el parámetro de la url /cart?fragment=true
+      return res.render("pages/cart", { // procesa la vista de cart.ejs y devuelve el html con los datos actuales
+          ...summary,                   // incluye los productos, cantidades e importes calculados
+          couponMessage,                // proporciona variables del mensaje de descuento que utiliza la vista
+          couponStatus                  // proporciona variables del mensaje de descuento que utiliza la vista
+      });
   }
 
   return res.render("layouts/main", {
@@ -78,7 +98,7 @@ function addToCart(req, res) {
   cartService.addProduct(req, productId);
 
   // Emitimos el cambio del carrito a través del WebSocket (US #3)
-  emitCartCount(req);
+  emitCartCount(req, res);
 
   return finishCartRequest(req, res, req.get("Referrer") || "/");
 }
@@ -95,7 +115,7 @@ function updateCart(req, res) {
     }
 
    // Emitimos el cambio del carrito a través del WebSocket (US #3)
-   emitCartCount(req);
+   emitCartCount(req, res);
 
    return finishCartRequest(req, res, "/cart");
 }
@@ -112,7 +132,7 @@ function removeFromCart(req, res) {
   }
 
   // Emitimos el cambio del carrito a través del WebSocket (US #3)
-  emitCartCount(req);
+  emitCartCount(req, res);
 
   return finishCartRequest(req, res, "/cart");
 }
@@ -145,7 +165,7 @@ function clearCart(req, res) {
   cartService.clear(req);
   clearCookie(res, "discountCode");
 
-  emitToSession(req.sessionID, "CART_UPDATED", { cartCount: 0 });
+  emitCartCount(req, res);
 
   return finishCartRequest(req, res, "/cart");
 }
