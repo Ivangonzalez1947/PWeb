@@ -16,6 +16,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  /**
+   * Abre la conexión WebSocket y registra sus manejadores de eventos.
+   * Actualiza el indicador de conexión, el contador y la vista del carrito.
+   * Programa un nuevo intento cuando la conexión se cierra.
+   * @returns {void}
+   */
   function connect() {
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
     const socket = new WebSocket(`${protocol}//${window.location.host}`);
@@ -25,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setStatus(true);
     });
 
-    // --- US #3: Escuchar actualizaciones del carrito en tiempo real ---
+        // US3 y US4: actualiza el contador y el contenido del carrito.
     socket.addEventListener("message", (event) => {
       try {
         const data = JSON.parse(event.data);
@@ -39,6 +45,16 @@ document.addEventListener("DOMContentLoaded", () => {
             cartBadges.forEach((badge) => {
               badge.textContent = data.payload.cartCount;
             });
+
+            // La pestaña que está enviando una operación se actualiza con fetch.
+            const sendingForm = document.querySelector('form[data-sending="true"]'); // busca un formulario que tenga una operación en curso. Esa marca ya la coloca cart-actions.js.
+
+            // Las demás pestañas actualizan la vista al recibir el aviso.
+            if (!sendingForm) {
+              refreshCartView().catch((error) => {                          // pide el fragmento y reemplaza el contenido del carrito, igual que cuando usamos los botones.
+                console.error("No se pudo actualizar el carrito:", error);  
+              });
+            }
           }
         }
       } catch (err) {
