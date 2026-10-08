@@ -48,10 +48,12 @@ function showCheckout(req, res) {
       // Actualizo el contador del header para esta respuesta.
       res.locals.cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
-      // Informamos a las otras pestañas que se recuperó el carrito.
-      emitToSession(req.sessionID, "CART_UPDATED", {
-          cartCount: res.locals.cartCount
-      });
+      // Notificamos la recuperación después de guardar la sesión.
+      res.once("finish", () => {
+        emitToSession(req.sessionID, "CART_UPDATED", {
+            cartCount: res.locals.cartCount
+        });
+     });
     }
   }
 
@@ -92,10 +94,11 @@ function showCheckout(req, res) {
 
 
 /**
- * Finaliza la compra simulada y elimina su borrador.
- * Vacía el carrito de la sesión y elimina el descuento.
- * @param {import("express").Request} req - Petición recibida.
- * @param {import("express").Response} res - Respuesta al navegador.
+ * Finaliza la compra simulada y elimina su borrador y descuento.
+ * Vacía el carrito y notifica a las pestañas de la misma sesión
+ * cuando termina la respuesta HTTP.
+ * @param {import("express").Request} req - Petición con la sesión del carrito.
+ * @param {import("express").Response} res - Respuesta para redirigir y programar el aviso.
  * @returns {void}
  */
 function processCheckout(req, res) {
@@ -122,9 +125,11 @@ function processCheckout(req, res) {
   cartService.clear(req);
   clearCookie(res, "discountCode");
 
-  // Actualizamos el contador de todas las pestañas de esta sesión.
-  emitToSession(req.sessionID, "CART_UPDATED", {
+  // Avisamos caundo la respuesta termina y la sesión ya fue guardada.
+  res.once("finish", () => {                          // registra una función que se va a ejecutar una sola vez, cuando termine la respuesta.
+    emitToSession(req.sessionID, "CART_UPDATED", {    // Dentro enviamos CART_UPDATED a las conexiones de esa sesión.
       cartCount: 0
+    });
   });
 
   // Redirigimos a la página de confirmación.
