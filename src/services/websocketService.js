@@ -1,6 +1,19 @@
 const { WebSocketServer, WebSocket } = require("ws");
 const { ServerResponse } = require("node:http");
 
+/**
+ * Protocolo de mensajes WebSocket:
+ * - type: nombre del evento.
+ * - payload: objeto con los datos del evento.
+ *
+ * Evento actual: CART_UPDATED
+ * payload: { cartCount: number }
+ * cartCount representa la suma de las cantidades del carrito.
+ *
+ * El cliente actualiza el contador y consulta el HTML del carrito
+ * para mostrar los productos e importes calculados por el servidor.
+ */
+
 const activeConnections = new Set();
 
 function initWebSocketServer(server, sessionMiddleware) {
@@ -53,7 +66,14 @@ function initWebSocketServer(server, sessionMiddleware) {
     return wss;
 }
 
-// Envía un evento únicamente a las conexiones de una sesión.
+/**
+ * Envía un mensaje JSON con type y payload a una sesión.
+ * Solo utiliza las conexiones que están abiertas.
+ * @param {string} sessionId - Identificador de la sesión destinataria.
+ * @param {string} type - Nombre del evento.
+ * @param {Object} payload - Datos del evento.
+ * @returns {void}
+ */
 function emitToSession(sessionId, type, payload) {
     const message = JSON.stringify({ type, payload });
 
@@ -67,7 +87,13 @@ function emitToSession(sessionId, type, payload) {
     });
 }
 
-// Envía avisos generales a todas las conexiones abiertas.
+/**
+ * Envía un mensaje JSON con type y payload a todas las sesiones conectadas.
+ * Se utiliza para avisos generales compartidos por todos los clientes.
+ * @param {string} type - Nombre del evento.
+ * @param {Object} payload - Datos del evento.
+ * @returns {void}
+ */
 function broadcast(type, payload) {
     const message = JSON.stringify({ type, payload });
 
