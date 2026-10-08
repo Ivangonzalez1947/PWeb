@@ -42,7 +42,14 @@ async function refreshCartView() {
     }
 }
 
-document.addEventListener("submit", async (event) => {
+/**
+ * Envía las operaciones del carrito sin recargar la página.
+ * Actualiza el contador y la vista después de recibir la respuesta.
+ * Evita repetir el envío del mismo formulario mientras está pendiente.
+ * @param {SubmitEvent} event - Evento del formulario enviado.
+ * @returns {Promise<void>} Finaliza al procesar la operación y actualizar la vista.
+ */
+async function handleCartSubmit(event) {
     const form = event.target;
 
     // Procesamos estas operaciones sin recargar la página.
@@ -93,13 +100,18 @@ document.addEventListener("submit", async (event) => {
             badge.textContent = data.cartCount;
         });
 
-        // Actualizo la vista después de recibir la confirmación del servidor.
+        // La operación ya fue confirmada: permito nuevas actualizaciones.
+        delete form.dataset.sending;
+
+        // Consultamos el carrito con el estado actualizado del servidor.
         await refreshCartView();
-        
+
     } catch (error) {
         console.error(error);
         alert("No pudimos confirmar la operación. Revisá el carrito antes de reintentar.");
     } finally {
         delete form.dataset.sending;
     }
-});
+}
+
+document.addEventListener("submit", handleCartSubmit); // registra la función para que se ejecute cuando se envía un formulario.

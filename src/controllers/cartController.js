@@ -137,19 +137,35 @@ function removeFromCart(req, res) {
   return finishCartRequest(req, res, "/cart");
 }
 
-// Procesa el código de descuento enviado desde el formulario.
+
+/**
+ * Aplica un descuento válido o elimina el descuento anterior.
+ * Programa un aviso a las pestañas de la misma sesión.
+ * @param {import("express").Request} req - Petición con el código ingresado.
+ * @param {import("express").Response} res - Respuesta para guardar la cookie y redirigir.
+ * @returns {void}
+ */
 function applyCoupon(req, res) {
   const discountCode = (req.body.discountCode || "").trim().toUpperCase();
   const isAlphanumeric = /^[A-Z0-9]+$/.test(discountCode);
 
   if (!isAlphanumeric || !discountModel.getPercentage(discountCode)) {
     clearCookie(res, "discountCode");
+
+    // Eliminar el descuento también modifica el total del carrito.
+    emitCartCount(req, res);
+      
     return res.redirect("/cart?coupon=invalid");
-  }
+ }
 
   writeDiscountCode(res, discountCode);
+
+  // Avisamos a las otras pestañas para que actualicen el carrito.
+  emitCartCount(req, res);
+
   return res.redirect("/cart?coupon=applied");
 }
+
 
 /**
  * Vacía el carrito y elimina su borrador y descuento.
