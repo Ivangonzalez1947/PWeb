@@ -1,6 +1,61 @@
 document.addEventListener("DOMContentLoaded", () => {
   const statusBadge = document.getElementById("ws-status-badge");
   const statusText = document.getElementById("ws-status-text");
+  let notificationTimeout;
+
+  /**
+  * Ubica el aviso encima del footer cuando está visible.
+  * Mantiene una separación de 20 píxeles.
+ * @returns {void}
+ */
+  function updateNotificationPosition() {
+    const notification = document.getElementById("cart-notification");
+    const footer = document.querySelector(".site-footer");
+
+    if (!notification || !footer) return;
+
+      const footerTop = footer.getBoundingClientRect().top;
+      const footerVisibleHeight = Math.max(
+        0,
+          window.innerHeight - footerTop
+      );
+
+      notification.style.setProperty(
+          "--cart-notification-bottom",
+          `${footerVisibleHeight + 20}px`
+      );
+    }
+
+    window.addEventListener("resize", updateNotificationPosition);
+    document.addEventListener("cart:view-updated", updateNotificationPosition); // actualiza la posición del aviso cuando cambia la altura del carrito.
+    window.addEventListener("scroll", updateNotificationPosition, {
+        passive: true
+    });
+
+    updateNotificationPosition();
+
+  
+  /**
+    * Muestra un aviso temporal y lo oculta después de cuatro segundos.
+    * Reinicia el tiempo de espera si llega otra notificación.
+    * @param {string} message - Texto recibido desde el servidor.
+    * @returns {void}
+  */
+  function showCartNotification(message) {
+      const notification = document.getElementById("cart-notification");
+
+      if (!notification) return;
+
+      clearTimeout(notificationTimeout);
+
+      notification.textContent = message;
+      updateNotificationPosition();
+
+      notificationTimeout = setTimeout(() => {
+          notification.textContent = "";
+      }, 4000);
+  }
+  
 
   function setStatus(isConnected) {
     if (!statusBadge || !statusText) return;
@@ -20,6 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
    * Abre la conexión WebSocket y registra sus manejadores de eventos.
    * Actualiza el indicador de conexión, el contador y la vista del carrito.
    * Programa un nuevo intento cuando la conexión se cierra.
+   * Muestra una notificación temporal cuando recibe CART_EMPTIED.
    * @returns {void}
    */
   function connect() {
@@ -35,6 +91,14 @@ document.addEventListener("DOMContentLoaded", () => {
     socket.addEventListener("message", (event) => {
       try {
         const data = JSON.parse(event.data);
+
+        if (data.type === "CART_EMPTIED") {
+            if (typeof data.payload?.message === "string") {
+                showCartNotification(data.payload.message);
+            }
+
+            return;
+        }
 
         if (data.type === "CART_UPDATED") {
           console.log("🛒 Actualización del carrito recibida:", data.payload);

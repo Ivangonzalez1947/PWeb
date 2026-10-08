@@ -169,6 +169,11 @@ function applyCoupon(req, res) {
 
 /**
  * Vacía el carrito y elimina su borrador y descuento.
+ * Al terminar la respuesta, notifica el contador y el vaciado
+ * a las conexiones de la misma sesión.
+ * @param {import("express").Request} req - Petición con la sesión del carrito.
+ * @param {import("express").Response} res - Respuesta utilizada para confirmar la operación.
+ * @returns {void}
  */
 function clearCart(req, res) {
   const draftId = readDraftId(req);
@@ -182,6 +187,13 @@ function clearCart(req, res) {
   clearCookie(res, "discountCode");
 
   emitCartCount(req, res);
+
+  // Notificamos el vaciado despues de guardar la sesión.
+  res.once("finish", () => {
+    emitToSession(req.sessionID, "CART_EMPTIED", {
+      message: "Tu carrito quedó vacío."
+    });
+  });
 
   return finishCartRequest(req, res, "/cart");
 }

@@ -5,6 +5,7 @@ let cartViewRequestId = 0;
  * Actualiza el contenido del carrito con el HTML del servidor.
  * Ignora respuestas de solicitudes anteriores a la más reciente.
  * Si la página no contiene un carrito, no realiza una petición.
+ * Emite cart:view-updated después de reemplazar el contenido.
  * @returns {Promise<void>} Finaliza cuando se procesa la actualización.
  * @throws {Error} Si falla la petición o falta el carrito en la respuesta.
  */
@@ -39,6 +40,9 @@ async function refreshCartView() {
 
     if (currentCart) {
         currentCart.replaceWith(updatedCart);
+
+        // Avisamos que el contenido y su altura pudieron cambiar.
+        document.dispatchEvent(new Event("cart:view-updated"));
     }
 }
 
