@@ -6,12 +6,17 @@ const { ServerResponse } = require("node:http");
  * - type: nombre del evento.
  * - payload: objeto con los datos del evento.
  *
- * Evento actual: CART_UPDATED
+ * Evento: CART_UPDATED
  * payload: { cartCount: number }
  * cartCount representa la suma de las cantidades del carrito.
  *
  * El cliente actualiza el contador y consulta el HTML del carrito
  * para mostrar los productos e importes calculados por el servidor.
+ * 
+ * Evento: CART_EMPTIED
+ * payload: { message: string }
+ * Se envía al vaciar el carrito o eliminar su último producto.
+ * El cliente muestra el mensaje durante cuatro segundos.
  */
 
 const activeConnections = new Set();

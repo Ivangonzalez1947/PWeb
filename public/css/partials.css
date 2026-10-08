@@ -1023,3 +1023,53 @@ html[data-theme="dark"] select {
 .status-badge.disconnected {
     color: #c62828;
 }
+
+/* ---------- NOTIFICACIÓN TEMPORAL DEL CARRITO ---------- */
+
+.cart-notification {
+    position: fixed;
+    right: 20px;
+    bottom: var(--cart-notification-bottom, 20px);
+    z-index: 1000;
+    box-sizing: border-box;
+    max-width: calc(100vw - 40px);
+    padding: 14px 20px;
+    border-left: 4px solid var(--color-primary);
+    border-radius: 10px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    pointer-events: none;
+}
+
+/* Mientras no tenga un mensaje, el aviso permanece invisible. */
+.cart-notification:empty {
+    opacity: 0;
+}
+
+html[data-theme="dark"] .cart-notification {
+    background-color: #292f31;
+    color: #f3f5f5;
+}
+
+/* Alinea el aviso con el borde derecho del contenido del carrito. */
+.page-cart .cart-notification {
+    right: max(24px, calc((100% - 1540px) / 2 + 24px));
+    max-width: calc(100% - 48px);
+}
+
+@media (max-width: 700px) {
+    .page-cart .cart-notification {
+        right: 14px;
+        max-width: calc(100% - 28px);
+    }
+}
+
+@media (max-width: 640px) {
+    .page-cart .cart-notification {
+        right: 12px;
+        max-width: calc(100% - 24px);
+    }
+}
