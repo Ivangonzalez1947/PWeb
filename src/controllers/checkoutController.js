@@ -8,7 +8,7 @@ const checkoutDraftModel = require("../models/checkoutDraftModel");
 const { readDraftId, createDraftId, clearDraftId } = require("../utils/checkoutDraftUtils");
 // Funciones que leen las cookies del carrito y del descuento.
 const { readDiscountCode, writeDiscountCode } = require("../utils/discountUtils");
-const { emitToSession } = require("../services/websocketService");
+const { emitToSession, EVENTS } = require("../services/eventService");
 
 
 /**
@@ -50,7 +50,7 @@ function showCheckout(req, res) {
 
       // Notificamos la recuperación después de guardar la sesión.
       res.once("finish", () => {
-        emitToSession(req.sessionID, "CART_UPDATED", {
+        emitToSession(req.sessionID, EVENTS.CART_UPDATED, {
             cartCount: res.locals.cartCount
         });
      });
@@ -127,7 +127,7 @@ function processCheckout(req, res) {
 
   // Avisamos caundo la respuesta termina y la sesión ya fue guardada.
   res.once("finish", () => {                          // registra una función que se va a ejecutar una sola vez, cuando termine la respuesta.
-    emitToSession(req.sessionID, "CART_UPDATED", {    // Dentro enviamos CART_UPDATED a las conexiones de esa sesión.
+    emitToSession(req.sessionID, EVENTS.CART_UPDATED, {    // Dentro enviamos CART_UPDATED a las conexiones de esa sesión.
       cartCount: 0
     });
   });
