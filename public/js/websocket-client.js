@@ -71,26 +71,122 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Reconexión automática (US8): espera creciente entre intentos.
+  const RECONNECT_BASE_DELAY = 1000;   // primer reintento: 1 s
+  const RECONNECT_MAX_DELAY = 30000;   // tope de espera: 30 s
+  // El servidor envía HEARTBEAT cada 25 s; si no llega nada, se considera caída.
+  const HEARTBEAT_TIMEOUT = 60000;
+
+  let socket = null;
+  let reconnectAttempts = 0;
+  let reconnectTimer = null;
+  let watchdogTimer = null;
+  let hasConnectedBefore = false;
+
+  /**
+   * Calcula la espera antes del próximo intento (backoff exponencial con jitter).
+   * @returns {number} Milisegundos de espera.
+   */
+  function getReconnectDelay() {
+    const delay = Math.min(
+      RECONNECT_BASE_DELAY * 2 ** reconnectAttempts,
+      RECONNECT_MAX_DELAY
+    );
+    return delay / 2 + Math.random() * (delay / 2);
+  }
+
+  /**
+   * Programa un único reintento. Si el navegador está sin red, espera al
+   * evento "online" en lugar de gastar intentos.
+   * @returns {void}
+   */
+  function scheduleReconnect() {
+    if (reconnectTimer) return;
+
+    if (navigator.onLine === false) {
+      console.log(" Sin red. Se reconectará al volver la conexión.");
+      return;
+    }
+
+    const delay = getReconnectDelay();
+    reconnectAttempts += 1;
+    console.log(` Reintentando conexión en ${Math.round(delay)} ms...`);
+
+    reconnectTimer = setTimeout(() => {
+      reconnectTimer = null;
+      connect();
+    }, delay);
+  }
+
+  /**
+   * Reinicia el temporizador que detecta un servidor que dejó de responder
+   * sin cerrar la conexión. Se invoca con cada mensaje recibido.
+   * @returns {void}
+   */
+  function resetWatchdog() {
+    clearTimeout(watchdogTimer);
+    watchdogTimer = setTimeout(() => {
+      console.warn(" El servidor no responde. Cerrando conexión.");
+      if (socket) socket.close();
+    }, HEARTBEAT_TIMEOUT);
+  }
+
+  /**
+   * Intenta reconectar de inmediato (red recuperada o pestaña visible),
+   * salvo que ya haya una conexión abierta o en curso.
+   * @returns {void}
+   */
+  function reconnectNow() {
+    if (
+      socket &&
+      (socket.readyState === WebSocket.OPEN ||
+        socket.readyState === WebSocket.CONNECTING)
+    ) {
+      return;
+    }
+
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+    reconnectAttempts = 0;
+    connect();
+  }
+
   /**
    * Abre la conexión WebSocket y registra sus manejadores de eventos.
    * Actualiza el indicador de conexión, el contador y la vista del carrito.
    * Programa un nuevo intento cuando la conexión se cierra.
+   * Al reconectar, vuelve a consultar el carrito para recuperar cambios perdidos.
    * Muestra una notificación temporal cuando recibe CART_EMPTIED.
    * @returns {void}
    */
   function connect() {
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const socket = new WebSocket(`${protocol}//${window.location.host}`);
+    const ws = new WebSocket(`${protocol}//${window.location.host}`);
+    socket = ws;
 
-    socket.addEventListener("open", () => {
+    ws.addEventListener("open", () => {
       console.log("🔌 Conexión WebSocket establecida");
+      reconnectAttempts = 0;
       setStatus(true);
+      resetWatchdog();
+
+      // Si hubo una caída, el carrito pudo cambiar mientras no escuchábamos.
+      if (hasConnectedBefore) {
+        refreshCartView().catch((error) => {
+          console.error("No se pudo actualizar el carrito:", error);
+        });
+      }
+      hasConnectedBefore = true;
     });
 
         // US3 y US4: actualiza el contador y el contenido del carrito.
-    socket.addEventListener("message", (event) => {
+    ws.addEventListener("message", (event) => {
+      resetWatchdog();
+
       try {
         const data = JSON.parse(event.data);
+
+        if (data.type === "HEARTBEAT") return;
 
         if (data.type === "CART_EMPTIED") {
             if (typeof data.payload?.message === "string") {
@@ -126,18 +222,29 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    socket.addEventListener("close", () => {
+    ws.addEventListener("close", () => {
+      // Ignora cierres de conexiones viejas ya reemplazadas.
+      if (ws !== socket) return;
+
       console.log(" Conexión WebSocket cerrada. Reintentando...");
+      clearTimeout(watchdogTimer);
       setStatus(false);
-      setTimeout(connect, 2000);
+      scheduleReconnect();
     });
 
-    socket.addEventListener("error", (err) => {
+    ws.addEventListener("error", (err) => {
       console.error(" Error en WebSocket:", err);
       setStatus(false);
-      socket.close();
+      ws.close();
     });
   }
+
+  // Red recuperada o pestaña de nuevo visible: no esperar el backoff.
+  window.addEventListener("online", reconnectNow);
+  window.addEventListener("offline", () => setStatus(false));
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") reconnectNow();
+  });
 
   connect();
 });
