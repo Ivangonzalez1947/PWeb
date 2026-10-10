@@ -17,7 +17,15 @@ const { ServerResponse } = require("node:http");
  * payload: { message: string }
  * Se envía al vaciar el carrito o eliminar su último producto.
  * El cliente muestra el mensaje durante cuatro segundos.
+ *
+ * Evento: HEARTBEAT
+ * payload: {}
+ * Se envía periódicamente. El cliente lo usa para detectar que el servidor
+ * dejó de responder y reconectarse automáticamente.
  */
+
+// Intervalo entre latidos. El cliente espera uno al menos cada 60 s.
+const HEARTBEAT_INTERVAL = 25000;
 
 const activeConnections = new Set();
 
@@ -46,7 +54,29 @@ function initWebSocketServer(server, sessionMiddleware) {
         });
     });
 
+    // Cada ciclo envía un latido y cierra las conexiones que no respondieron
+    // al ping anterior (clientes que perdieron la red sin cerrar el socket).
+    const heartbeat = setInterval(() => {
+        wss.clients.forEach((ws) => {
+            if (ws.isAlive === false) {
+                ws.terminate();
+                return;
+            }
+
+            ws.isAlive = false;
+            ws.ping();
+            ws.send(JSON.stringify({ type: "HEARTBEAT", payload: {} }));
+        });
+    }, HEARTBEAT_INTERVAL);
+
+    wss.on("close", () => clearInterval(heartbeat));
+
     wss.on("connection", (ws, req) => {
+    ws.isAlive = true;
+    ws.on("pong", () => {
+        ws.isAlive = true;
+    });
+
     // Identificamos a qué sesión pertenece esta conexión.
     ws.sessionId = req.sessionID;
     activeConnections.add(ws);
