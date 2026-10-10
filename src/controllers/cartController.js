@@ -48,6 +48,22 @@ function finishCartRequest(req, res, redirectTo) {
 }
 
 /**
+ * Devuelve el contador actual del carrito de la sesión en formato JSON.
+ * Al pasar por el middleware de sesión, también crea el carrito y la cookie
+ * cuando la sesión es nueva (por ejemplo, después de reiniciar el servidor),
+ * lo que permite que el WebSocket sea aceptado en el siguiente intento.
+ * @param {import("express").Request} req - Petición con la sesión del carrito.
+ * @param {import("express").Response} res - Respuesta JSON con { cartCount }.
+ * @returns {void}
+ */
+function getCartCount(req, res) {
+    // Evitamos que el navegador reutilice un contador viejo.
+    res.set("Cache-Control", "no-store");
+
+    return res.json({ cartCount: res.locals.cartCount });
+}
+
+/**
  * Renderiza la página completa del carrito o solo su contenido HTML.
  * Devuelve el fragmento cuando la URL incluye fragment=true.
  * @param {import("express").Request} req - Petición con la sesión y los parámetros.
@@ -200,6 +216,7 @@ function clearCart(req, res) {
 
 module.exports = {
   showCart,
+  getCartCount,
   addToCart,
   updateCart,
   removeFromCart,

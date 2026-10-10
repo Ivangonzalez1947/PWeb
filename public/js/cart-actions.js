@@ -2,6 +2,39 @@
 let cartViewRequestId = 0;
 
 /**
+ * Muestra el mismo número en todos los contadores del encabezado.
+ * @param {number} cartCount - Suma de las cantidades del carrito.
+ * @returns {void}
+ */
+function updateCartBadges(cartCount) {
+    document.querySelectorAll(".cart-badge").forEach((badge) => {
+        badge.textContent = cartCount;
+    });
+}
+
+/**
+ * Consulta al servidor el contador actual y actualiza el encabezado.
+ * Funciona en cualquier página y renueva la sesión si el servidor se reinició.
+ * @returns {Promise<number>} Contador recibido del servidor.
+ * @throws {Error} Si la petición falla o la respuesta no es válida.
+ */
+async function refreshCartCount() {
+    const response = await fetch("/cart/count", {
+        cache: "no-store",
+        headers: { Accept: "application/json" }
+    });
+
+    if (!response.ok) {
+        throw new Error("No se pudo consultar el contador del carrito.");
+    }
+
+    const data = await response.json();
+    updateCartBadges(data.cartCount);
+
+    return data.cartCount;
+}
+
+/**
  * Actualiza el contenido del carrito con el HTML del servidor.
  * Ignora respuestas de solicitudes anteriores a la más reciente.
  * Si la página no contiene un carrito, no realiza una petición.
@@ -100,9 +133,7 @@ async function handleCartSubmit(event) {
 
         // Actualizamos esta pestaña con la respuesta del servidor.
         // Las otras reciben el cambio mediante WebSockets.
-        document.querySelectorAll(".cart-badge").forEach((badge) => {
-            badge.textContent = data.cartCount;
-        });
+        updateCartBadges(data.cartCount);
 
         // La operación ya fue confirmada: permito nuevas actualizaciones.
         delete form.dataset.sending;

@@ -9,6 +9,9 @@ const cartController = require("../controllers/cartController");
 // Muestra el carrito.
 router.get("/", cartController.showCart);
 
+// Devuelve el contador actual y renueva la sesión si hace falta.
+router.get("/count", cartController.getCartCount);
+
 // Procesan los formularios del carrito.
 router.post("/add", cartController.addToCart);
 router.post("/update", cartController.updateCart);

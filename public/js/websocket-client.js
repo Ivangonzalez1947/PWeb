@@ -81,7 +81,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let reconnectAttempts = 0;
   let reconnectTimer = null;
   let watchdogTimer = null;
-  let hasConnectedBefore = false;
+  let isConnecting = false;   // evita abrir dos conexiones en la misma pestaña
+  let needsResync = false;    // true tras una caída: hay que renovar sesión y estado
 
   /**
    * Calcula la espera antes del próximo intento (backoff exponencial con jitter).
@@ -137,11 +138,13 @@ document.addEventListener("DOMContentLoaded", () => {
    * @returns {void}
    */
   function reconnectNow() {
-    if (
-      socket &&
-      (socket.readyState === WebSocket.OPEN ||
-        socket.readyState === WebSocket.CONNECTING)
-    ) {
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      // La conexión sobrevivió: el indicador pudo quedar en "Desconectado".
+      setStatus(true);
+      return;
+    }
+
+    if (isConnecting || (socket && socket.readyState === WebSocket.CONNECTING)) {
       return;
     }
 
@@ -152,17 +155,56 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /**
-   * Abre la conexión WebSocket y registra sus manejadores de eventos.
-   * Actualiza el indicador de conexión, el contador y la vista del carrito.
-   * Programa un nuevo intento cuando la conexión se cierra.
-   * Al reconectar, vuelve a consultar el carrito para recuperar cambios perdidos.
-   * Muestra una notificación temporal cuando recibe CART_EMPTIED.
-   * @returns {void}
+   * Ejecuta la renovación de sesión de a una pestaña por vez.
+   * Si dos pestañas la hacen a la vez con una cookie vencida, cada una crearía
+   * una sesión distinta; esperando el turno, la segunda ya envía la cookie nueva.
+   * @returns {Promise<number>} Contador recibido del servidor.
    */
-  function connect() {
+  function renewSession() {
+    if (!navigator.locks) return refreshCartCount();
+
+    return navigator.locks.request("miecommerce-session", refreshCartCount);
+  }
+
+  /**
+   * Recupera desde el servidor el contador y la vista del carrito.
+   * Se usa tras una reconexión para recuperar los cambios que no se recibieron.
+   * @returns {Promise<void>} Finaliza al actualizar contador y vista.
+   */
+  async function syncCartState() {
+    await refreshCartCount();
+    await refreshCartView();
+  }
+
+  /**
+   * Abre la conexión WebSocket y registra sus manejadores de eventos.
+   * Tras una caída, primero consulta /cart/count por HTTP: así se renueva la
+   * sesión (por ejemplo, si el servidor se reinició) antes de conectar.
+   * Mantiene una sola conexión por pestaña y reintenta si algo falla.
+   * Al abrir tras una caída, recupera contador y vista del carrito.
+   * Muestra una notificación temporal cuando recibe CART_EMPTIED.
+   * @returns {Promise<void>} Finaliza cuando se inicia la conexión o se programa un reintento.
+   */
+  async function connect() {
+    if (isConnecting) return;
+    isConnecting = true;
+
+    if (needsResync) {
+      try {
+        await renewSession();
+      } catch (error) {
+        console.warn(" Servidor no disponible todavía:", error.message);
+        isConnecting = false;
+        setStatus(false);
+        scheduleReconnect();
+        return;
+      }
+    }
+
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
     const ws = new WebSocket(`${protocol}//${window.location.host}`);
     socket = ws;
+    isConnecting = false;
 
     ws.addEventListener("open", () => {
       console.log("🔌 Conexión WebSocket establecida");
@@ -171,17 +213,18 @@ document.addEventListener("DOMContentLoaded", () => {
       resetWatchdog();
 
       // Si hubo una caída, el carrito pudo cambiar mientras no escuchábamos.
-      if (hasConnectedBefore) {
-        refreshCartView().catch((error) => {
+      if (needsResync) {
+        needsResync = false;
+        syncCartState().catch((error) => {
           console.error("No se pudo actualizar el carrito:", error);
         });
       }
-      hasConnectedBefore = true;
     });
 
         // US3 y US4: actualiza el contador y el contenido del carrito.
     ws.addEventListener("message", (event) => {
       resetWatchdog();
+      setStatus(true); // si llegan mensajes, la conexión funciona
 
       try {
         const data = JSON.parse(event.data);
@@ -201,10 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
           
           // Validación clave: Solo modificar el DOM si cartCount realmente existe
           if (data.payload && data.payload.cartCount !== undefined) {
-            const cartBadges = document.querySelectorAll(".cart-badge");
-            cartBadges.forEach((badge) => {
-              badge.textContent = data.payload.cartCount;
-            });
+            updateCartBadges(data.payload.cartCount);
 
             // La pestaña que está enviando una operación se actualiza con fetch.
             const sendingForm = document.querySelector('form[data-sending="true"]'); // busca un formulario que tenga una operación en curso. Esa marca ya la coloca cart-actions.js.
@@ -228,6 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       console.log(" Conexión WebSocket cerrada. Reintentando...");
       clearTimeout(watchdogTimer);
+      needsResync = true;
       setStatus(false);
       scheduleReconnect();
     });
