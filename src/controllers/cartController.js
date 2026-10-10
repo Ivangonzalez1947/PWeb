@@ -7,7 +7,7 @@ const checkoutDraftModel = require("../models/checkoutDraftModel");
 const { readDraftId, clearDraftId } = require("../utils/checkoutDraftUtils"); 
 
 // Inyección de WebSocket para emisión en tiempo real (US #3)
-const { emitToSession } = require("../services/websocketService");
+const { emitToSession, EVENTS } = require("../services/eventService");
 
 /**
  * Programa el envío del contador cuando termina la respuesta HTTP.
@@ -26,7 +26,7 @@ function emitCartCount(req, res) {
       0
     );
 
-    emitToSession(req.sessionID, "CART_UPDATED", { cartCount });
+    emitToSession(req.sessionID, EVENTS.CART_UPDATED, { cartCount });
   });
 }
 
@@ -190,7 +190,7 @@ function clearCart(req, res) {
 
   // Notificamos el vaciado despues de guardar la sesión.
   res.once("finish", () => {
-    emitToSession(req.sessionID, "CART_EMPTIED", {
+    emitToSession(req.sessionID, EVENTS.CART_EMPTIED, {
       message: "Tu carrito quedó vacío."
     });
   });
