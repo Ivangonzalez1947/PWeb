@@ -1,6 +1,7 @@
 const express = require("express");
 const path = require("path");
 const http = require("node:http"); // 1. Importamos el módulo HTTP nativo de Node.js
+const cors = require("cors");
 
 // Abrimos la conexión a SQLite y creamos las tablas si todavía no existen.
 require("./db/database");
@@ -15,6 +16,7 @@ const accountRoutes = require("./src/routes/accountRoutes");
 const cartRoutes = require("./src/routes/cartRoutes");
 const checkoutRoutes = require("./src/routes/checkoutRoutes");
 const searchRoutes = require("./src/routes/searchRoutes");
+const apiRoutes = require("./src/routes/api");
 const viewLocals = require("./src/middleware/viewLocals");
 const errorController = require("./src/controllers/errorController");
 const createCartSession = require("./src/middleware/cartSession");
@@ -27,6 +29,12 @@ app.set("views", path.join(__dirname, "src", "views"));
 
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
+
+// Permite interpretar los cuerpos de las peticiones en formato JSON.
+app.use(express.json());
+
+// Permite solicitudes desde aplicaciones de otros orígenes.
+app.use("/api", cors());
 
 // Creamos una única instancia para compartirla con WebSockets.
 // guarda el middleware en una variable para que Express y WebSockets puedan utilizar la misma instancia y el mismo almacenamiento de sesiones.
@@ -44,13 +52,8 @@ app.use("/", authRoutes);
 app.use("/account", accountRoutes);
 app.use("/cart", cartRoutes);
 app.use("/", checkoutRoutes);
-
-// Ruta temporal para probar el manejo de errores.
-app.get("/prueba-error", (req, res, next) => {
-    const error = new Error("Error de prueba de la US13");
-
-    return next(error);
-});
+// Agrupa todos los endpoints JSON bajo el prefijo /api.
+app.use("/api", apiRoutes);
 
 app.use(errorController.notFound); // Si ninguna ruta respondió, muestro 404.
 
