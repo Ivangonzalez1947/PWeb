@@ -7,6 +7,31 @@ function errorHandler(err, req, res, next) {
     return next(err);
   }
 
+
+    // Los errores de la API deben responder en formato JSON.
+    if (req.path === "/api" || req.path.startsWith("/api/")) {
+        const statusCode = err.status === 400 || err.status === 404
+            ? err.status
+            : 500;
+
+        // Registramos los errores internos sin exponer sus detalles.
+        if (statusCode === 500) {
+            console.error("Error al procesar la petición API:", err);
+        }
+
+        // Evitamos mostrar detalles técnicos cuando el JSON es inválido.
+        const errorMessage = err instanceof SyntaxError && err.status === 400 && err.type === "entity.parse.failed"
+            ? "El cuerpo de la petición contiene un JSON inválido."
+            : statusCode === 500
+                ? "Error interno del servidor"
+                : err.message;
+
+        return res.status(statusCode).json({
+            error: errorMessage
+        });
+    }
+
+  
   const currentUser = res.locals.currentUser ?? null;
   const cartCount = res.locals.cartCount ?? 0;
 

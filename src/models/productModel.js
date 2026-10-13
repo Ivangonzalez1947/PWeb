@@ -38,6 +38,37 @@ const selectById = db.prepare(`
     WHERE products.id = ?
 `);
 
+const insertProduct = db.prepare(`
+    INSERT INTO products (
+        name, subtitle, category_id, price, stock,
+        image, images, description, keywords
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+`);
+
+
+const updateProduct = db.prepare(`
+    UPDATE products
+    SET
+        name = ?,
+        subtitle = ?,
+        category_id = ?,
+        price = ?,
+        stock = ?,
+        image = ?,
+        images = ?,
+        description = ?,
+        keywords = ?
+    WHERE id = ?
+`);
+
+
+const deleteProduct = db.prepare(`
+    DELETE FROM products
+    WHERE id = ?
+`);
+
+
 // Preparamos ambos órdenes usando SQL fijo.
 const selectByPriceAsc = db.prepare(`
     ${productSelect}
@@ -150,6 +181,69 @@ function getById(id) {
     return parseProduct(row);
 }
 
+
+/**
+ * Inserta un producto nuevo en SQLite.
+ *
+ * @param {Object} data - Datos del producto validados por el servicio.
+ * @returns {Object} Producto creado con su ID.
+ */
+function create(data) {
+    const result = insertProduct.run(
+        data.name,
+        data.subtitle,
+        data.category_id,
+        data.price,
+        data.stock,
+        data.image,
+        JSON.stringify(data.images),
+        JSON.stringify(data.description),
+        JSON.stringify(data.keywords)
+    );
+
+    return getById(result.lastInsertRowid);
+}
+
+
+
+/**
+ * Actualiza los datos de un producto existente en SQLite.
+ *
+ * @param {number} id - Identificador del producto.
+ * @param {Object} data - Nuevos datos del producto.
+ * @returns {Object} Producto actualizado.
+ */
+function update(id, data) {
+    updateProduct.run(
+        data.name,
+        data.subtitle,
+        data.category_id,
+        data.price,
+        data.stock,
+        data.image,
+        JSON.stringify(data.images),
+        JSON.stringify(data.description),
+        JSON.stringify(data.keywords),
+        id
+    );
+
+    return getById(id);
+}
+
+
+/**
+ * Elimina un producto de SQLite mediante su ID.
+ *
+ * @param {number} id - Identificador del producto.
+ * @returns {boolean} true si se eliminó el producto, false si no existía.
+ */
+function remove(id) {
+    const result = deleteProduct.run(id);
+
+    return result.changes > 0;
+}
+
+
 /**
  * Obtiene los productos ordenados por precio desde SQLite.
  */
@@ -233,10 +327,13 @@ function getRelatedProducts(id, limit = 4) {
 module.exports = {
     getAll,
     getById,
+    create,
     getSortedByPrice,
     getByCategory,
     searchByName,
     getForHome,
     getRandomProducts,
-    getRelatedProducts
+    getRelatedProducts,
+    update,
+    remove
 };
