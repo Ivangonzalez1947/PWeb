@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const productsApiController = require("../../controllers/api/productsApiController");
 const categoriesApiController = require("../../controllers/api/categoriesApiController");
+const statsApiController = require("../../controllers/api/statsApiController");
 
 /**
  * Comprueba que el sistema de rutas de la API está funcionando.
@@ -46,5 +47,8 @@ router.put("/categories/:id", categoriesApiController.update);
 
 // Elimina una categoría existente mediante su ID.
 router.delete("/categories/:id", categoriesApiController.remove);
+
+// Devuelve el total de productos y categorías para el Dashboard.
+router.get("/stats", statsApiController.getStats);
 
 module.exports = router;
