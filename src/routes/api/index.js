@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const productsApiController = require("../../controllers/api/productsApiController");
+const categoriesApiController = require("../../controllers/api/categoriesApiController");
 
 /**
  * Comprueba que el sistema de rutas de la API está funcionando.
@@ -30,5 +31,20 @@ router.put("/products/:id", productsApiController.update);
 
 // Permite eliminar un producto existente mediante su ID.
 router.delete("/products/:id", productsApiController.remove);
+
+// Devuelve todas las categorías en JSON.
+router.get("/categories", categoriesApiController.getAll);
+
+// Devuelve los detalles de una categoría mediante su ID.
+router.get("/categories/:id", categoriesApiController.getById);
+
+// Registra una nueva categoría mediante una petición JSON.
+router.post("/categories", categoriesApiController.create);
+
+// Modifica una categoría existente mediante su ID.
+router.put("/categories/:id", categoriesApiController.update);
+
+// Elimina una categoría existente mediante su ID.
+router.delete("/categories/:id", categoriesApiController.remove);
 
 module.exports = router;
