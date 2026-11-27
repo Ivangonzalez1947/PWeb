@@ -3,6 +3,7 @@ const router = express.Router();
 const productsApiController = require("../../controllers/api/productsApiController");
 const categoriesApiController = require("../../controllers/api/categoriesApiController");
 const statsApiController = require("../../controllers/api/statsApiController");
+const authApiController = require("../../controllers/api/authApiController");
 
 /**
  * Comprueba que el sistema de rutas de la API está funcionando.
@@ -50,5 +51,8 @@ router.delete("/categories/:id", categoriesApiController.remove);
 
 // Devuelve el total de productos y categorías para el Dashboard.
 router.get("/stats", statsApiController.getStats);
+
+// Permite al cliente obtener un JWT para acceder a las rutas protegidas de la API.
+router.post("/auth/login", authApiController.login);
 
 module.exports = router;

@@ -50,9 +50,22 @@ db.prepare(`
         name TEXT NOT NULL,
         email TEXT NOT NULL UNIQUE,
         password_hash TEXT NOT NULL,
+        role TEXT NOT NULL DEFAULT 'consumer' CHECK (role IN ('consumer', 'admin')), 
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
 `).run();
+
+// Las bases existentes necesitan una migración porque CREATE TABLE IF NOT EXISTS no las modifica.
+const userColumns = db.pragma("table_info(users)");
+const hasRoleColumn = userColumns.some(column => column.name === "role");
+
+if (!hasRoleColumn) {
+    db.exec(`
+        ALTER TABLE users
+        ADD COLUMN role TEXT NOT NULL DEFAULT 'consumer'
+        CHECK (role IN ('consumer', 'admin'));
+    `);
+}
 
 // Cada pedido estará relacionado con un usuario.
 // Por ahora, la tabla permanece vacía.

@@ -1,5 +1,6 @@
 const { writeUser } = require("../utils/sessionUtils"); // Para poder guardar el usuario en la cookie de sesión.
 const { clearCookie } = require("../utils/cookiesUtils")
+const authService = require("../services/authService"); // Para poder usar la función de login y registro de usuarios.
 
 // Muestra src/views/pages/register.ejs
 function showRegister(req, res) {
@@ -15,32 +16,39 @@ function showLogin(req, res) {
     });
 }
 
-// Para poder procesar los datos enviados desde el formulario de registro.
-function register(req, res) {
-    // Leo los campos del formulario y quito los espacios de los extremos.
-    const firstName = (req.body.firstname || "").trim();
-    const lastName = (req.body.lastname || "").trim();
-    const email = (req.body.email || "").trim();
-    const password = (req.body.password || "").trim();
+/**
+ * Procesa el formulario de registro y redirige al login al crear la cuenta.
+ * @param {import("express").Request} req - Petición con los datos del formulario.
+ * @param {import("express").Response} res - Respuesta que recibe el navegador.
+ * @param {import("express").NextFunction} next - Delega errores inesperados a Express.
+ */
+async function register(req, res, next) {
+    const { firstname, lastname, email, password } = req.body || {};
+    const firstName = typeof firstname === 'string' ? firstname.trim() : '';
+    const lastName = typeof lastname === 'string' ? lastname.trim() : '';
 
-    // Si falta algun dato, muestro error
-    if (!firstName || !lastName || !email || !password) {
-        return res.render("pages/register", { error: "Completá nombre, apellido, email y contraseña."});
+    if (!firstName || !lastName) {
+        return res.status(400).render("pages/register", {
+            error: "Tenés que completar tu nombre y apellido."
+        });
     }
 
-    // Construimos el usuario con los datos reales del formulario.
-    const user = {
-        name: `${firstName} ${lastName}`,
-        email,
-        // Usamos la inicial del nombre y la del apellido.
-        avatar: `${firstName[0]}${lastName[0]}`.toUpperCase()
-    };
+    try { 
+        await authService.register({
+            name: `${firstName} ${lastName}`,
+            email,
+            password
+        });
+        return res.redirect(303, "/login");
+    } catch (error) {
+        if (error.status === 400 || error.status === 409) {
+            return res.status(error.status).render("pages/register", {
+                error: error.message
+            });
+        }
 
-    // Guardo el usuario en una cookie.
-    writeUser(res, user);
-
-    // Redirigo al inicio.
-    return res.redirect("/");
+        return next(error);
+    }
 }
 
 /* Procesa los datos enviados desde el formulario de login. */
