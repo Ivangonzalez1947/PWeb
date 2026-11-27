@@ -1,3 +1,5 @@
+// Cargo la configuración antes de importar módulos que puedan necesitarla.
+require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const http = require("node:http"); // 1. Importamos el módulo HTTP nativo de Node.js
