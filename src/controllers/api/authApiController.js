@@ -25,4 +25,15 @@ async function login(req, res, next) {
     }
 }
 
-module.exports = { login };
+/**
+ * Devuelve la identidad de quien envió un token válido.
+ * Requiere el middleware verifyToken, que completa req.user.
+ * @param {import("express").Request} req - Petición con req.user ya verificado.
+ * @param {import("express").Response} res - Respuesta de la API.
+ * @returns {import("express").Response} Identidad { id, role } en JSON.
+ */
+function me(req, res) {
+    return res.status(200).json(req.user);
+}
+
+module.exports = { login, me };

@@ -72,6 +72,69 @@ async function authenticate({ email, password }) {
 }
 
 /**
+ * Obtiene la clave secreta con la que se firman y verifican los tokens.
+ * La emisión (login) y la verificación comparten esta función.
+ * @returns {string} Valor de JWT_SECRET definido en las variables de entorno.
+ * @throws {Error} Si JWT_SECRET no está configurada.
+ */
+function getJwtSecret() {
+    const secret = process.env.JWT_SECRET;
+
+    if (!secret) {
+        throw new Error("Falta agregar JWT_SECRET para firmar.");
+    }
+
+    return secret;
+}
+
+/**
+ * Verifica la firma y la vigencia de un token de acceso.
+ * @param {string} token - JWT recibido del cliente, sin el prefijo "Bearer".
+ * @returns {{id: number, role: string}} Identidad contenida en el token.
+ * @throws {Error} Con estado 401 si el token es inválido o expiró.
+ */
+function verifyAccessToken(token) {
+    let payload;
+
+    try {
+        // Aceptamos solo HS256 para que el token no pueda elegir otro algoritmo.
+        payload = jwt.verify(token, getJwtSecret(), { algorithms: ["HS256"] });
+    } catch (error) {
+        // TokenExpiredError hereda de JsonWebTokenError: se comprueba primero.
+        if (error instanceof jwt.TokenExpiredError) {
+            throw createUnauthorized("El token expiró. Iniciá sesión nuevamente.");
+        }
+
+        if (error instanceof jwt.JsonWebTokenError) {
+            throw createUnauthorized("El token no es válido.");
+        }
+
+        throw error;
+    }
+
+    const id = Number(payload.sub);
+
+    // Un token firmado pero sin identidad completa tampoco sirve.
+    if (!Number.isSafeInteger(id) || id <= 0 || typeof payload.role !== "string") {
+        throw createUnauthorized("El token no es válido.");
+    }
+
+    return { id, role: payload.role };
+}
+
+/**
+ * Crea un error que la API traduce a 401 Unauthorized.
+ * @param {string} message - Mensaje para el cliente.
+ * @returns {Error} Error con la propiedad status.
+ */
+function createUnauthorized(message) {
+    const error = new Error(message);
+    error.status = 401;
+
+    return error;
+}
+
+/**
  * Valida las credenciales y emite un token de acceso.
  * @param {object} credentials - Credenciales de la cuenta.
  * @param {string} credentials.email - Correo ingresado.
@@ -80,14 +143,9 @@ async function authenticate({ email, password }) {
  */
 async function login(credentials) {
     const user = await authenticate(credentials);
-    const secret = process.env.JWT_SECRET;
 
-    if (!secret) {
-        throw new Error("Falta agregar JWT_SECRET para firmar.")
-    }
-
-    return jwt.sign({ role: user.role }, 
-        secret,
+    return jwt.sign({ role: user.role },
+        getJwtSecret(),
         {
             algorithm: "HS256",
             subject: String(user.id),
@@ -107,4 +165,4 @@ function normalizeEmail(email) {
     return typeof email === "string" ? email.trim().toLowerCase() : "";
 }
 
- module.exports = { register, authenticate, login };
+ module.exports = { register, authenticate, login, verifyAccessToken };

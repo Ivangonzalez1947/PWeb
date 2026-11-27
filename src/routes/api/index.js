@@ -4,6 +4,7 @@ const productsApiController = require("../../controllers/api/productsApiControll
 const categoriesApiController = require("../../controllers/api/categoriesApiController");
 const statsApiController = require("../../controllers/api/statsApiController");
 const authApiController = require("../../controllers/api/authApiController");
+const verifyToken = require("../../middleware/verifyToken");
 
 /**
  * Comprueba que el sistema de rutas de la API está funcionando.
@@ -54,5 +55,8 @@ router.get("/stats", statsApiController.getStats);
 
 // Permite al cliente obtener un JWT para acceder a las rutas protegidas de la API.
 router.post("/auth/login", authApiController.login);
+
+// Ruta protegida: devuelve la identidad contenida en el token (requiere verifyToken).
+router.get("/auth/me", verifyToken, authApiController.me);
 
 module.exports = router;
