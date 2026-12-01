@@ -5,6 +5,7 @@ const categoriesApiController = require("../../controllers/api/categoriesApiCont
 const statsApiController = require("../../controllers/api/statsApiController");
 const authApiController = require("../../controllers/api/authApiController");
 const verifyToken = require("../../middleware/verifyToken");
+const requireAdmin = require("../../middleware/requireAdmin");
 
 /**
  * Comprueba que el sistema de rutas de la API está funcionando.
@@ -20,20 +21,20 @@ function apiStatus(req, res) {
 // Ruta inicial para comprobar el funcionamiento de la API.
 router.get("/", apiStatus);
 
-// Devuelve todos los productos del catálogo en JSON.
+// Devuelve todos los productos del catálogo en JSON (público).
 router.get("/products", productsApiController.getAll);
 
-// Devuelve un producto específico mediante su ID.
+// Devuelve un producto específico mediante su ID (público).
 router.get("/products/:id", productsApiController.getById);
 
-// Permite crear productos mediante una petición JSON.
-router.post("/products", productsApiController.create);
+// Permite crear productos mediante una petición JSON (solo admin autenticado).
+router.post("/products", verifyToken, requireAdmin, productsApiController.create);
 
-// Permite actualizar un producto existente mediante su ID.
-router.put("/products/:id", productsApiController.update);
+// Permite actualizar un producto existente mediante su ID (solo admin autenticado).
+router.put("/products/:id", verifyToken, requireAdmin, productsApiController.update);
 
-// Permite eliminar un producto existente mediante su ID.
-router.delete("/products/:id", productsApiController.remove);
+// Permite eliminar un producto existente mediante su ID (solo admin autenticado).
+router.delete("/products/:id", verifyToken, requireAdmin, productsApiController.remove);
 
 // Devuelve todas las categorías en JSON.
 router.get("/categories", categoriesApiController.getAll);
