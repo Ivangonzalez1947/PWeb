@@ -1,5 +1,3 @@
-// Modelos y funciones necesarios para preparar los datos de las vistas.
-const productModel = require("../models/productModel");
 const { readUser } = require("../utils/sessionUtils");
 const cartService = require("../services/cartService");
 
@@ -17,7 +15,6 @@ function viewLocals(req, res, next) {
   // Estos datos estarán disponibles en los controladores y las vistas.
   res.locals.currentUser = user;
   res.locals.cartCount = cartCount;
-  res.locals.products = productModel.getAll();
 
   // Función compartida para mostrar importes con formato argentino.
   res.locals.formatPrice = (value) =>

@@ -917,13 +917,113 @@
 
 /* Tema oscuro activado desde el menú de perfil. */
 html[data-theme="dark"] {
+  --dark-background: #1d2224;
+  --dark-surface: #292f31;
+  --dark-text: #f3f5f5;
+  --dark-muted: #bec7c9;
+  --dark-border: #485154;
+  --dark-accent: #79dfcd;
+
+  background-color: var(--dark-background);
   color-scheme: dark;
 }
 
 html[data-theme="dark"] body {
-  background-color: #1d2224 !important;
+  background-color: var(--dark-background) !important;
   background-image: none !important;
-  color: #f3f5f5 !important;
+  color: var(--dark-text) !important;
+}
+
+html[data-theme="dark"] :is(.page-home, .page-category) .page-shell {
+  background-color: var(--dark-background);
+}
+
+html[data-theme="dark"] .page-home .promo-strip {
+  --teal: #1c3b36;
+}
+
+html[data-theme="dark"] .page-category .category-heading {
+  background-color: #253c39;
+}
+
+html[data-theme="dark"] :is(.product-card__image, .promo-card .promo-icon) {
+  background-color: var(--dark-surface);
+}
+
+html[data-theme="dark"] :is(.product-card__price strong, .account-card .info-row strong) {
+  color: var(--dark-text);
+}
+
+html[data-theme="dark"] :is(
+  .product-card__price small,
+  .category-heading__count,
+  .sort-controls__label,
+  .account-card .info-row,
+  .site-footer .store-link
+) {
+  color: var(--dark-muted);
+}
+
+html[data-theme="dark"] :is(
+  .product-card__price,
+  .promo-card .promo-icon,
+  .account-card .profile-info,
+  .account-card .info-row
+) {
+  border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] :is(.category-back-link, .account-card .eyebrow) {
+  color: var(--dark-accent);
+}
+
+html[data-theme="dark"] :is(.view-all-button, .sort-button) {
+  background-color: var(--dark-surface);
+  border-color: var(--dark-accent);
+  color: var(--dark-accent);
+}
+
+html[data-theme="dark"] :is(.view-all-button, .sort-button):is(:hover, :focus-visible) {
+  background-color: #304b46;
+  outline-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] :is(
+  .product-card__add-button:enabled,
+  .account-card .btn--primary,
+  .account-card .profile-avatar,
+  .category-heading__icon,
+  .site-header .search-button
+) {
+  background: #0b7061;
+}
+
+html[data-theme="dark"] .product-card__add-button:disabled {
+  background: #3c4548;
+  color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .product-card__stock-badge {
+  background-color: #492d30;
+  color: #ffcaca;
+}
+
+html[data-theme="dark"] .site-header .cart-badge {
+  background-color: #b23b3f;
+}
+
+html[data-theme="dark"] .status-badge.connected {
+  color: #8adea8;
+}
+
+html[data-theme="dark"] .status-badge.disconnected {
+  color: #ffcaca;
+}
+
+html[data-theme="dark"] .site-footer img {
+  /* La mezcla evita recuadros claros en los logos con fondo blanco. */
+  filter: invert(1) brightness(1.3);
+  mix-blend-mode: screen;
 }
 
 html[data-theme="dark"] .header.site-header,

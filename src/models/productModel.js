@@ -88,13 +88,6 @@ const selectByCategory = db.prepare(`
     ORDER BY products.id
 `);
 
-// instr() devuelve la posición del texto buscado.
-// Si devuelve un número mayor que cero, encontró una coincidencia.
-const selectByName = db.prepare(`
-    ${productSelect}
-    WHERE instr(lowercase(products.name), ?) > 0
-    ORDER BY products.id
-`);
 
 // Ordenamos al azar y limitamos la cantidad de resultados.
 const selectRandom = db.prepare(`
@@ -264,21 +257,6 @@ function getByCategory(categoryName) {
     return rows.map(parseProduct);
 }
 
-/**
- * Busca coincidencias parciales en el nombre del producto.
- */
-function searchByName(query = "") {
-    const normalizedQuery = query.trim().toLowerCase();
-
-    // Conservamos el comportamiento anterior para búsquedas vacías.
-    if (!normalizedQuery) {
-        return [];
-    }
-
-    const rows = selectByName.all(normalizedQuery);
-
-    return rows.map(parseProduct);
-}
 
 /**
  * Obtiene los productos del inicio aplicando búsqueda y orden.
@@ -330,7 +308,6 @@ module.exports = {
     create,
     getSortedByPrice,
     getByCategory,
-    searchByName,
     getForHome,
     getRandomProducts,
     getRelatedProducts,
