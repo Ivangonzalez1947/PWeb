@@ -1,5 +1,5 @@
-const { writeUser } = require("../utils/sessionUtils"); // Para poder guardar el usuario en la cookie de sesión.
 const { clearCookie } = require("../utils/cookiesUtils")
+const { clearDraftId } = require("../utils/checkoutDraftUtils");
 const authService = require("../services/authService"); // Para poder usar la función de login y registro de usuarios.
 
 // Muestra src/views/pages/register.ejs
@@ -9,11 +9,18 @@ function showRegister(req, res) {
     });
 }
 
-// Muestra src/views/pages/login.ejs
+/**
+ * Muestra el formulario de login y el aviso si se intentó agregar un producto.
+ * @param {import("express").Request} req - Petición que puede incluir el motivo.
+ * @param {import("express").Response} res - Respuesta que muestra el formulario.
+ * @returns {void}
+ */
 function showLogin(req, res) {
-    res.render("pages/login", {
-        error: null
-    });
+    const notice = req.query.motivo === "agregar-producto"
+        ? "Para agregar un producto, debes iniciar sesión"
+        : null;
+
+    res.render("pages/login", { error: null, notice });
 }
 
 /**
@@ -51,47 +58,60 @@ async function register(req, res, next) {
     }
 }
 
-/* Procesa los datos enviados desde el formulario de login. */
-function login(req, res) {
-    
-    const username = (req.body.username || req.body.user || "").trim();
-    const password = (req.body.password || "").trim();
 
-    // Si hace falta algun dato, muestro error.
-    if (!username || !password) {
-        return res.render("pages/login", {
-            error: "Completá tu usuario y contraseña"
-        });
-    }
+/**
+ * Verifica las credenciales y guarda la identidad en la sesión de EJS.
+ * @param {import("express").Request} req - Petición con el correo y la contraseña.
+ * @param {import("express").Response} res - Respuesta del formulario.
+ * @param {import("express").NextFunction} next - Delega errores internos a Express.
+ */
+async function login(req, res, next) {
+    const { email, password } = req.body ?? {};
 
-    // Creo el usuario de la sesión simulada
-    const user = {
-        name: username,
-        email: `${username.toLowerCase().replace(/\s+/g, ".")}@miecommerce.com`,
-        avatar: username
-            .split(/\s+/)
-            .map((part) => part[0])
+    try {
+        const user = await authService.authenticate( { email, password });
+        const cart = req.session.cart;
+        const avatar = user.name.split(/\s+/)
             .slice(0, 2)
+            .map((part) => part[0])
             .join("")
-            .toUpperCase()
-    };
+            .toUpperCase();
 
-    // Guardo el usuario en la cookie de sesión.
-    writeUser(res, user)
+        // Renovamos el ID de sesión al autenticar y conservamos el carrito.
+        req.session.regenerate((error) => {
+            if (error) return next(error);
 
-    // Redirijo al inicio
-    return res.redirect("/")
+            req.session.cart = cart;
+            req.session.user = { ...user, avatar };
+
+            req.session.save((saveError) => {
+                return res.redirect(303, "/");
+            });
+        });
+    } catch (error) {
+        if (error.status === 401) {
+            return res.status(401).render("pages/login", {
+                error: "El correo o la contraseña son incorrectos."
+            });
+        }
+        return next(error);
+    }
 }
 
-// Cerrar sesión del usuario
-function logout(req, res) {
-    // Le digo al navegador que elimine la cookie de sesión.
-    clearCookie(res, "sessionUser");
 
-    // Redirijo al inicio
-    return res.redirect("/")
+async function logout(req, res, next) {
+    req.session.destroy((error) => {
+        if (error) return next(error);
+        
+        clearCookie(res, "miecommerce.sid");
+        clearCookie(res, "sessionuser");
+        // El borrador y el cupón del checkout se guardan fuera de la sesión.
+        clearDraftId(res); // borra el identificador que usa el navegador para recuperar el borrador.
+        clearCookie(res, "discountCode"); // elimina el cupón. Las dos se ejecutan dentro del bloque donde Express ya confirmó que destruyó la sesión.
+
+        return res.redirect(303, "/");
+    });
 }
-
 
 module.exports = {
   showRegister,

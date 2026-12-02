@@ -147,10 +147,10 @@ function getHomeData(search = "", sort = "") {
         // Sin búsqueda conservamos los primeros cinco productos.
         suggestedProducts: searchTerm
             ? products
-            : products.slice(0, 5),
+            : products.slice(0, 4),
 
         // Conservamos la selección aleatoria del catálogo.
-        topProducts: getRandomProducts(10),
+        topProducts: getRandomProducts(8),
         sort
     };
 }

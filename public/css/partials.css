@@ -264,6 +264,7 @@
 }
 
 .site-header .profile-dropdown__links a,
+.site-header .profile-dropdown__links button,
 .site-header .profile-dropdown__theme {
   width: 100%;
   min-height: 49px;
@@ -274,6 +275,7 @@
   background: transparent;
   color: #202426;
   font-size: 1.08rem;
+  font-family: inherit;
   font-weight: 450;
   line-height: 1.3;
   text-align: left;
@@ -283,6 +285,7 @@
 }
 
 .site-header .profile-dropdown__links a:hover,
+.site-header .profile-dropdown__links button:hover,
 .site-header .profile-dropdown__theme:hover {
   background: rgba(19, 184, 159, 0.12);
   color: #087f6f;
@@ -290,6 +293,7 @@
 
 .site-header .profile-dropdown__account:focus-visible,
 .site-header .profile-dropdown__links a:focus-visible,
+.site-header .profile-dropdown__links button:focus-visible,
 .site-header .profile-dropdown__theme:focus-visible,
 .site-header .profile-menu__trigger:focus-visible {
   outline: 3px solid rgba(19, 184, 159, 0.45);
@@ -465,7 +469,8 @@
     height: 46px;
   }
 
-  .site-header .profile-dropdown__links a {
+  .site-header .profile-dropdown__links a,
+  .site-header .profile-dropdown__links button {
     min-height: 45px;
     padding-left: 66px;
     font-size: 1rem;
@@ -947,6 +952,7 @@ html[data-theme="dark"] .site-header .profile-dropdown {
 
 html[data-theme="dark"] .site-header .profile-dropdown__account,
 html[data-theme="dark"] .site-header .profile-dropdown__links a,
+html[data-theme="dark"] .site-header .profile-dropdown__links button,
 html[data-theme="dark"] .site-header .profile-dropdown__theme {
   border-color: #50595c;
   color: #f4f6f6;
