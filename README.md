@@ -1,6 +1,6 @@
 # MiEcommerce — Sprint 6
 
-Proyecto académico desarrollado con Node.js, Express, EJS y SQLite. Incluye el catálogo, el carrito con WebSocket, la API REST y las US1 y US2 de autenticación.
+Proyecto académico desarrollado con Node.js, Express, EJS y SQLite. El Sprint 6 incorpora registro seguro, autenticación por JWT para la API REST y navegación web con sesiones y permisos por rol.
 
 ## Instalación y ejecución
 
@@ -68,14 +68,45 @@ $respuesta = Invoke-RestMethod -Uri "http://localhost:3000/api/auth/login" -Meth
 [bool]$respuesta.token
 ```
 
-## Integración de las siguientes historias
+## Protección de la API · US3 y US4
 
-- **US3 · Protección de la API.** El cliente envía el token en `Authorization: Bearer <token>`. El middleware verificará la firma y el vencimiento y pondrá la identidad validada en `req.user`.
-- **US4 · Autorización.** El rol del usuario permite reservar las operaciones de escritura de productos a `admin`. Las lecturas del catálogo son públicas.
-- **US5 · Sesiones EJS.** El formulario de login EJS todavía usa una sesión simulada. La US5 reutilizará `authenticate()` de `src/services/authService.js` para validar las credenciales y establecer la sesión real con `express-session`.
+Las rutas protegidas esperan el encabezado `Authorization: Bearer <token>`.
+`verifyToken` valida la firma y el vencimiento del JWT y guarda la identidad
+en `req.user`. `requireAdmin` comprueba el rol en las escrituras de productos.
+
+| Endpoint | Acceso requerido |
+|---|---|
+| `GET /api/auth/me` | JWT válido de `consumer` o `admin` |
+| `POST /api/products` | JWT válido de `admin` |
+| `PUT /api/products/:id` | JWT válido de `admin` |
+| `DELETE /api/products/:id` | JWT válido de `admin` |
+
+Un token ausente, inválido o vencido devuelve `401`. Una cuenta `consumer`
+con token válido recibe `403` al intentar modificar productos.
+`GET /api/products` y `GET /api/products/:id` son públicos.
+
+## Sesiones web · US5
+
+`POST /login` valida las credenciales y crea una sesión con `express-session`.
+El encabezado usa la identidad de esa sesión para mostrar las opciones de cada perfil.
+
+| Sección | Quién puede acceder |
+|---|---|
+| Inicio y Productos | Todos los perfiles |
+| Ingresar y Registrarse | Visitantes |
+| Carrito, Checkout, Mi cuenta y Mis pedidos | `consumer` y `admin` |
+| Administración (`/admin`) | `admin` |
+
+Mis pedidos consulta SQLite con el ID del usuario de la sesión.
+`POST /logout` destruye la sesión y limpia las cookies de sesión, del borrador
+y del cupón.
 
 ## Carrito y borradores
 
-El carrito guarda IDs y cantidades en la sesión. Consulta los precios y los datos de los productos en SQLite y sincroniza el contador entre pestañas mediante WebSocket.
+El carrito guarda IDs y cantidades en la sesión y sincroniza el contador
+entre pestañas mediante WebSocket.
 
-Al entrar en `/checkout`, se guarda un borrador en SQLite. Si se pierde la sesión, el mismo navegador puede recuperarlo al volver a esa página mientras conserve la cookie del borrador. Vaciar el carrito o finalizar la compra simulada elimina el borrador.
+Al abrir `/checkout`, se guarda un borrador en SQLite. Una cookie permite
+recuperarlo en el mismo navegador. Vaciar el carrito o finalizar la compra
+simulada elimina el borrador. Cerrar sesión quita del navegador el
+identificador del borrador y el cupón.

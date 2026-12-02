@@ -15,6 +15,7 @@ const homeRoutes = require("./src/routes/homeRoutes");
 const productRoutes = require("./src/routes/productRoutes");
 const authRoutes = require("./src/routes/authRoutes");
 const accountRoutes = require("./src/routes/accountRoutes");
+const adminRoutes = require("./src/routes/adminRoutes");
 const cartRoutes = require("./src/routes/cartRoutes");
 const checkoutRoutes = require("./src/routes/checkoutRoutes");
 const searchRoutes = require("./src/routes/searchRoutes");
@@ -52,6 +53,7 @@ app.use("/", productRoutes); // Montado en la raíz para permitir /products/:id 
 app.use("/", searchRoutes);
 app.use("/", authRoutes);
 app.use("/account", accountRoutes);
+app.use("/admin", adminRoutes);
 app.use("/cart", cartRoutes);
 app.use("/", checkoutRoutes);
 // Agrupa todos los endpoints JSON bajo el prefijo /api.

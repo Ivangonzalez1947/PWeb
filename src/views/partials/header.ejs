@@ -82,11 +82,21 @@
           <span><%= profileName %></span>
         </a>
 
-        <nav class="profile-dropdown__links" aria-label="Opciones de la cuenta">
+        <nav class="profile-dropdown__links" aria-label="Navegación">
           <a href="/" role="menuitem">Inicio</a>
-          <a href="/account#mis-compras" role="menuitem">Mis Compras</a>
-          <a href="/account#favoritos" role="menuitem">Favoritos</a>
-          <a href="/account#historial" role="menuitem">Historial</a>
+          <a href="/products" role="menuitem">Productos</a>
+
+          <% if (userIsLoggedIn) { %>
+            <a href="/account#mis-pedidos" role="menuitem">Mis pedidos</a>
+            <% if (currentUser.role === "admin") { %>
+              <a href="/admin" role="menuitem">Administración</a>
+            <% } %>
+            <form method="POST" action="/logout">
+              <button type="submit" role="menuitem">Cerrar sesión</button>
+            </form>
+          <% } else { %>
+            <a href="/register" role="menuitem">Registrarse</a>
+          <% } %>
         </nav>
 
         <button type="button" class="profile-dropdown__theme" role="menuitem" data-theme-toggle>

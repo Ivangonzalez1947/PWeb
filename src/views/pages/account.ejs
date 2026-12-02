@@ -1,33 +1,49 @@
-    <main class="account-shell">
-      <section class="account-card">
-        <div class="profile-header">
-          <div class="profile-avatar"><%= user.avatar %></div>
-          <div>
-            <p class="eyebrow">Perfil</p>
-            <h1><%= user.name %></h1>
-          </div>
-        </div>
+<main class="account-shell">
+  <section class="account-card">
+    <div class="profile-header">
+      <div class="profile-avatar"><%= user.avatar %></div>
+      <div>
+        <p class="eyebrow">Perfil</p>
+        <h1><%= user.name %></h1>
+      </div>
+    </div>
 
-        <div class="profile-info">
-          <div class="info-row">
-            <span>Nombre</span>
-            <strong><%= user.name %></strong>
-          </div>
-          <div class="info-row">
-            <span>Correo</span>
-            <strong><%= user.email %></strong>
-          </div>
-          <div class="info-row">
-            <span>Contraseña</span>
-            <strong><%= maskedPassword %></strong>
-          </div>
-        </div>
+    <div class="profile-info">
+      <div class="info-row">
+        <span>Nombre</span>
+        <strong><%= user.name %></strong>
+      </div>
 
-        <div class="account-actions">
-          <form method="POST" action="/logout">
-            <button type="submit" class="btn btn--primary">Salir</button>
-          </form>
-          <a href="/login" class="btn btn--secondary">Cambiar cuenta</a>
-        </div>
-      </section>
-    </main>
+      <div class="info-row">
+        <span>Correo</span>
+        <strong><%= user.email %></strong>
+      </div>
+
+      <div class="info-row">
+        <span>Contraseña</span>
+        <strong><%= maskedPassword %></strong>
+      </div>
+    </div>
+
+    <div class="account-actions">
+      <form method="POST" action="/logout">
+        <section id="mis-pedidos" class="profile-info" aria-labelledby="titulo-mis-pedidos">
+          <h2 id="titulo-mis-pedidos">Mis pedidos</h2>
+
+          <% if (orders.length === 0) { %>
+            <p>Todavía no tenés pedidos registrados.</p>
+          <% } else { %>
+            <ul>
+              <% for (const order of orders) { %>
+                <li>
+                  <strong>Pedido #<%= order.id %></strong> · <%= formatPrice(order.total) %> puntos
+                </li>
+              <% } %>
+            </ul>
+          <% } %>
+        </section>
+        <button type="submit" class="btn btn--primary">Salir</button>
+      </form>
+    </div>
+  </section>
+</main>

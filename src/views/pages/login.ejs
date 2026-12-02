@@ -17,17 +17,19 @@
 
           <% if (error) { %>
             <p class="error-message"><%= error %></p>
+          <% } else if (notice) { %>
+            <p class="login-notice"><%= notice %></p>
           <% } %>
 
           <form class="login-form" method="POST" action="/login">
             <div class="form-group">
-              <label for="user">Tu nombre de usuario</label>
-              <input type="text" id="user" name="username" placeholder="Tu nombre de usuario" required />
+              <label for="email">Tu correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="Tu correo electrónico" autocomplete="username" required />
             </div>
 
             <div class="form-group">
               <label for="password">Tu contraseña</label>
-              <input type="password" id="password" name="password" placeholder="Tu contraseña" required />
+              <input type="password" id="password" name="password" placeholder="Tu contraseña" autocomplete="current-password" required />
             </div>
 
             <button type="submit" class="login-button">Iniciar Sesión</button>

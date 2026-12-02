@@ -113,6 +113,14 @@ body {
     text-align: left;
 }
 
+.login-card .error-message {
+    margin: 0 8px 14px;
+    color: #b42318;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+}
 
 @media (min-width: 500px) {
 
@@ -461,4 +469,12 @@ body {
         gap: 1rem;
     }
 
+}
+
+/* Si no hay sesion iniciada y se quiere agregar un producto*/
+.login-notice {
+    margin: 0 8px 14px;
+    text-align: left;
+    font-size: 1rem;
+    color: #d10000;
 }

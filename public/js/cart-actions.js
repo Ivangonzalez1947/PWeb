@@ -51,6 +51,15 @@ async function refreshCartView() {
         cache: "no-store"
     });
 
+    if (
+        requestId === cartViewRequestId &&
+        response.redirected &&
+         new URL(response.url).pathname === "/login"
+    ) {
+        window.location.assign("/login");
+        return; // No seguimos procesando la respuesta si redirigimos al login.
+    }
+
     if (!response.ok) {
         throw new Error("No se pudo actualizar la vista del carrito.");
     }
@@ -124,6 +133,12 @@ async function handleCartSubmit(event) {
             },
             body
         });
+
+        if (response.status === 401) {
+            const { loginUrl } = await response.json();
+            window.location.assign(loginUrl ?? "/login");
+            return;
+        }
 
         if (!response.ok) {
             throw new Error(`No se pudo modificar el carrito. Estado: ${response.status}`);

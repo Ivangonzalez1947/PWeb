@@ -36,7 +36,7 @@ async function register({ name, email, password }) {
         return userModel.create({ name: cleanName, email: cleanEmail, passwordHash });
     } catch (error) {
         if (error.code === 'SQLITE_CONSTRAINT_UNIQUE') { // Si el email ya estaba registrado, lanzo un error específico para que el front lo pueda mostrar.
-            const duplicateEmail = new Error("Ese email ya está registrado.");
+            const duplicateEmail = new Error("Ya existe un usuario con ese email. No se creó tu cuenta.");
             duplicateEmail.status = 409;
             throw duplicateEmail;
         }
