@@ -104,7 +104,7 @@ async function logout(req, res, next) {
         if (error) return next(error);
         
         clearCookie(res, "miecommerce.sid");
-        clearCookie(res, "sessionuser");
+        clearCookie(res, "sessionUser");
         // El borrador y el cupón del checkout se guardan fuera de la sesión.
         clearDraftId(res); // borra el identificador que usa el navegador para recuperar el borrador.
         clearCookie(res, "discountCode"); // elimina el cupón. Las dos se ejecutan dentro del bloque donde Express ya confirmó que destruyó la sesión.

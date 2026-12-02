@@ -17,12 +17,6 @@ function getSortedByPrice(direction) {
     return productModel.getSortedByPrice(direction);
 }
 
-/**
- * Solicita al modelo los productos cuyo nombre coincide.
- */
-function searchByName(query = "") {
-    return productModel.searchByName(query);
-}
 
 /**
  * Busca un producto por su identificador.
@@ -203,7 +197,6 @@ function searchProducts(query = "") {
 module.exports = {
     getAll,
     getSortedByPrice,
-    searchByName,
     getById,
     create,
     update,

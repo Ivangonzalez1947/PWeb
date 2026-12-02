@@ -42,15 +42,16 @@
       <span id="ws-status-text">Desconectado</span>
     </div>
 
-    <a href="/cart" class="header-icon cart-link" aria-label="Carrito" title="Ver carrito">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="9" cy="18" r="1.5"></circle>
-        <circle cx="17" cy="18" r="1.5"></circle>
-        <path d="M4 5h2l2.3 9.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 7H7"></path>
-      </svg>
-
-      <span class="cart-badge"><%= cartCount %></span>
-    </a>
+    <% if (userIsLoggedIn) { %>
+      <a href="/cart" class="header-icon cart-link" aria-label="Carrito" title="Ver carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="18" r="1.5"></circle>
+          <circle cx="17" cy="18" r="1.5"></circle>
+          <path d="M4 5h2l2.3 9.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 7H7"></path>
+        </svg>
+        <span class="cart-badge"><%= cartCount %></span>
+      </a>
+    <% } %>
 
     <div class="profile-menu" data-profile-menu>
       <button
