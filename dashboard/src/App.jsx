@@ -6,6 +6,7 @@ import NewProduct from "./pages/Products/NewProduct/NewProduct.jsx";
 import Profile from "./pages/Profile/Profile.jsx";
 import NotFound from "./pages/NotFound/NotFound.jsx";
 import CategoriesList from "./pages/Categories/CategoriesList/CategoriesList.jsx";
+import NewCategory from "./pages/Categories/NewCategory/NewCategory.jsx";
 import DashboardLayout from "./components/templates/DashboardLayout/DashboardLayout.jsx";
 
 
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
       { path: "/products/new", element: <NewProduct/> },
       { path: "/profile", element: <Profile /> },
       { path: "/categories", element: <CategoriesList/> },
+      { path: "/categories/new", element: <NewCategory /> },
       { path: "*", element: <NotFound /> }
     ]
   }

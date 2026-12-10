@@ -6,3 +6,121 @@ body {
   margin: 0;
   font-family: 'Segoe UI', Arial, sans-serif;
 }
+
+/* Estilos compartidos por las pantallas del dashboard */
+.ui-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.ui-card {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.ui-card-label {
+  color: #555;
+}
+
+.ui-card-value {
+  font-size: 2rem;
+}
+
+.ui-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.ui-button {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid #145c50;
+  border-radius: 6px;
+  background-color: #145c50;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ui-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ui-button-secondary {
+  background-color: #fff;
+  color: #145c50;
+}
+
+.ui-button-danger {
+  border-color: #b42318;
+  background-color: #b42318;
+}
+
+.ui-error {
+  padding: 10px 12px;
+  border: 1px solid #f1b5b0;
+  border-radius: 6px;
+  background-color: #fdecea;
+  color: #8a1c13;
+}
+
+.ui-search {
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.ui-table-wrapper {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ui-table th,
+.ui-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.ui-form {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.ui-field {
+  display: grid;
+  gap: 6px;
+}
+
+.ui-field input,
+.ui-field select,
+.ui-field textarea {
+  padding: 10px 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.ui-hint {
+  color: #666;
+  font-size: 0.85rem;
+}
