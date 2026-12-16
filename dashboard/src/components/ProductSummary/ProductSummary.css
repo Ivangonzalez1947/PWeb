@@ -1,0 +1,60 @@
+.product-summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 640px;
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.product-summary-image {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 6px;
+  background-color: #f4f4f4;
+  color: #666;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* La imagen se posiciona sobre el contenedor: así mide siempre 120x120 y no estira la tarjeta. */
+.product-summary-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-summary-data {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px 24px;
+  flex: 1;
+  margin: 0;
+}
+
+.product-summary-data dt {
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.product-summary-data dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .product-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

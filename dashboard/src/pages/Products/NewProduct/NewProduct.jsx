@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import PageHeader from "../../../components/PageHeader/PageHeader.jsx";
 import ProductForm from "../../../components/ProductForm/ProductForm.jsx";
 import { createProduct, getCategories, getErrorMessage } from "../../../services/api.js";
 
@@ -42,17 +43,15 @@ export default function NewProduct() {
 
   return (
     <section>
-      <h1>Nuevo producto</h1>
-      <p><Link to="/products">← Volver al listado</Link></p>
+      <PageHeader title={<><Link to="/products">Productos</Link> &gt; Nuevo</>} />
 
       {loadError && <p className="ui-error" role="alert">{loadError}</p>}
-      {!categories && !loadError && <p>Cargando categorías…</p>}
+      {!categories && !loadError && <p>Cargando…</p>}
 
       {categories && (
         <ProductForm
           categories={categories}
           onSubmit={handleSubmit}
-          submitLabel="Crear producto"
           submitting={saving}
           error={saveError}
         />

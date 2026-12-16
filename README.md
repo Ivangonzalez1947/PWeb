@@ -49,6 +49,53 @@ Cada integrante trabaja con su propia base SQLite en `db/database.db`. Git ignor
 - `scripts/migrate.js` carga el catálogo sin duplicar ni sobrescribir los productos existentes.
 - `scripts/ensure-admin.js` crea la cuenta de administrador definida en `ADMIN_*` si todavía no existe.
 
+## Panel de administración (Sprint 7)
+
+El panel es una aplicación React independiente en la carpeta [`dashboard/`](dashboard/README.md). Se autentica contra la API con `POST /api/auth/login` y envía el JWT en `Authorization: Bearer`. Solo entran cuentas con rol `admin`. Para usarlo en local, levantá el backend (`npm start`) y, en otra terminal, el panel (`cd dashboard`, `npm ci`, `npm run dev`). Se abre en [http://localhost:5173](http://localhost:5173).
+
+## Despliegue
+
+El backend se publica en Render (Web Service) y el panel en Netlify. Son dos servicios separados que se conectan por la URL de la API.
+
+**Variables de entorno del backend (Render)**
+
+| Variable | Obligatoria | Para qué sirve |
+|---|---|---|
+| `JWT_SECRET` | Sí | Firma los JWT. Generala con el comando de la sección de instalación. |
+| `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Sí, para poder entrar al panel | Cuenta de administrador que crea `scripts/ensure-admin.js`. Usá una contraseña larga: la API es pública. |
+| `CORS_ORIGIN` | Recomendada | URL del panel en Netlify, sin barra final. Con ella, solo ese origen puede usar la API desde un navegador. |
+
+Render define `PORT` por su cuenta: no la configures. La versión de Node sale de `.node-version`.
+
+**Servicio en Render**
+
+| Campo | Valor |
+|---|---|
+| Branch | `main` |
+| Root Directory | vacío (el backend está en la raíz del repositorio) |
+| Build Command | `npm install` |
+| Start Command | `node scripts/migrate.js && node scripts/ensure-admin.js && node app.js` |
+| Instance Type | Free |
+
+Para comprobarlo, abrí `https://<tu-servicio>.onrender.com/api/products`: tiene que mostrar el catálogo en JSON.
+
+**Sitio en Netlify**
+
+| Campo | Valor |
+|---|---|
+| Base directory | `dashboard` |
+| Build command | `npm run build` |
+| Publish directory | `dist` |
+| Variable `VITE_API_URL` | URL de Render terminada en `/api`, definida **antes** del primer despliegue |
+
+Vite incluye `VITE_API_URL` al compilar: si la cambiás, hay que volver a desplegar el panel. Después de obtener la URL de Netlify, agregala como `CORS_ORIGIN` en Render.
+
+**Limitaciones del plan gratuito de Render**
+
+- El servicio se duerme tras 15 minutos sin tráfico y despertarlo tarda alrededor de un minuto. Por eso el primer login puede demorar.
+- El disco es efímero: la base SQLite vuelve al catálogo inicial en cada redeploy, reinicio o suspensión. Los cambios hechos desde el panel no son permanentes. `migrate.js` y `ensure-admin.js` se ejecutan en cada arranque y reconstruyen el catálogo y el administrador.
+- Para datos persistentes haría falta una base externa o un plan con disco, fuera del alcance de este sprint.
+
 ## Registro de usuarios · US1
 
 El formulario de [registro](http://localhost:3000/register) envía los datos con `POST /register`. El servicio valida los campos, normaliza el correo, genera el hash de la contraseña con `bcrypt` y guarda la cuenta en SQLite con rol `consumer`. El hash permite comprobar la contraseña al iniciar sesión. SQLite garantiza que el correo sea único.

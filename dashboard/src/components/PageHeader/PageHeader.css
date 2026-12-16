@@ -1,0 +1,55 @@
+.page-header {
+  position: sticky; /* Se queda arriba mientras la lista o el formulario se desplazan. */
+  top: -24px; /* El sticky respeta el padding de .dashboard-content: se compensa para quedar pegado al borde. */
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* Los márgenes negativos anulan el padding de .dashboard-content para que el encabezado
+     quede pegado a los bordes del área principal y tape el contenido que pasa por debajo. */
+  margin: -24px -24px 24px;
+  padding: 16px 24px;
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.page-header-title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-header-title a {
+  color: inherit;
+}
+
+/* En pantallas pequeñas el título y las acciones deben caber en una sola fila sin desbordar. */
+@media (max-width: 600px) {
+  .page-header {
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .page-header-title {
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+
+  .page-header-actions {
+    flex: 1;
+    min-width: 0; /* Permite que el buscador se encoja en lugar de empujar el botón fuera de la pantalla. */
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .page-header-actions .ui-button {
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+}

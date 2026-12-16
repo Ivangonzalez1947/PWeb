@@ -1,14 +1,17 @@
 import { useState } from "react";
+import ImagesField from "./ImagesField.jsx";
+import "./ProductForm.css";
 
-// Estado inicial para un producto nuevo.
+// Estado inicial para un producto nuevo: precio y stock arrancan en 0.
 const EMPTY_VALUES = {
   name: "",
   subtitle: "",
   category_id: "",
-  price: "",
-  stock: "",
+  price: "0",
+  stock: "0",
   image: "",
-  images: "",
+  images: [],
+  newImage: "", // URL escrita en el campo "agregar imagen" que todavía no se agregó a la lista
   description: "",
   keywords: "",
 };
@@ -22,7 +25,8 @@ function toFormValues(product) {
     price: String(product.price),
     stock: String(product.stock),
     image: product.image,
-    images: product.images.join("\n"),
+    images: [...product.images],
+    newImage: "",
     description: product.description.join("\n"),
     keywords: product.keywords.join(", "),
   };
@@ -31,23 +35,30 @@ function toFormValues(product) {
 const splitLines = (text) => text.split("\n").map((line) => line.trim()).filter(Boolean);
 const splitCommas = (text) => text.split(",").map((item) => item.trim()).filter(Boolean);
 
+// Un campo numérico vacío vale 0 (así lo pide el enunciado para precio y stock).
+const toNumber = (text) => (text.trim() === "" ? 0 : Number(text));
+
 // Pasa los textos del formulario al formato que valida la API.
 // Devuelve { data } si todo es correcto o { error } con el motivo.
 function toPayload(values) {
-  const price = Number(values.price);
-  const stock = Number(values.stock);
+  const price = toNumber(values.price);
+  const stock = toNumber(values.stock);
 
+  // El nombre es obligatorio según el enunciado; subtítulo e imagen principal los exige la API.
   if (!values.name.trim() || !values.subtitle.trim() || !values.image.trim()) {
     return { error: "Nombre, subtítulo e imagen principal son obligatorios." };
   }
   if (!values.category_id) {
     return { error: "Elige una categoría." };
   }
-  if (values.price === "" || !Number.isFinite(price) || price < 0) {
-    return { error: "El precio debe ser un número igual o mayor a 0." };
+  if (!Number.isInteger(price) || price < 0) {
+    return { error: "El precio debe ser un número entero igual o mayor a 0." };
   }
-  if (values.stock === "" || !Number.isInteger(stock) || stock < 0) {
+  if (!Number.isInteger(stock) || stock < 0) {
     return { error: "El stock debe ser un número entero igual o mayor a 0." };
+  }
+  if (values.newImage.trim()) {
+    return { error: 'Escribiste una URL de imagen sin agregarla. Pulsa "Agregar imagen" o borra el campo.' };
   }
 
   return {
@@ -58,7 +69,7 @@ function toPayload(values) {
       price,
       stock,
       image: values.image.trim(),
-      images: splitLines(values.images),
+      images: values.images,
       description: splitLines(values.description),
       keywords: splitCommas(values.keywords),
     },
@@ -70,18 +81,39 @@ function toPayload(values) {
  * @param {object} props
  * @param {Array<{id:number,name:string}>} props.categories - Opciones del selector.
  * @param {object} [props.product] - Producto a editar; sin él, el formulario queda vacío.
- * @param {(data:object)=>void} props.onSubmit - Recibe los datos ya validados.
- * @param {string} props.submitLabel - Texto del botón de guardar.
- * @param {boolean} [props.submitting] - Deshabilita el botón mientras se guarda.
+ * @param {(data:object)=>void} props.onSubmit - Recibe los datos ya validados al pulsar Guardar.
+ * @param {()=>void} [props.onEdit] - Se llama cada vez que la persona cambia algo del formulario.
+ * @param {boolean} [props.submitting] - Deshabilita los botones mientras se guarda.
  * @param {string} [props.error] - Error devuelto por la API para mostrar arriba.
  */
-export default function ProductForm({ categories, product, onSubmit, submitLabel, submitting = false, error = "" }) {
-  const [values, setValues] = useState(product ? toFormValues(product) : EMPTY_VALUES);
+export default function ProductForm({ categories, product, onSubmit, onEdit, submitting = false, error = "" }) {
+  // Valores con los que arrancó el formulario: Cancelar vuelve a ellos.
+  const [initial] = useState(() => (product ? toFormValues(product) : EMPTY_VALUES));
+  const [values, setValues] = useState(initial);
   const [validationError, setValidationError] = useState("");
+
+  const isDirty = JSON.stringify(values) !== JSON.stringify(initial);
+
+  function update(changes) {
+    setValues((current) => ({ ...current, ...changes }));
+    onEdit?.();
+  }
 
   function handleChange(event) {
     const { name, value } = event.target;
-    setValues((current) => ({ ...current, [name]: value }));
+    update({ [name]: value });
+  }
+
+  // Botones - y +: suben o bajan el stock de a una unidad sin pasar de 0.
+  function adjustStock(delta) {
+    const current = Number.isInteger(toNumber(values.stock)) ? toNumber(values.stock) : 0;
+    update({ stock: String(Math.max(0, current + delta)) });
+  }
+
+  function handleCancel() {
+    setValues(initial);
+    setValidationError("");
+    onEdit?.();
   }
 
   function handleSubmit(event) {
@@ -125,29 +157,57 @@ export default function ProductForm({ categories, product, onSubmit, submitLabel
 
       <label className="ui-field">
         Precio
-        <input name="price" type="number" min="0" step="0.01" value={values.price} onChange={handleChange} required />
+        <input name="price" type="number" min="0" step="1" value={values.price} onChange={handleChange} />
       </label>
 
-      <label className="ui-field">
-        Stock
-        <input name="stock" type="number" min="0" step="1" value={values.stock} onChange={handleChange} required />
-      </label>
+      <div className="ui-field">
+        <label htmlFor="product-stock">Stock</label>
+        <div className="stock-control">
+          <button
+            type="button"
+            className="ui-button ui-button-secondary"
+            aria-label="Disminuir stock"
+            disabled={toNumber(values.stock) <= 0}
+            onClick={() => adjustStock(-1)}
+          >
+            −
+          </button>
+          <input
+            id="product-stock"
+            name="stock"
+            type="number"
+            min="0"
+            step="1"
+            value={values.stock}
+            onChange={handleChange}
+          />
+          <button
+            type="button"
+            className="ui-button ui-button-secondary"
+            aria-label="Aumentar stock"
+            onClick={() => adjustStock(1)}
+          >
+            +
+          </button>
+        </div>
+      </div>
 
       <label className="ui-field">
         Imagen principal
         <input name="image" value={values.image} onChange={handleChange} required />
       </label>
 
-      <label className="ui-field">
-        Imágenes adicionales
-        <textarea name="images" rows="3" value={values.images} onChange={handleChange} />
-        <span className="ui-hint">Una por línea.</span>
-      </label>
+      <ImagesField
+        images={values.images}
+        draft={values.newImage}
+        onDraftChange={(text) => update({ newImage: text })}
+        onChange={(images) => update({ images })}
+      />
 
       <label className="ui-field">
         Descripción
         <textarea name="description" rows="4" value={values.description} onChange={handleChange} />
-        <span className="ui-hint">Un párrafo por línea.</span>
+        <span className="ui-hint">Un párrafo por línea. Puede quedar vacía.</span>
       </label>
 
       <label className="ui-field">
@@ -156,9 +216,19 @@ export default function ProductForm({ categories, product, onSubmit, submitLabel
         <span className="ui-hint">Separadas por comas.</span>
       </label>
 
-      <button className="ui-button" type="submit" disabled={submitting}>
-        {submitting ? "Guardando…" : submitLabel}
-      </button>
+      <div className="form-actions">
+        <button
+          type="button"
+          className="ui-button ui-button-secondary"
+          onClick={handleCancel}
+          disabled={submitting || !isDirty}
+        >
+          Cancelar
+        </button>
+        <button className="ui-button" type="submit" disabled={submitting}>
+          {submitting ? "Guardando…" : "Guardar"}
+        </button>
+      </div>
     </form>
   );
 }
