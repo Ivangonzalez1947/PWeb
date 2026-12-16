@@ -1,0 +1,21 @@
+# Netlify publica el panel de administración (Vite + React) que está en dashboard/.
+# El backend Express de la raíz se publica aparte, en Render (ver README).
+#
+# Con `base = "dashboard"`, Netlify instala y compila dentro de esa carpeta y vuelve a leer
+# dashboard/netlify.toml, que tiene la misma configuración. Si cambiás algo, mantené ambos iguales.
+[build]
+  base = "dashboard"
+  # Instala las dependencias del panel antes de compilar (vite está en devDependencies).
+  command = "npm ci && npm run build"
+  # Relativo a la carpeta base: dashboard/dist.
+  publish = "dist"
+
+# El proyecto usa Node 24 (ver README y .node-version).
+[build.environment]
+  NODE_VERSION = "24"
+
+# El router usa createBrowserRouter: cualquier ruta debe devolver index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
