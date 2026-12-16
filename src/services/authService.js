@@ -13,6 +13,22 @@ const jwt = require("jsonwebtoken");
  * son inválidos o 409 si el correo ya está registrado.
  */
 async function register({ name, email, password }) {
+    // El rol se fija aquí y no viene del cliente: el registro público solo crea consumidores.
+    return createAccount({ name, email, password, role: 'consumer' });
+}
+
+/**
+ * Valida los datos, hashea la contraseña y guarda la cuenta con el rol indicado.
+ * Es privada: solo la usan register (consumer) y ensureAdmin (admin).
+ * @param {object} data - Datos de la cuenta.
+ * @param {string} data.name - Nombre completo.
+ * @param {string} data.email - Correo ingresado.
+ * @param {string} data.password - Contraseña ingresada.
+ * @param {"consumer"|"admin"} data.role - Rol de la cuenta.
+ * @returns {Promise<number>} ID creado. Se rechaza con estado 400 si los datos
+ * son inválidos o 409 si el correo ya está registrado.
+ */
+async function createAccount({ name, email, password, role }) {
     const cleanName = typeof name === 'string' ? name.trim() : '';
     const cleanEmail = normalizeEmail(email);
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -33,7 +49,7 @@ async function register({ name, email, password }) {
     const passwordHash = await bcrypt.hash(password, 10); // Hasheo la contraseña con un salt de 10 rondas.
 
     try {
-        return userModel.create({ name: cleanName, email: cleanEmail, passwordHash });
+        return userModel.create({ name: cleanName, email: cleanEmail, passwordHash, role });
     } catch (error) {
         if (error.code === 'SQLITE_CONSTRAINT_UNIQUE') { // Si el email ya estaba registrado, lanzo un error específico para que el front lo pueda mostrar.
             const duplicateEmail = new Error("Ya existe un usuario con ese email. No se creó tu cuenta.");
@@ -69,6 +85,44 @@ async function authenticate({ email, password }) {
     
     // El hash queda dentro del servicio porque solo se necesita para verificar la contraseña.
     return { id: user.id, name: user.name, email: user.email, role: user.role};
+}
+
+/**
+ * Crea la cuenta de administrador indicada si todavía no existe. Es idempotente:
+ * si el correo ya está registrado no cambia nada (tampoco asciende a admin a una
+ * cuenta existente, para que un correo repetido nunca otorgue permisos).
+ * @param {object} data - Datos del administrador.
+ * @param {string} data.name - Nombre completo.
+ * @param {string} data.email - Correo de la cuenta.
+ * @param {string} data.password - Contraseña (se guarda hasheada).
+ * @returns {Promise<{created: boolean, role: string}>} Si se creó y el rol que tiene la cuenta.
+ */
+async function ensureAdmin({ name, email, password }) {
+    const existing = userModel.findByEmail(normalizeEmail(email));
+
+    if (existing) {
+        return { created: false, role: existing.role };
+    }
+
+    await createAccount({ name, email, password, role: 'admin' });
+
+    return { created: true, role: 'admin' };
+}
+
+/**
+ * Devuelve los datos públicos de la cuenta dueña de un token ya verificado.
+ * @param {number} id - ID de la cuenta, tomado del token.
+ * @returns {{id: number, name: string, role: string}} Perfil de la cuenta.
+ * @throws {Error} Con estado 401 si la cuenta ya no existe.
+ */
+function getProfile(id) {
+    const user = userModel.findById(id);
+
+    if (!user) {
+        throw createUnauthorized("La cuenta ya no existe. Iniciá sesión nuevamente.");
+    }
+
+    return { id: user.id, name: user.name, role: user.role };
 }
 
 /**
@@ -165,4 +219,4 @@ function normalizeEmail(email) {
     return typeof email === "string" ? email.trim().toLowerCase() : "";
 }
 
- module.exports = { register, authenticate, login, verifyAccessToken };
+ module.exports = { register, ensureAdmin, getProfile, authenticate, login, verifyAccessToken };

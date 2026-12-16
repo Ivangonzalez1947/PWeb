@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import PageHeader from "../../../components/PageHeader/PageHeader.jsx";
 import ProductForm from "../../../components/ProductForm/ProductForm.jsx";
+import ProductSummary from "../../../components/ProductSummary/ProductSummary.jsx";
 import {
   deleteProduct,
   getCategories,
@@ -9,8 +11,16 @@ import {
   updateProduct,
 } from "../../../services/api.js";
 
+// El router reutiliza esta pantalla al pasar de /products/1 a /products/2.
+// Con key={id} el detalle se monta de nuevo y no queda el producto anterior en pantalla
+// (ni se guarda o elimina con el id equivocado).
 export default function ProductView() {
   const { id } = useParams();
+
+  return <ProductDetail key={id} id={id} />;
+}
+
+function ProductDetail({ id }) {
   const navigate = useNavigate();
   const [data, setData] = useState(null); // { product, categories }
   const [loadError, setLoadError] = useState("");
@@ -76,14 +86,24 @@ export default function ProductView() {
 
   return (
     <section>
-      <h1>Detalle del Producto {id}</h1>
-      <p><Link to="/products">← Volver al listado</Link></p>
+      <PageHeader title={<><Link to="/products">Productos</Link> &gt; #{id}</>}>
+        <button
+          type="button"
+          className="ui-button ui-button-danger"
+          onClick={handleDelete}
+          disabled={!data || busy}
+        >
+          Eliminar
+        </button>
+      </PageHeader>
 
       {loadError && <p className="ui-error" role="alert">{loadError}</p>}
-      {!data && !loadError && <p>Cargando producto…</p>}
+      {!data && !loadError && <p>Cargando…</p>}
 
       {data && (
         <>
+          <ProductSummary product={data.product} />
+
           {saved && <p role="status">Cambios guardados.</p>}
 
           {/* key: si cambia el producto guardado, el formulario se vuelve a cargar con sus datos. */}
@@ -92,16 +112,10 @@ export default function ProductView() {
             categories={data.categories}
             product={data.product}
             onSubmit={handleSubmit}
-            submitLabel="Guardar cambios"
+            onEdit={() => setSaved(false)}
             submitting={busy}
             error={actionError}
           />
-
-          <div className="ui-actions">
-            <button type="button" className="ui-button ui-button-danger" onClick={handleDelete} disabled={busy}>
-              Eliminar producto
-            </button>
-          </div>
         </>
       )}
     </section>

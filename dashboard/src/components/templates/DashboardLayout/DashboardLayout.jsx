@@ -1,12 +1,21 @@
 import { useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useAuth } from "../../../auth/useAuth.js";
 import "./DashboardLayout.css";
 
 export default function DashboardLayout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   function toggleMenu() {
     setIsMenuOpen(wasOpen => !wasOpen);
+  }
+
+  function handleLogout() {
+    // Primero se navega: así /login no recuerda esta página como destino de la próxima sesión.
+    navigate("/login", { replace: true });
+    logout();
   }
 
   return (
@@ -45,6 +54,10 @@ export default function DashboardLayout() {
             >
             {isMenuOpen ? "Cerrar menú" : "☰ Menú"}
             </button>
+            <div className="dashboard-user">
+              <span>{user.name}</span>
+              <button type="button" onClick={handleLogout}>Cerrar sesión</button>
+            </div>
         </header>
         <div className="dashboard-content">
             <Outlet />

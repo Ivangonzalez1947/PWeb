@@ -1,0 +1,28 @@
+.products-search {
+  width: 280px;
+}
+
+/* BONUS de US7: en pantallas pequeñas el encabezado no tiene espacio. El buscador queda
+   como un campo pequeño y, al enfocarlo, ocupa todo el encabezado (oculta título y botón). */
+@media (max-width: 600px) {
+  .products-search {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    max-width: 140px; /* Compacto en reposo; al enfocarlo se expande (regla de abajo). */
+  }
+
+  .page-header:has(.products-search:focus) .page-header-title,
+  .page-header:has(.products-search:focus) .ui-button {
+    display: none;
+  }
+
+  .page-header:has(.products-search:focus) .page-header-actions {
+    flex: 1;
+  }
+
+  .page-header:has(.products-search:focus) .products-search {
+    width: 100%;
+    max-width: none;
+  }
+}

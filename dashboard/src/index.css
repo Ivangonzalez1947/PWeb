@@ -4,6 +4,8 @@
 
 body {
   margin: 0;
+  /* El panel usa colores claros: sin fondo propio, un navegador en modo oscuro deja el texto negro sobre negro. */
+  background-color: #fff;
   font-family: 'Segoe UI', Arial, sans-serif;
 }
 

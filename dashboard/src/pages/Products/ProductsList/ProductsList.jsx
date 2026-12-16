@@ -1,10 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import PageHeader from "../../../components/PageHeader/PageHeader.jsx";
 import { getErrorMessage, getProducts } from "../../../services/api.js";
+import "./ProductsList.css";
 
 // Ignora mayúsculas y tildes para que "cafe" encuentre "Café".
 function normalize(text) {
   return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+}
+
+// US8 (bonus): además del nombre, se busca en el subtítulo y en la categoría.
+function matchesSearch(product, term) {
+  return [product.name, product.subtitle, product.category].some(
+    (field) => field && normalize(field).includes(term),
+  );
 }
 
 export default function ProductsList() {
@@ -28,32 +37,30 @@ export default function ProductsList() {
     };
   }, []);
 
-  // US8: filtra por nombre en cada pulsación, sin pedir nada nuevo a la API.
+  // US8: filtra en cada pulsación, sin pedir nada nuevo a la API. Sin texto muestra todo.
   const visibleProducts = useMemo(() => {
     if (!products) return [];
 
     const term = normalize(search);
-    return term ? products.filter((product) => normalize(product.name).includes(term)) : products;
+    return term ? products.filter((product) => matchesSearch(product, term)) : products;
   }, [products, search]);
 
   return (
     <section>
-      <h1>Listado de Productos</h1>
-
-      <div className="ui-actions">
+      <PageHeader title="Productos">
         <input
-          className="ui-search"
+          className="ui-search products-search"
           type="search"
-          placeholder="Buscar producto por nombre"
-          aria-label="Buscar producto por nombre"
+          placeholder="Buscar por nombre o categoría"
+          aria-label="Buscar productos por nombre, subtítulo o categoría"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
-        <Link className="ui-button" to="/products/new">Nuevo producto</Link>
-      </div>
+        <Link className="ui-button" to="/products/new">Agregar Producto</Link>
+      </PageHeader>
 
       {error && <p className="ui-error" role="alert">{error}</p>}
-      {!products && !error && <p>Cargando productos…</p>}
+      {!products && !error && <p>Cargando…</p>}
 
       {products && visibleProducts.length === 0 && (
         <p>{search ? `No hay productos que coincidan con "${search}".` : "Todavía no hay productos."}</p>

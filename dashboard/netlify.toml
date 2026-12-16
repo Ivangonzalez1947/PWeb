@@ -1,0 +1,17 @@
+# Configuración de Netlify para el panel (Vite + React).
+# En Netlify, "Base directory" = dashboard. La variable VITE_API_URL (URL del backend en
+# Render terminada en /api) debe estar definida ANTES del build: Vite la incluye al compilar.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# El proyecto usa Node 24 (ver README): se fija para que el build no dependa del valor por defecto de Netlify.
+[build.environment]
+  NODE_VERSION = "24"
+
+# El router usa createBrowserRouter: al recargar o abrir /products/5 directamente,
+# Netlify debe devolver index.html y dejar que React Router resuelva la ruta.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

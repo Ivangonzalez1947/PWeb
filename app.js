@@ -36,8 +36,16 @@ app.use(express.urlencoded({ extended: true }));
 // Permite interpretar los cuerpos de las peticiones en formato JSON.
 app.use(express.json());
 
-// Permite solicitudes desde aplicaciones de otros orígenes.
-app.use("/api", cors());
+// Permite solicitudes desde aplicaciones de otros orígenes (por ejemplo, el panel publicado en Netlify).
+// CORS_ORIGIN es opcional: con uno o varios orígenes separados por comas solo esos pueden usar la API
+// desde un navegador; sin definirla, cualquier origen puede (como en desarrollo local).
+// Se quita la barra final porque el navegador envía el origen sin ella.
+const allowedOrigins = (process.env.CORS_ORIGIN ?? "")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+app.use("/api", cors(allowedOrigins.length > 0 ? { origin: allowedOrigins } : undefined));
 
 // Creamos una única instancia para compartirla con WebSockets.
 // guarda el middleware en una variable para que Express y WebSockets puedan utilizar la misma instancia y el mismo almacenamiento de sesiones.

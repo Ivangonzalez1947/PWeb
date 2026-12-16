@@ -27,6 +27,13 @@
   border-bottom: 1px solid #ddd;
 }
 
+.dashboard-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto; /* Lleva el nombre y el botón de cerrar sesión al extremo derecho de la cabecera. */
+}
+
 .dashboard-content {
   flex: 1;
   min-height: 0;

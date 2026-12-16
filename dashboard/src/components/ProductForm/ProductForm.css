@@ -1,0 +1,69 @@
+.stock-control {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.stock-control input {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.images-field {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.images-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.images-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.images-item img {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background-color: #f4f4f4;
+  object-fit: contain;
+}
+
+.images-url {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+}
+
+.images-add {
+  display: flex;
+  gap: 8px;
+}
+
+.images-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+}

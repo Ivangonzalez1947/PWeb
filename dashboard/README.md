@@ -1,19 +1,51 @@
-# React + Vite
+# Panel de administración de MiEcommerce
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación React (Vite) del Sprint 7. Consume la API REST protegida con JWT del backend Express que está en la raíz del repositorio y permite administrar productos.
 
-Currently, two official plugins are available:
+## Tecnologías
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+React 19, React Router 7 (`createBrowserRouter`), Axios y Vite 8, con ESLint y el compilador de React activados.
 
-## React Compiler
+## Cómo ejecutarlo en local
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+1. Levanta el backend desde la raíz del repositorio (`npm start`, puerto 3000). Necesita un administrador creado con `node scripts/ensure-admin.js` (ver el README principal).
+2. Desde esta carpeta:
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+   ```powershell
+   npm ci
+   npm run dev
+   ```
 
-## Expanding the ESLint configuration
+3. Abre [http://localhost:5173](http://localhost:5173) e inicia sesión con la cuenta de administrador.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Otros comandos: `npm run lint` y `npm run build` (genera `dist/`).
+
+## Configuración
+
+| Variable | Valor | Notas |
+|---|---|---|
+| `VITE_API_URL` | URL de la API terminada en `/api`, por ejemplo `https://mi-servicio.onrender.com/api` | Vite la incluye **al compilar**: hay que definirla antes de `npm run build` y volver a compilar si cambia. En desarrollo, si falta, se usa `http://localhost:3000/api`. En un build publicado sin ella, la pantalla de login avisa que falta configurarla. |
+
+Hay un ejemplo en `.env.example`. Para publicar el panel en Netlify, consulta la sección "Despliegue" del README principal: la configuración del sitio está en `netlify.toml`.
+
+## Cómo funciona la sesión
+
+- `src/services/api.js` es el único cliente Axios. Envía el token en `Authorization: Bearer` y, si la API responde 401 con un token enviado, cierra la sesión y vuelve al login.
+- `src/auth/` contiene el contexto de sesión (`AuthProvider`, `useAuth`) y `ProtectedRoute`, que protege todas las rutas salvo `/login`.
+- El token se guarda en `sessionStorage` (`src/services/session.js`): desaparece al cerrar la pestaña. Dura 15 minutos y no hay renovación automática. Cualquier script de la página puede leer `sessionStorage` (riesgo de XSS); por eso el panel no inserta HTML que no sea suyo.
+- Solo se admiten cuentas con rol `admin`.
+
+## Pantallas
+
+| Ruta | Contenido |
+|---|---|
+| `/login` | Inicio de sesión. |
+| `/home` | Saludo y bloques de productos y categorías con sus accesos directos. |
+| `/products` | Listado con encabezado fijo y búsqueda por nombre, subtítulo y categoría. |
+| `/products/:id` | Resumen del producto, edición (stock con − y +, imágenes, Cancelar y Guardar) y Eliminar. |
+| `/products/new` | Alta de producto con el mismo formulario. |
+| `/categories`, `/categories/new` | Esqueletos: las categorías no forman parte de este sprint. |
+
+## Diferencias con el enunciado
+
+El enunciado menciona `PUT /products/:id/edit`, `DELETE /products/:id/delete` y `POST /products/new`. El panel usa las rutas del backend del Sprint 6: `PUT` y `DELETE /api/products/:id` y `POST /api/products`. También exige iniciar sesión, porque esas escrituras están protegidas con JWT de administrador.
