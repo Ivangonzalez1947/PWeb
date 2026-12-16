@@ -19,12 +19,23 @@ Proyecto académico desarrollado con Node.js, Express, EJS y SQLite. El Sprint 6
 
    El servidor la lee con `dotenv` al iniciar. Cada integrante genera su propia clave y guarda `.env` en su equipo. Git ignora ese archivo.
 
-4. Cargá el catálogo en una base local nueva y levantá el proyecto.
+   El archivo `.env.example` lista todas las variables. Para entrar al panel de administración, agregá también la cuenta de administrador:
+
+   ```dotenv
+   ADMIN_NAME=Administrador
+   ADMIN_EMAIL=REEMPLAZAR_CORREO
+   ADMIN_PASSWORD=REEMPLAZAR_CONTRASEÑA
+   ```
+
+4. Cargá el catálogo en una base local nueva, creá el administrador y levantá el proyecto.
 
    ```powershell
    node scripts/migrate.js
+   node scripts/ensure-admin.js
    npm start
    ```
+
+   `ensure-admin.js` se puede ejecutar las veces que haga falta: si el correo ya existe no cambia nada y nunca ascende de rol a una cuenta existente. Sin las variables `ADMIN_*` avisa y no crea nada. En Render, donde el disco gratuito se reinicia, el comando de inicio es `node scripts/migrate.js && node scripts/ensure-admin.js && node app.js`.
 
 Abrí [http://localhost:3000](http://localhost:3000). Para trabajar con reinicio automático, usá `npm run dev`.
 
@@ -36,6 +47,7 @@ Cada integrante trabaja con su propia base SQLite en `db/database.db`. Git ignor
 - `db/schema.sql` documenta la estructura de las tablas.
 - `db/seed.sql` contiene los 51 productos y las 8 categorías iniciales.
 - `scripts/migrate.js` carga el catálogo sin duplicar ni sobrescribir los productos existentes.
+- `scripts/ensure-admin.js` crea la cuenta de administrador definida en `ADMIN_*` si todavía no existe.
 
 ## Registro de usuarios · US1
 

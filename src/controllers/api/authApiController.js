@@ -30,10 +30,21 @@ async function login(req, res, next) {
  * Requiere el middleware verifyToken, que completa req.user.
  * @param {import("express").Request} req - Petición con req.user ya verificado.
  * @param {import("express").Response} res - Respuesta de la API.
- * @returns {import("express").Response} Identidad { id, role } en JSON.
+ * @param {import("express").NextFunction} next - Manejador de errores de Express.
+ * @returns {import("express").Response|void} Perfil { id, name, role } en JSON.
  */
-function me(req, res) {
-    return res.status(200).json(req.user);
+function me(req, res, next) {
+    try {
+        // El token solo trae id y rol: el nombre se lee de la base para el saludo del panel.
+        return res.status(200).json(authService.getProfile(req.user.id));
+    } catch (error) {
+        // Una cuenta borrada con un token todavía vigente es un 401, no un error interno.
+        if (error.status === 401) {
+            return res.status(401).json({ error: error.message });
+        }
+
+        return next(error);
+    }
 }
 
 module.exports = { login, me };
