@@ -1,0 +1,22 @@
+.profile-card {
+  max-width: 640px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.profile-data {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.profile-data dt {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.profile-data dd {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+}
