@@ -44,7 +44,12 @@ Hay un ejemplo en `.env.example`. Para publicar el panel en Netlify, consulta la
 | `/products` | Listado con encabezado fijo y búsqueda por nombre, subtítulo y categoría. |
 | `/products/:id` | Resumen del producto, edición (stock con − y +, imágenes, Cancelar y Guardar) y Eliminar. |
 | `/products/new` | Alta de producto con el mismo formulario. |
-| `/categories`, `/categories/new` | Esqueletos: las categorías no forman parte de este sprint. |
+| `/categories` | Listado con el número de productos de cada categoría y botón Agregar Categoría. |
+| `/categories/:id` | Edición del nombre y Eliminar (solo si la categoría no tiene productos). |
+| `/categories/new` | Alta de categoría. |
+| `/profile` | Datos de la cuenta (nombre, rol, identificador) y hora en que vence la sesión. |
+
+Las pantallas de categorías y el perfil van más allá de las historias US6 a US10, que solo cubren productos.
 
 ## Diferencias con el enunciado
 

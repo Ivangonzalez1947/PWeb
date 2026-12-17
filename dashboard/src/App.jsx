@@ -7,6 +7,7 @@ import Profile from "./pages/Profile/Profile.jsx";
 import NotFound from "./pages/NotFound/NotFound.jsx";
 import CategoriesList from "./pages/Categories/CategoriesList/CategoriesList.jsx";
 import NewCategory from "./pages/Categories/NewCategory/NewCategory.jsx";
+import CategoryView from "./pages/Categories/CategoryView/CategoryView.jsx";
 import DashboardLayout from "./components/templates/DashboardLayout/DashboardLayout.jsx";
 import AuthProvider from "./auth/AuthProvider.jsx";
 import ProtectedRoute from "./auth/ProtectedRoute.jsx";
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
           { path: "/profile", element: <Profile /> },
           { path: "/categories", element: <CategoriesList/> },
           { path: "/categories/new", element: <NewCategory /> },
+          { path: "/categories/:id", element: <CategoryView /> },
           { path: "*", element: <NotFound /> }
         ]
       }
