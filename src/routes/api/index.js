@@ -42,14 +42,14 @@ router.get("/categories", categoriesApiController.getAll);
 // Devuelve los detalles de una categoría mediante su ID.
 router.get("/categories/:id", categoriesApiController.getById);
 
-// Registra una nueva categoría mediante una petición JSON.
-router.post("/categories", categoriesApiController.create);
+// Registra una nueva categoría mediante una petición JSON (solo admin autenticado).
+router.post("/categories", verifyToken, requireAdmin, categoriesApiController.create);
 
-// Modifica una categoría existente mediante su ID.
-router.put("/categories/:id", categoriesApiController.update);
+// Modifica una categoría existente mediante su ID (solo admin autenticado).
+router.put("/categories/:id", verifyToken, requireAdmin, categoriesApiController.update);
 
-// Elimina una categoría existente mediante su ID.
-router.delete("/categories/:id", categoriesApiController.remove);
+// Elimina una categoría existente mediante su ID (solo admin autenticado).
+router.delete("/categories/:id", verifyToken, requireAdmin, categoriesApiController.remove);
 
 // Devuelve el total de productos y categorías para el Dashboard.
 router.get("/stats", statsApiController.getStats);
